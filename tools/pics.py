@@ -45,10 +45,10 @@ def s_cma(q, n=6):
     for o in d.get('data', []):
         yield f"cma:{o['id']}", 'CC0 (Cleveland Museum of Art)', ', '.join(c.get('description', '') for c in o.get('creators', []))[:80] or 'Unknown artist', f"{o.get('title')} ({o.get('creation_date')})"
 def s_aic(q, n=6):
-    d = js('https://api.artic.edu/api/v1/artworks/search?' + urllib.parse.urlencode({'q': q, 'limit': n, 'query[term][is_public_domain]': 'true',
-          'fields': 'id,title,image_id,artist_display,date_display'}))
+    d = js('https://api.artic.edu/api/v1/artworks/search?' + urllib.parse.urlencode({'q': q, 'limit': n * 2,
+          'fields': 'id,title,image_id,artist_display,date_display,is_public_domain'}))
     for o in d.get('data', []):
-        if o.get('image_id'): yield f"aic:{o['id']}", 'CC0 (Art Institute of Chicago)', (o.get('artist_display') or '')[:80], f"{o.get('title')} ({o.get('date_display')})"
+        if o.get('image_id') and o.get('is_public_domain'): yield f"aic:{o['id']}", 'CC0 (Art Institute of Chicago)', (o.get('artist_display') or '')[:80], f"{o.get('title')} ({o.get('date_display')})"
 
 # ---------------- get
 def g_url(pid):
