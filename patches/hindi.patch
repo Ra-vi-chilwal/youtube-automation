@@ -1,0 +1,89 @@
+--- a/engine/doc.py	2026-11-16 23:08:50.000000000 +0530
++++ b/engine/doc.py	2026-12-01 13:02:56.933889294 +0530
+@@ -51,9 +51,40 @@
+             _VF[key] = tf.makeClone(fa)
+         tf = _VF[key]
+     return skia.Font(tf, size)
++# ---- Devanagari support: skia has no text shaping, so Hindi is shaped with Pillow + raqm and drawn as an image.
++import re as _re, numpy as _np
++from PIL import Image as _PI, ImageDraw as _PD, ImageFont as _PF, ImageFilter as _PFl
++_DEVA = _re.compile('[\u0900-\u097F]')
++_DF = os.environ.get('DEVA_FONTS', os.path.join(os.path.expanduser('~'), 'fonts')) + os.sep
++def _dfont(tf, size):
++    name = {id(CINZEL): 'RozhaOne-Regular.ttf', id(ITALIC): 'TiroDevanagariHindi-Italic.ttf', id(SERIF): 'TiroDevanagariHindi-Regular.ttf'}.get(id(tf), 'Mukta-SemiBold.ttf')
++    return _PF.truetype(_DF + name, max(6, int(round(size))), layout_engine=_PF.Layout.RAQM)
++_DC = {}
++def _dimg(s, size, tf, h):
++    key = (s, round(size, 1), id(tf), str(h))
++    if key in _DC: return _DC[key]
++    f = _dfont(tf, size); l, t_, r, b = f.getbbox(s, anchor='ls'); pad = int(size * .3) + 4
++    W, H = int(r - l) + 2 * pad, int(b - t_) + 2 * pad
++    c_ = col(h, 255); rgb = (skia.ColorGetR(c_), skia.ColorGetG(c_), skia.ColorGetB(c_))
++    m = _PI.new('L', (W, H), 0); _PD.Draw(m).text((pad - l, pad - t_), s, font=f, fill=255, anchor='ls')
++    def mk(mask, rgbv):
++        im = _PI.new('RGBA', (W, H), rgbv + (0,)); im.putalpha(mask); a_ = _np.array(im.convert('RGBA'))
++        a_[..., :3] = (a_[..., :3].astype(_np.uint16) * a_[..., 3:4] // 255).astype(_np.uint8)   # premultiply
++        return skia.Image.fromarray(a_, colorType=skia.kRGBA_8888_ColorType)
++    out = (mk(m, rgb), mk(m.filter(_PFl.GaussianBlur(size * .12)), (0, 0, 0)), pad - l, pad - t_, r - l)
++    if len(_DC) > 4000: _DC.clear()
++    _DC[key] = out; return out
++def _dtext(c, s, x, y, size, tf, h, align, a, shadow):
++    img, sh, ox, oy, w = _dimg(s, size, tf, h)
++    x0 = x - (w if align == 'right' else w / 2 if align == 'center' else 0)
++    if shadow: c.drawImage(sh, x0 - ox + 2, y - oy + 3, skia.SamplingOptions(skia.FilterMode.kLinear), skia.Paint(Alphaf=max(0, min(1, a * shadow / 255))))
++    c.drawImage(img, x0 - ox, y - oy, skia.SamplingOptions(skia.FilterMode.kLinear), skia.Paint(Alphaf=max(0, min(1, a / 255))))
++    return w
+ def tw(s, size, tf=SERIF, track=0, wght=None):
++    if _DEVA.search(s): return _dimg(s, size, tf, '#000000')[4]
+     f = font(tf, size, wght); return sum(f.measureText(ch) for ch in s) + track * max(0, len(s) - 1) if track else f.measureText(s)
+ def text(c, s, x, y, size, tf=SERIF, h=INK, align='left', a=255, track=0, wght=None, shadow=0):
++    if _DEVA.search(s): return _dtext(c, s, x, y, size, tf, h, align, a, shadow)
+     f = font(tf, size, wght); w = tw(s, size, tf, track, wght)
+     x0 = x - (w if align == 'right' else w / 2 if align == 'center' else 0)
+     if shadow:
+--- a/engine/film.py	2026-11-16 23:03:45.000000000 +0530
++++ b/engine/film.py	2026-12-01 13:26:01.608143862 +0530
+@@ -43,7 +43,7 @@
+     def __init__(self, fn, t0, kw): self.fn, self.t0, self.kw, self.name = fn, t0, kw, fn.__name__; self.t1 = None
+ 
+ 
+-def _norm(s): return re.sub(r'[^a-z0-9]+', ' ', s.lower()).strip()
++def _norm(s): return re.sub(r'[^a-z0-9\u0900-\u097F]+', ' ', s.lower()).strip()
+ 
+ 
+ class Film:
+--- a/scripts/voice.py	2026-11-16 20:11:09.000000000 +0530
++++ b/scripts/voice.py	2026-12-01 13:03:11.675526960 +0530
+@@ -7,7 +7,7 @@
+ Good voices for documentary narration: am_michael (deep, warm, default), am_fenrir, bm_george (British), af_heart, bf_emma.
+ """
+ import sys, os, re, urllib.request, argparse
+-ap = argparse.ArgumentParser(); ap.add_argument('src', nargs='?'); ap.add_argument('out', nargs='?'); ap.add_argument('--voice', default='am_michael'); ap.add_argument('--speed', type=float, default=0.95); ap.add_argument('--doc-speed', type=float, default=0.9); ap.add_argument('--flat', action='store_true')
++ap = argparse.ArgumentParser(); ap.add_argument('src', nargs='?'); ap.add_argument('out', nargs='?'); ap.add_argument('--voice', default='am_michael'); ap.add_argument('--speed', type=float, default=0.95); ap.add_argument('--doc-speed', type=float, default=0.9); ap.add_argument('--flat', action='store_true'); ap.add_argument('--lang', default='en-us')
+ ap.add_argument('--list', action='store_true'); ap.add_argument('--small', action='store_true', help='use the small 90 MB model (faster download, slightly rougher voice)')
+ a = ap.parse_args()
+ import numpy as np
+@@ -44,6 +44,7 @@
+     blocks.append(('text', text[pos:m.start()])); blocks.append(('chapter', (m.group(1), m.group(2)))); pos = m.end()
+ blocks.append(('text', text[pos:]))
+ sr, chunks, chapters, n = 24000, [], [], 0
++WORDS = []
+ doc = False   # becomes True after the first chapter marker
+ for kind, val in blocks:
+     if kind == 'chapter':
+@@ -55,10 +56,14 @@
+     for pi, para in enumerate(paras):
+         sents = [x.strip() for x in re.split(r'(?<=[.!?])\s+', para) if x.strip()]
+         for si, s in enumerate(sents):
+-            audio, sr = k.create(s, voice=a.voice, speed=speed, lang='en-us')
++            audio, sr = k.create(s, voice=a.voice, speed=speed, lang=a.lang)
++            _ws = s.split(); _tot = sum(len(x) + 1 for x in _ws); _t = n / sr; _d = len(audio) / sr
++            for _x in _ws:
++                _dd = _d * (len(_x) + 1) / _tot; WORDS.append([round(_t, 2), round(_t + _dd, 2), _x]); _t += _dd
+             last = si == len(sents) - 1 and pi < len(paras) - 1
+             z = np.zeros(int(sr * (pgap if last else qgap if s.endswith('?') else gap)), dtype=audio.dtype); chunks += [audio, z]; n += len(audio) + len(z)
+ sf.write(a.out, np.concatenate(chunks), sr); print('wrote', a.out, f'{n / sr:.1f}s')
+ import json
++json.dump(WORDS, open(os.path.join(os.path.dirname(os.path.abspath(a.out)), 'words.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+ json.dump(chapters, open(os.path.join(os.path.dirname(os.path.abspath(a.out)), 'chapters.json'), 'w'))
+ for c in chapters: print(f'chapter card at {c[0]:.2f}s: {c[1]} / {c[2]}')

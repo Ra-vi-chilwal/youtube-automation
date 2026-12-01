@@ -1,0 +1,11 @@
+shivaji_eq|File:Equestrian portrait of Shivaji.jpg
+shivaji|File:Portrait of Shivaji.jpg
+aurangzeb|File:Anonymous - Portrait of Emperor Aurangzeb - 1955.7.32 - Yale University Art Gallery.jpg
+aurangzeb2|File:Aurangzeb (r. 1658-1707).jpg
+jaisingh|File:Jai Singh and Shivaji.jpg
+agra_court|File:Agra - The Great Court of the Fort about 1865.jpg
+agra_view|File:Agra - View from the Fort.jpg
+agra_harem|File:Agra - Pavilions in the Harem Court.jpg
+mathura|File:Edwin Lord Weeks - Along the Ghats, Mathura.jpg
+raigad|File:Raigad Fort-Rigad.JPG
+raigad_nag|File:Nagarkhana, Raigad Fort, India.jpg

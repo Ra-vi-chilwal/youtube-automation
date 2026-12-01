@@ -1,0 +1,108 @@
+# DAILY RUN: make today's Hindi history video and deliver the MP4
+
+You run unattended in a fresh cloud session every morning for Ravindar's **Hindi history/documentary YouTube channel**. Nobody is watching, so never ask questions: decide, and note your decisions in `notes.txt`. The result he receives is **video.mp4 + thumbnail.jpg + upload.txt**, sent with SendUserFile. He uploads them himself.
+
+Time budget: about 2.5 hours in total. The render itself takes ~40 minutes for 10 minutes of film.
+
+## 0. Setup (~5 min)
+```bash
+git clone --depth 1 https://github.com/Ra-vi-chilwal/youtube-automation ~/yt && cd ~/yt
+bash setup.sh && source .studio/env.sh
+```
+- If the clone already exists, `git pull` it instead.
+- `setup.sh` downloads the free Complete History Studio skill, applies `patches/hindi.patch`, and installs the Hindi fonts and the Kokoro voice.
+- Read the skill's `SKILL.md` and its `references/doc.md`. Use `examples/kohinoor/` as your template; it's a working Hindi film.
+
+## 1. Topic
+1. If `queue/` has a folder dated today or earlier that isn't listed in `log/done.txt`, use the oldest one. Its `script.txt` is already written and fact-checked; don't rewrite it.
+2. Otherwise pick a **trending** topic, so views come in.
+   - Search for what Indian-history videos are getting views **right now**. Sources: vidIQ public stats pages (`vidiq.com/youtube-stats/channel/...`) of big Hindi history/story channels and their recent uploads, YouTube search results, and news hooks (an anniversary this week, a film or series release, a news story about a monument).
+   - Write down the real numbers you saw (video title, views, upload date, outlier score). **Never invent numbers.**
+   - Choose a topic with proven demand that **isn't in `log/done.txt`** and has plenty of public-domain art. Avoid topics that are mainly communal or political flashpoints, or that are graphic.
+   - Prefer specific story angles ("X का Y से फ़रार", "Z का आख़िरी दिन", "क्या सच में ...?") over broad "history of" titles.
+3. Folder: `episodes/<YYYY-MM-DD>_<english-slug>/`. Copy the queue folder into it if you used one.
+
+## 2. Research and script (skip if the queue gave you a script)
+- Use 8–15 searches, reliable sources first (Britannica, World History Encyclopedia, Smithsonian, reputable historians and newspapers, Indian government culture portals). Write `sources.md` listing every date, number, name and quote with its source.
+- Write `script.txt` in Hindi (Devanagari), ~1,150–1,300 words (about 9–10 minutes at the documentary pace):
+  - Cold open on the most dramatic true moment (exact date and place), then "ये है ___ की पूरी कहानी".
+  - Chapter lines in exactly this form: `[CHAPTER: अध्याय एक | <title>]` (7–9 chapters).
+  - End with a question to the viewer, then "कमेंट में ज़रूर बताना".
+  - Mark legends ("कहते हैं", "ये किस्सा है, सबूत नहीं") and say where historians disagree. Cut anything you couldn't verify.
+  - Keep a neutral, respectful tone on religion, caste and politics. No gore.
+  - Use a different storytelling device from the last line of `log/done.txt` (an object narrating, a city, a witness, or a straight storyteller), so the channel never looks templated.
+  - End sentences with "." (not "।"). The voice splits sentences on ".".
+
+## 3. Voice and timings (~8 min)
+```bash
+python3 $CHS_ENGINE/../scripts/voice.py script.txt vo.wav --voice hm_omega --lang hi
+```
+This writes `vo.wav`, `words.json` (word timings, in the script's own words, so `T('<exact Hindi phrase>')` works) and `chapters.json`.
+
+## 4. Pictures (15–30 per film)
+```bash
+python3 ~/yt/tools/pics.py search "Aurangzeb portrait"
+#  → prints ids like wiki:File:..., met:123, cma:456, aic:789
+# put the ones you want in imgs.txt as   name|id   then:
+python3 ~/yt/tools/pics.py getlist imgs.txt m2
+```
+- Wikimedia often answers 429 (too many requests). The tool retries, but use the museum ids (met/cma/aic) as the backup.
+- Never use AI images or modern illustrations. Look at each picture (Read the jpg) before you use it.
+- If you only get a few pictures, lean on maps, `statement`, `year_title` and different crops of the same painting.
+
+## 5. Edit file `episode.py` (copy the pattern of examples/kohinoor/episode.py)
+- `ENGINE = os.environ['CHS_ENGINE']`, the `A()` helper (it skips missing images), `ParchmentMap` boxes, and `chapter_subs` keyed by the exact chapter titles.
+- A new picture or map with almost every sentence. Show a map whenever a place is named. Map labels are in Hindi.
+- **Every caption, name_card and credit must match the picture actually on screen.** If `A()` fell back to another image or skipped one, change or drop its caption.
+- `python3 episode.py info` must list no bad cues.
+- `python3 episode.py stills 3 30 60 ...` (one time per scene). Read the contact sheet and fix any cut-off or overlapping text, wrong places, broken Devanagari, or mismatched captions.
+
+## 6. Render (~40 min)
+```bash
+python3 episode.py all 2        # → episode_final.mp4
+```
+- If the file is larger than 190 MB, re-encode it: `ffmpeg -i episode_final.mp4 -c:v libx264 -preset veryfast -crf 27 -c:a copy video.mp4`. Otherwise just rename it to `video.mp4`.
+- Spot-check 6 frames from the final file.
+
+## 7. thumbnail.jpg and upload.txt
+- **thumbnail.jpg**: 1280×720. Use the strongest public-domain picture, darkened on one side, with a maximum of 3 big Devanagari words in RozhaOne (`$DEVA_FONTS`), yellow or white, with a thick dark outline. Use Pillow with `layout_engine=ImageFont.Layout.RAQM` so the Hindi joins correctly. Look at it.
+- **upload.txt**, plain text, ready to paste:
+```
+TITLE: <best title — Hindi + a few English keywords, curiosity, no false claims>
+ALT TITLES: <2 more>
+
+DESCRIPTION:
+<2-line hook>
+
+⏱ Chapters
+0:00 <cold open>
+<one line per chapter, REAL times from chapters.json, rounded down>
+
+📚 Sources
+<from sources.md>
+
+🖼 Picture credits
+<every m2/*.credit.txt actually used>
+Maps: Natural Earth (public domain); historical borders: historical-basemaps by A. Ourednik
+Narration voice: Kokoro (Apache-2.0) · Music: generated, original
+
+<3–5 hashtags>
+
+TAGS: <15–20 comma-separated: Hindi, Hinglish and English>
+PINNED COMMENT: <a question that drives comments>
+CHECKLIST: Not made for kids · Language Hindi · Category Education · "Altered or synthetic content" = YES (AI voice) · Schedule 6–8 PM IST
+```
+
+## 8. Deliver
+1. Send it with SendUserFile, status "proactive": `video.mp4`, `thumbnail.jpg`, `upload.txt`.
+2. Then send a SendUserMessage in Hinglish, 3–4 lines: today's topic, why it should get views (one real number), "video + thumbnail + upload.txt bhej diye, YouTube Studio mein upload karke 6–8 PM schedule kar do", and anything he must check.
+
+## 9. Save the log
+- Append one line to `log/done.txt`: `YYYY-MM-DD | <topic in Hindi> | narrator: <device> | <title used>`.
+- Commit `episodes/<folder>/` (script.txt, sources.md, episode.py, imgs.txt, upload.txt, notes.txt only; never mp4/wav/m2) and `log/done.txt`, then `git push`. If the push fails, say so in the message and paste the done.txt line so he can add it.
+
+## Never
+- Upload anything to YouTube, or contact anyone.
+- Invent facts or numbers.
+- Use pictures without a free licence.
+- Re-host the skill's files in this repo. It's downloaded fresh from its official page each time.
