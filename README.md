@@ -1,6 +1,6 @@
 # youtube-automation
 
-Roz subah ek **Hindi video (MP4)**: Mon/Wed/Fri/Sun **history**, Tue/Thu/Sat **kahani** (purani paintings ke saath), uska thumbnail aur upload text (title, description, tags), sab Claude ke cloud mein automatic banta hai. Aapka kaam sirf YouTube Studio mein upload karke schedule karna hai.
+Roz subah ek **Hindi video (MP4)**: Mon/Wed/Fri/Sun **history**, Tue/Thu/Sat **kahani** (Akbar-Birbal aur Vikram-Betaal, baari-baari; poori kahani, 10–11 min; purani paintings ke saath), uska thumbnail aur upload text (title, description, tags), sab Claude ke cloud mein automatic banta hai. Aapka kaam sirf YouTube Studio mein upload karke schedule karna hai.
 
 ## Kaise chalta hai
 | Step | Kya hota hai |

@@ -36,6 +36,8 @@ bash setup.sh && source .studio/env.sh
   - End sentences with "." (not "।"). The voice splits sentences on ".".
 
 ## 2b. KAHANI days (instead of the history rules in section 2)
+- **Main series (the owner's choice): अकबर-बीरबल and विक्रम-बेताल.** Alternate between them: if the last KAHANI line in `log/done.txt` was Akbar-Birbal, do Vikram-Betaal, and the other way round. Never repeat a story already in done.txt. For Vikram-Betaal, follow the 25 tales of बैताल पच्चीसी in order, one tale per video (tale number in the title, e.g. "विक्रम-बेताल | कहानी 3"), and always end on Betaal's question and Vikram's answer. For Akbar-Birbal, pick one well-known किस्सा (or 2 linked ones), told with lots of dialogue and Birbal's wit.
+- Other tales (Panchatantra and the rest below) only if both series have run out, or the queue says so.
 - Choose a classic Indian tale (or 2–3 short linked tales) with proven demand. Check what story videos are getting views now, the same way as in section 1. Good pools:
   - पंचतंत्र and हितोपदेश
   - जातक कथाएँ
@@ -44,9 +46,12 @@ bash setup.sh && source .studio/env.sh
   - regional लोक कथाएँ
   - stories behind proverbs ("…वाली कहावत कैसे बनी")
 - Style: told like a grandmother's / दास्तानगो's story. Warm and dramatic, with dialogue and suspense, and a clear "सीख" at the end. Open on the most gripping moment of the story, then "आज की कहानी है ___".
-- ~1,100–1,300 words, 6–8 chapters with the same `[CHAPTER: अध्याय एक | <title>]` lines.
+- **Tell the complete story. Never cut it short.** Aim for **10–11 minutes (~1,350–1,550 words)**. If the story is naturally shorter, add its setting (Akbar's court and Fatehpur Sikri, or Ujjain and Vikramaditya), a second related किस्सा, or the story behind it. Don't pad it with repetition. Use 6–9 chapters with the same `[CHAPTER: अध्याय एक | <title>]` lines.
 - Be honest about where a tale comes from, in one or two lines ("ये कहानी पंचतंत्र से है, जिसका श्रेय विष्णु शर्मा को दिया जाता है"; "अकबर-बीरबल के किस्से लोककथाएँ हैं, इतिहास नहीं").
-- Pictures: real old illustrated manuscripts and paintings of these tales. Search terms that work:
+- Pictures for the main series:
+  - **Vikram-Betaal**: Ernest Griset's illustrations for Burton's *Vikram and the Vampire* (1870, public domain; search "Vikram and the Vampire Griset"), plus Ujjain and Mahakal temple prints, Rajput and Pahari miniatures of kings, cremation grounds at night and forests.
+  - **Akbar-Birbal**: real Akbarnama paintings of Akbar's court (search "Akbarnama"), Fatehpur Sikri, "The Palace of Beerbul" (DPLA). Caption honestly: "अकबर का दरबार, अकबरनामा (c. 1590–95). किस्सा लोककथा है."
+- Pictures for other tales: real old illustrated manuscripts and paintings of these tales. Search terms that work:
   - "Anvar-i Suhayli", "Kalila wa Dimna", "Hitopadesha"
   - "Jataka" (and Ajanta paintings), "Baital Pachisi"
   - Mughal/Rajput/Pahari miniatures of animals, kings and forests
