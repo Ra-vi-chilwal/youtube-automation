@@ -1,4 +1,4 @@
-# DAILY RUN: make today's Hindi history video and deliver the MP4
+# DAILY RUN: make today's Hindi video (history or kahani) and deliver the MP4
 
 You run unattended in a fresh cloud session every morning for Ravindar's **Hindi history/documentary YouTube channel**. Nobody is watching, so never ask questions: decide, and note your decisions in `notes.txt`. The result he receives is **video.mp4 + thumbnail.jpg + upload.txt**, sent with SendUserFile. He uploads them himself.
 
@@ -14,6 +14,8 @@ bash setup.sh && source .studio/env.sh
 - Read the skill's `SKILL.md` and its `references/doc.md`. Use `examples/kohinoor/` as your template; it's a working Hindi film.
 
 ## 1. Topic
+**Format of the day** (IST date): **Mon, Wed, Fri, Sun → HISTORY**. **Tue, Thu, Sat → KAHANI** (a story video, see section 2b). A folder in `queue/` always wins, whatever the day.
+
 1. If `queue/` has a folder dated today or earlier that isn't listed in `log/done.txt`, use the oldest one. Its `script.txt` is already written and fact-checked; don't rewrite it.
 2. Otherwise pick a **trending** topic, so views come in.
    - Search for what Indian-history videos are getting views **right now**. Sources: vidIQ public stats pages (`vidiq.com/youtube-stats/channel/...`) of big Hindi history/story channels and their recent uploads, YouTube search results, and news hooks (an anniversary this week, a film or series release, a news story about a monument).
@@ -32,6 +34,27 @@ bash setup.sh && source .studio/env.sh
   - Keep a neutral, respectful tone on religion, caste and politics. No gore.
   - Use a different storytelling device from the last line of `log/done.txt` (an object narrating, a city, a witness, or a straight storyteller), so the channel never looks templated.
   - End sentences with "." (not "।"). The voice splits sentences on ".".
+
+## 2b. KAHANI days (instead of the history rules in section 2)
+- Choose a classic Indian tale (or 2–3 short linked tales) with proven demand. Check what story videos are getting views now, the same way as in section 1. Good pools:
+  - पंचतंत्र and हितोपदेश
+  - जातक कथाएँ
+  - विक्रम-बेताल (बैताल पच्चीसी) and सिंहासन बत्तीसी
+  - अकबर-बीरबल and तेनालीराम (folklore)
+  - regional लोक कथाएँ
+  - stories behind proverbs ("…वाली कहावत कैसे बनी")
+- Style: told like a grandmother's / दास्तानगो's story. Warm and dramatic, with dialogue and suspense, and a clear "सीख" at the end. Open on the most gripping moment of the story, then "आज की कहानी है ___".
+- ~1,100–1,300 words, 6–8 chapters with the same `[CHAPTER: अध्याय एक | <title>]` lines.
+- Be honest about where a tale comes from, in one or two lines ("ये कहानी पंचतंत्र से है, जिसका श्रेय विष्णु शर्मा को दिया जाता है"; "अकबर-बीरबल के किस्से लोककथाएँ हैं, इतिहास नहीं").
+- Pictures: real old illustrated manuscripts and paintings of these tales. Search terms that work:
+  - "Anvar-i Suhayli", "Kalila wa Dimna", "Hitopadesha"
+  - "Jataka" (and Ajanta paintings), "Baital Pachisi"
+  - Mughal/Rajput/Pahari miniatures of animals, kings and forests
+  - "Hamzanama" for adventure scenes
+  Use `statement`, `note` and slow pushes into details of one painting to act the scenes out. Maps only if the tale names real places.
+- No violence against children and no scary content. Keep it family-friendly. On the upload checklist write "Not made for kids" (general/family audience). Do NOT mark it as kids content unless it really targets children.
+- Title style: "<कहानी का नाम> | <hook> | Hindi Kahani". Hashtags: #HindiKahani #Panchatantra, etc.
+- In `log/done.txt` write the format: `YYYY-MM-DD | KAHANI | …` (history lines get `HISTORY`).
 
 ## 3. Voice and timings (~8 min)
 ```bash
@@ -98,7 +121,7 @@ CHECKLIST: Not made for kids · Language Hindi · Category Education · "Altered
 2. Then send a SendUserMessage in Hinglish, 3–4 lines: today's topic, why it should get views (one real number), "video + thumbnail + upload.txt bhej diye, YouTube Studio mein upload karke 6–8 PM schedule kar do", and anything he must check.
 
 ## 9. Save the log
-- Append one line to `log/done.txt`: `YYYY-MM-DD | <topic in Hindi> | narrator: <device> | <title used>`.
+- Append one line to `log/done.txt`: `YYYY-MM-DD | HISTORY or KAHANI | <topic in Hindi> | narrator: <device> | <title used>`.
 - Commit `episodes/<folder>/` (script.txt, sources.md, episode.py, imgs.txt, upload.txt, notes.txt only; never mp4/wav/m2) and `log/done.txt`, then `git push`. If the push fails, say so in the message and paste the done.txt line so he can add it.
 
 ## Never
