@@ -1,0 +1,8 @@
+2026-12-02 (Wed, HISTORY day) — unattended run decisions
+- Topic from queue/2026-12-02_shivaji-agra (queue wins). Narrator: straight storyteller.
+- Script kept as queued except 3 small fact fixes after checking Sarkar, "Shivaji and His Times" ch. VI:
+  1. "पाँच मार्च" -> "मार्च" (Sarkar says ~3rd week of March; 5 March not confirmed).
+  2. Hiroji wore Shivaji's gold wristlet (कड़ा), not a ring (अंगूठी).
+  3. Added one line in ch.6: most books say 17 Aug, Sarkar says 19 Aug.
+- Wikimedia API was rate-limiting (429); images pulled with retries + Cleveland Museum (CC0). Met API is gone (410), AIC images 403.
+- Demand proof: Raja Shivaji film Rs 110 cr India gross (Pinkvilla). YouTube view counts not readable from here.

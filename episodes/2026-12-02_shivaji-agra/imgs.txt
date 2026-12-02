@@ -1,0 +1,34 @@
+# museums (CC0) first
+ramsingh|cma:170846
+aurang_cma|cma:124012
+aurang_cma2|cma:101357
+aurang_shamsa|cma:170848
+agra_fort90|cma:313226
+agra_khas90|cma:313225
+padshah_proc|aic:49336
+azam|aic:28290
+# Wikimedia Commons (public domain)
+darbar_dhurandhar|wiki:File:Raja Shivaji at Aurangzeb's Darbar- M V Dhurandhar.jpg
+shivaji_bm|wiki:File:Shivaji British Museum.jpg
+shivaji_eq|wiki:File:Equestrian portrait of Shivaji.jpg
+shivaji|wiki:File:Portrait of Shivaji.jpg
+aurangzeb|wiki:File:Anonymous - Portrait of Emperor Aurangzeb - 1955.7.32 - Yale University Art Gallery.jpg
+aurangzeb2|wiki:File:Aurangzeb (r. 1658-1707).jpg
+aurang_darbar|wiki:File:Aurangzeb enthroned in a darbar scene.jpg
+jaisingh|wiki:File:Jai Singh and Shivaji.jpg
+jaisingh1|wiki:File:Jai Singh I.png
+agra_court|wiki:File:Agra - The Great Court of the Fort about 1865.jpg
+agra_view|wiki:File:Agra - View from the Fort.jpg
+agra_harem|wiki:File:Agra - Pavilions in the Harem Court.jpg
+mathura|wiki:File:Edwin Lord Weeks - Along the Ghats, Mathura.jpg
+raigad|wiki:File:Raigad Fort-Rigad.JPG
+raigad_nag|wiki:File:Nagarkhana, Raigad Fort, India.jpg
+horseman|wiki:File:Mahratta Light Horseman.jpg
+infantry|wiki:File:A Mughal Infantryman.jpg
+dowlatabad|wiki:File:The Fortress of Dowlatabad in the Deccan.png
+alamgir_horse|cma:146191
+ascetics|cma:146186
+yogi_raja|cma:137767
+blue_horse|cma:314469
+moti_masjid|cma:668290
+jain_ascetic|cma:143314
