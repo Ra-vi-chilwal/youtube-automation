@@ -70,6 +70,7 @@ bash setup.sh && source .studio/env.sh
 python3 $CHS_ENGINE/../scripts/voice.py script.txt vo.wav --voice hf_alpha --lang hi
 ```
 - Voice is **hf_alpha** (female), the owner's choice since 2026-12-02. Don't switch back to hm_omega.
+- **Background music (from 2026-12-03, every video):** `mkdir -p music && cp ~/yt/music/errigal.mp3 music/` in the episode folder before rendering. The engine loops it, levels it and ducks it under the voice, replacing the generated score. Don't commit the episode's `music/` copy.
 This writes `vo.wav`, `words.json` (word timings, in the script's own words, so `T('<exact Hindi phrase>')` works) and `chapters.json`.
 
 ## 4. Pictures (15–30 per film)
@@ -117,7 +118,8 @@ DESCRIPTION:
 🖼 Picture credits
 <every m2/*.credit.txt actually used>
 Maps: Natural Earth (public domain); historical borders: historical-basemaps by A. Ourednik
-Narration voice: Kokoro (Apache-2.0) · Music: generated, original
+Narration voice: Kokoro (Apache-2.0)
+Music: "Errigal" by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0 License, http://creativecommons.org/licenses/by/4.0/
 
 <3–5 hashtags>
 
