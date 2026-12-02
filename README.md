@@ -7,7 +7,7 @@ Roz subah ek **Hindi video (MP4)**: Mon/Wed/Fri/Sun **history**, Tue/Thu/Sat **k
 |---|---|
 | Topic | Pehle `queue/` dekha jaata hai. Waha kuch na ho, toh YouTube par abhi jo history topics views le rahe hain, unme se ek naya topic chuna jaata hai (`log/done.txt` mein jo pehle ban chuke hain, woh repeat nahi hote) |
 | Research + script | Reliable sources se facts, ~10 min ki Hindi script, legends alag se mark |
-| Voice | Free Kokoro Hindi voice (`hm_omega`) |
+| Voice | Free Kokoro Hindi voice (`hf_alpha`) |
 | Video | [Complete History Studio](https://github.com/MoneyMasteryHub/free-claude-video-skills) skill par hamare Hindi patches (Devanagari text, Hindi voice). Har baar original page se fresh download hoti hai |
 | Pictures | Sirf free/public-domain: Wikimedia Commons, The Met, Cleveland Museum, Art Institute of Chicago |
 | Delivery | `video.mp4` + `thumbnail.jpg` + `upload.txt` Claude chat mein |

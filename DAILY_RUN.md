@@ -67,7 +67,8 @@ bash setup.sh && source .studio/env.sh
 
 ## 3. Voice and timings (~8 min)
 ```bash
-python3 $CHS_ENGINE/../scripts/voice.py script.txt vo.wav --voice hm_omega --lang hi
+python3 $CHS_ENGINE/../scripts/voice.py script.txt vo.wav --voice hf_alpha --lang hi
+- Voice is **hf_alpha** (female), the owner's choice since 2026-12-02. Don't switch back to hm_omega.
 ```
 This writes `vo.wav`, `words.json` (word timings, in the script's own words, so `T('<exact Hindi phrase>')` works) and `chapters.json`.
 
