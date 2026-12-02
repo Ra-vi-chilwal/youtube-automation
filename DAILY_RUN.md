@@ -30,6 +30,10 @@ bash setup.sh && source .studio/env.sh
   - Cold open on the most dramatic true moment (exact date and place), then "ये है ___ की पूरी कहानी".
   - Chapter lines in exactly this form: `[CHAPTER: अध्याय एक | <title>]` (7–9 chapters).
   - End with a question to the viewer, then "कमेंट में ज़रूर बताना".
+  - **Channel outro (every video, history and KAHANI, also queue scripts):** the script's very last line is always
+    `ऐसी ही और कहानियों के लिए, सब्सक्राइब कीजिए किस्सा-कोठरी.` (the channel is **Kissa-Kothri**, @Kissa-Kothri).
+    If a queued script lacks it, add only this line at the end. Show `statement(..., 'सब्सक्राइब करें', sub='किस्सा-कोठरी')` on it in episode.py,
+    and keep the last ~15 s calm (a slow push on one picture) so the YouTube end screen fits there.
   - Mark legends ("कहते हैं", "ये किस्सा है, सबूत नहीं") and say where historians disagree. Cut anything you couldn't verify.
   - Keep a neutral, respectful tone on religion, caste and politics. No gore.
   - Use a different storytelling device from the last line of `log/done.txt` (an object narrating, a city, a witness, or a straight storyteller), so the channel never looks templated.
@@ -45,7 +49,7 @@ bash setup.sh && source .studio/env.sh
   - अकबर-बीरबल and तेनालीराम (folklore)
   - regional लोक कथाएँ
   - stories behind proverbs ("…वाली कहावत कैसे बनी")
-- Style: told like a grandmother's / दास्तानगो's story. Warm and dramatic, with dialogue and suspense, and a clear "सीख" at the end. Open on the most gripping moment of the story, then "आज की कहानी है ___".
+- Style: told like a grandmother's / दास्तानगो's story. Warm and dramatic, with dialogue and suspense, and a clear "सीख" at the end. Open on the most gripping moment of the story, then "आज की कहानी है ___". End with the सीख, the question to the viewer, "कमेंट में ज़रूर बताना", and the channel outro line from section 2.
 - **Tell the complete story. Never cut it short.** Aim for **10–11 minutes (~1,350–1,550 words)**. If the story is naturally shorter, add its setting (Akbar's court and Fatehpur Sikri, or Ujjain and Vikramaditya), a second related किस्सा, or the story behind it. Don't pad it with repetition. Use 6–9 chapters with the same `[CHAPTER: अध्याय एक | <title>]` lines.
 - Be honest about where a tale comes from, in one or two lines ("ये कहानी पंचतंत्र से है, जिसका श्रेय विष्णु शर्मा को दिया जाता है"; "अकबर-बीरबल के किस्से लोककथाएँ हैं, इतिहास नहीं").
 - Pictures for the main series:
