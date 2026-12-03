@@ -14,7 +14,7 @@ Cast: AKBAR, BIRBAL, COURTIER, COURTIER2, SOLDIER, POOR_MAN, SERVANT, VIKRAM, BE
 import math, random, os, sys
 sys.path.insert(0, os.environ.get('CHS_ENGINE', os.path.expanduser('~/yt/.studio/complete-history-studio/engine')))
 import skia
-from core import (draw_char3, HEAD_CY, HEAD_R, BODY_TOP, BODY_BOT, fp, ink, shape, circ, rect, poly, ease, K,
+from core import (draw_char3, HEAD_CY, HEAD_R, BODY_TOP, BODY_BOT, fp, ink, shape, circ, rect, poly, oval, ease, K,
                   blink, walk_legs, lerp, radial, linear, C, hx, vignette)
 
 INK = '#2A1D12'
@@ -256,3 +256,81 @@ def toon(draw, push=(1.0, 1.06), focus=(960, 600)):
 def says(film, phrase, nth=1):
     """(t0, t1) while a phrase is spoken: talk = t0 <= t <= t1  (use for mouth flaps and speech bubbles)"""
     return film.cue(phrase, nth), film.end(phrase, nth)
+
+
+# ---------------------------------------------------------------- everyday cast for kids moral stories (गाँव, अमीर-गरीब, लालची, जादुई)
+SETH = dict(skin='#E0A878', skin_d='#C08858', **_c('#F2C84A'), hair='slick', hair_col='#1E1610', moustache=True,
+            pagdi='#D94F4A', pagdi_band='#F2C84A', jama='#FFF3C4', sash='#D94F4A', pearls=True, fat=True)
+SETHANI = dict(skin='#E0A878', skin_d='#C08858', **_c('#D94F70'), hair='long', hair_col='#1E1610', hat='veil', hat_col='#F2A0B8',
+               jama='#F27A9A', pearls=True, bindi=True)
+FARMER = dict(skin=SKIN2, skin_d=SKIN2_D, **_c('#F2F0E8'), hair='slick', hair_col='#1E1610', moustache=True,
+              pagdi='#F2F0E8', dhoti='#F7F4EC')
+WOMAN = dict(skin=SKIN, skin_d=SKIN_D, **_c('#3A8E6E'), hair='long', hair_col='#1E1610', hat='veil', hat_col='#E8B04A',
+             jama='#4AA07E', bindi=True)
+OLD_MAN = dict(skin=SKIN2, skin_d=SKIN2_D, **_c('#E8E4DA'), hair='bald', hair_col='#E8E4DA', beard_white=True,
+               dhoti='#F2EEE6', glasses=True)
+BOY = dict(skin=SKIN, skin_d=SKIN_D, **_c('#3A7EC8'), hair='slick', hair_col='#1E1610', dhoti='#E8E0CE')
+GIRL = dict(skin=SKIN, skin_d=SKIN_D, **_c('#E05A8E'), hair='long', hair_col='#1E1610', jama='#F28AB4', bindi=True)
+MILKMAN = dict(skin=SKIN2, skin_d=SKIN2_D, **_c('#F2F0E8'), hair='slick', hair_col='#1E1610', moustache=True, pagdi='#3A7EC8', dhoti='#F7F4EC')
+# children: use the same actor() with s about 0.6 of an adult
+
+def house_inside(c, t=0.0, rich=False):
+    _grad(c, '#F6E2B8' if rich else '#E8CFA0', '#E0C08A' if rich else '#D2B07A', 0, 760)
+    if rich:
+        for x in (300, 1620): _arch(c, x, 700, 260, 500, '#F9EDD2', '#C9A227')
+        rect(c, 760, 220, 1160, 480, '#C9A227', 5, r=12); rect(c, 790, 250, 1130, 450, '#7A3E8E', 3, r=8)
+    else:
+        rect(c, 760, 260, 1060, 480, '#9CC9DE', 5); c.drawLine(910, 260, 910, 480, ink(5)); c.drawLine(760, 370, 1060, 370, ink(5))
+        for k in range(4): circ(c, 300 + k * 70, 640, 30, '#B8763E', 4)   # clay pots on a shelf
+        rect(c, 250, 670, 560, 690, '#7A5A3A', 4)
+    rect(c, 0, 760, 1920, 1080, '#C89A64' if not rich else '#B3262A', 0)
+
+def market(c, t=0.0):
+    _grad(c, '#9FD3E6', '#F6EBD0', 0, 700)
+    for i, x in enumerate((240, 720, 1200, 1680)):
+        rect(c, x - 200, 420, x + 200, 760, '#E2B77E', 5)
+        cols = ('#D94F4A', '#3A8E6E', '#E8B04A', '#3A7EC8')
+        p = skia.Path(); p.moveTo(x - 230, 430); p.lineTo(x + 230, 430); p.lineTo(x + 200, 360); p.lineTo(x - 200, 360); p.close(); shape(c, p, cols[i], 5)
+        for k in range(5): circ(c, x - 140 + k * 70, 720, 26, ('#F2A33A', '#8EC44A', '#D94F4A', '#F2D24A', '#9A5AC8')[k], 3)
+    rect(c, 0, 760, 1920, 1080, '#D8B47E', 0)
+
+def river_day(c, t=0.0):
+    _grad(c, '#9FD3E6', '#E6F4F8', 0, 600)
+    circ(c, 1650, 150, 70, '#FFE08A', 4)
+    poly(c, [(0, 620), (500, 560), (1000, 600), (1500, 550), (1920, 600), (1920, 760), (0, 760)], '#7EB86A', 4)
+    _grad(c, '#4A9AC8', '#2A6A98', 760, 1080)
+    for k in range(14):
+        x0 = (k * 150 + t * 40) % 2000 - 40; yy = 800 + (k % 5) * 50; c.drawLine(x0, yy, x0 + 90, yy, ink(3, '#BEE4F4', 180))
+
+def cow(c, x, y, s=1.0, t=0.0, col='#F2F0E8'):
+    c.save(); c.translate(x, y); c.scale(s, s)
+    for lx in (-90, -50, 50, 90): c.drawLine(lx, -60, lx, 0, ink(12))
+    oval(c, -140, -200, 140, -50, col, 5)
+    for (sx, sy) in ((-60, -150), (40, -110)): oval(c, sx - 30, sy - 20, sx + 30, sy + 20, '#5A4A3A', 0)
+    hb = 6 * math.sin(t * 2)
+    oval(c, 110, -260 + hb, 230, -150 + hb, col, 5); oval(c, 190, -200 + hb, 250, -160 + hb, '#F2B8B0', 4)
+    circ(c, 150, -225 + hb, 8, INK, 0.1)
+    for hx_ in (130, 180): c.drawLine(hx_, -255 + hb, hx_ - 10, -295 + hb, ink(8, '#C9A227'))
+    c.drawLine(-140, -150, -175, -90 + 10 * math.sin(t * 3), ink(6))
+    c.restore()
+
+def glow_pot(c, x, y, s=1.0, t=0.0):
+    """a magic (जादुई) pot that glows and sparkles"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    c.drawCircle(0, -90, 170, fp('#FFE08A', 90 + 40 * math.sin(t * 4), blur=40))
+    poly(c, [(-80, -170), (80, -170), (110, -100), (80, -20), (-80, -20), (-110, -100)], '#C9A227', 5)
+    rect(c, -90, -185, 90, -165, '#8E6A1A', 4, r=6)
+    for k in range(6):
+        a = t * 2 + k; r_ = 120 + 30 * math.sin(t * 3 + k)
+        sx, sy = r_ * math.cos(a), -110 + r_ * math.sin(a) * .6
+        c.drawLine(sx - 10, sy, sx + 10, sy, ink(3, '#FFF6C8')); c.drawLine(sx, sy - 10, sx, sy + 10, ink(3, '#FFF6C8'))
+    c.restore()
+
+def magic_tree(c, x, y, s=1.0, t=0.0):
+    c.save(); c.translate(x, y); c.scale(s, s)
+    rect(c, -40, -420, 40, 0, '#7A5A3A', 5)
+    for (cx, cy, r) in ((-120, -470, 150), (110, -480, 160), (0, -600, 170)): circ(c, cx, cy, r, '#4A9A5A', 5)
+    for k in range(9):
+        a = k * .7; circ(c, 200 * math.cos(a) * .9, -520 + 120 * math.sin(a), 22, '#F2C84A', 3)
+    c.drawCircle(0, -500, 300, fp('#FFF2A8', 40 + 20 * math.sin(t * 3), blur=60))
+    c.restore()

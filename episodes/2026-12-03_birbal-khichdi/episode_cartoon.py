@@ -13,7 +13,7 @@ T, E = film.cue, film.end
 D = os.path.dirname(os.path.abspath(__file__))
 CH = film.chapter_at
 IND = ParchmentMap(40, 4, 96, 44)
-doc = Doc(film, chapter_map=(IND, 78, 26, .3), chapter_subs={
+doc = Doc(film, chapter_map=None, chapter_subs={
     'बादशाह और बीरबल': 'अकबर 1556 – 1605', 'फ़तेहपुर सीकरी का दरबार': 'सोलहवीं सदी', 'सर्दी की एक शर्त': 'एक लोककथा',
     'तालाब में एक रात': 'आधी रात', 'दीये का इल्ज़ाम': 'अगली सुबह', 'बीरबल की खिचड़ी': 'एक हांडी, एक सबक़',
     'इंसाफ़': 'बादशाह की भूल', 'कहानी की सीख': 'तीन सीख'})
@@ -94,6 +94,8 @@ def coins(c, t):
 
 def court_bg(c, t): darbar(c, t)
 GROUND = 1010
+CAST_COURT = lambda **k: [X(AKBAR, 1510, 760, .62, face=-.4, **k.get('ak', {})), X(COURTIER, 260, GROUND, .8, face=.3, **k.get('c1', {})),
+                          X(COURTIER2, 560, GROUND, .8, face=.3, **k.get('c2', {})), X(BIRBAL, 880, GROUND, .85, face=.4, **k.get('b', {}))]
 
 # =================================================================== cold open (cartoon)
 S(0, night_pond_set, push=(1.0, 1.1), focus=(1270, 500))
@@ -109,32 +111,26 @@ S(T('आज की कहानी है') - .2, courtyard, X(AKBAR, 420, 1250,
 
 # =================================================================== 1. the emperor and Birbal (real facts: paintings)
 S(CH('बादशाह और बीरबल') + 1.4, village, X(DADI, 960, GROUND, 1.0, talk=[sp('तो आओ, आज की सर्द', 'और कहानी सुनो')], face=0), push=(1.0, 1.08))
-ART(T('पर कहानी से पहले') - .2, 'akbar_court', frm=(.5, .5, 1.0), to=(.5, .45, 1.1), portrait=.5)
-ART(T('अकबर और बीरबल, दोनों') - .2, 'akbar_lion', frm=(.5, .4, 1.0), to=(.5, .35, 1.08), portrait=.3)
-ART(T('जलालुद्दीन मुहम्मद अकबर') - .2, 'akbar_goshawk', frm=(.5, .4, 1.0), to=(.5, .35, 1.1), portrait=.3)
-ART(T('और बीरबल का असली नाम') - .2, 'birbal', frm=(.5, .4, 1.0), to=(.5, .35, 1.1), portrait=.32)
-doc.map(T('उनका जन्म पंद्रह सौ') - .3, IND, [(T('उनका जन्म पंद्रह सौ') - .3, 79, 25.5, .7), (T('कालपी के पास'), 79, 26.5, 1.3)],
-        layers=[IND.place('दिल्ली', 77.21, 28.61, T('उनका जन्म पंद्रह सौ'), None), IND.place('आगरा', 78.01, 27.18, T('उनका जन्म पंद्रह सौ') + .4, None),
-                IND.place('कालपी', 79.75, 26.12, T('कालपी के पास') - .3, None, size=44)])
+S(T('पर कहानी से पहले') - .2, court_bg, *CAST_COURT(), push=(1.0, 1.05))
+S(T('अकबर और बीरबल, दोनों') - .2, palace_terrace, X(AKBAR, 760, GROUND + 60, 1.1, face=.3, mouth='smile'), X(BIRBAL, 1180, GROUND + 60, 1.1, face=-.3, mouth='smile'))
+S(T('जलालुद्दीन मुहम्मद अकबर') - .2, court_bg, X(AKBAR, 960, 1300, 1.6, face=.1, mouth='smile', arms=('down', 'gesture')), push=(1.0, 1.06))
+S(T('और बीरबल का असली नाम') - .2, court_bg, X(BIRBAL, 960, 1300, 1.6, face=-.1, mouth='smile'), push=(1.0, 1.06))
+S(T('उनका जन्म पंद्रह सौ') - .2, village, X(BOY, 960, GROUND, .6, face=.2, mouth='smile'), X(WOMAN, 700, GROUND, .9, face=.3), push=(1.0, 1.06))
 S(T('वो एक ब्राह्मण कवि थे') - .2, court_bg, X(AKBAR, 1510, 760, .62, face=-.4), X(BIRBAL, 800, GROUND, .9, face=.4, talk=[sp('वो एक ब्राह्मण कवि थे', 'दरबार तक पहुँचे')], arms=('gesture', 'down')), push=(1.0, 1.05))
 S(T('अकबर ने उन्हें बीरबल नाम') - .2, court_bg, X(AKBAR, 1510, 760, .62, face=-.4, arms=('down', 'gesture'), talk=[sp('अकबर ने उन्हें बीरबल नाम', 'राजा का ख़िताब भी')]),
   X(BIRBAL, 800, GROUND, .9, face=.4, eyes='closed', mouth='smile', arms=('present', 'present')), push=(1.0, 1.08), focus=(1100, 600))
 S(T('वो बादशाह के सबसे क़रीबी') - .2, palace_terrace, X(AKBAR, 760, GROUND + 60, 1.1, face=.3, talk=[sp('वो बादशाह के सबसे क़रीबी', 'से एक बन गए')]), X(BIRBAL, 1180, GROUND + 60, 1.1, face=-.3, arms=('chin', 'down')))
 S(T('पर जो किस्से आज हम') - .2, village, X(DADI, 760, GROUND, 1.0, face=.3, talk=[sp('पर जो किस्से आज हम', 'ज़ुबान से आए हैं')], arms=('gesture', 'down')), push=(1.0, 1.06))
-ART(T('इतिहासकार इन्हें लोककथाएँ') - .2, 'cooks', frm=(.5, .35, 1.1), to=(.5, .3, 1.35))
+S(T('इतिहासकार इन्हें लोककथाएँ') - .2, village, X(DADI, 960, GROUND, 1.0, face=0, eyes='half', talk=[sp('इतिहासकार इन्हें लोककथाएँ', 'मानते हैं')]), push=(1.0, 1.08))
 S(T('सदियों तक दादी नानी') - .2, village, X(DADI, 960, 1300, 1.6, face=.1, talk=[sp('सदियों तक दादी नानी', 'नया मसाला जुड़ता गया')]), push=(1.0, 1.05))
 S(T('तो आज की कहानी भी') - .2, court_bg, X(BIRBAL, 960, 1300, 1.6, face=.2, eyes='half', mouth='smirk', arms=('chin', 'down')), push=(1.0, 1.05))
 
 # =================================================================== 2. Fatehpur Sikri (real places: photos + map), then the court in cartoon
-ART(CH('फ़तेहपुर सीकरी का दरबार') + 1.4, 'fs_panch', frm=(.5, .5, 1.0), to=(.5, .45, 1.15))
-doc.map(T('आगरा से कुछ कोस') - .3, IND, [(T('आगरा से कुछ कोस') - .3, 78.5, 26.8, 1.3), (T('फ़तेहपुर सीकरी.'), 77.9, 27.1, 3.0)],
-        layers=[IND.place('आगरा', 78.01, 27.18, T('आगरा से कुछ कोस'), None, size=44), IND.place('फ़तेहपुर सीकरी', 77.66, 27.09, T('फ़तेहपुर सीकरी.') - .3, None, size=44),
-                IND.route([(78.01, 27.18), (77.66, 27.09)], T('फ़तेहपुर सीकरी.') - .2, 1.4, OXBLOOD)])
-ART(T('ऊँचे दरवाज़े') - .2, 'diwan_khas', frm=(.5, .5, 1.0), to=(.55, .45, 1.18))
-ART(T('कहते हैं कि इसी महल') - .2, 'beerbul_bourne', frm=(.5, .5, 1.0), to=(.5, .45, 1.15))
-ART(T('आज भी उस इमारत') - .2, 'beerbul_dpla', frm=(.5, .45, 1.15), to=(.5, .45, 1.0))
-CAST_COURT = lambda **k: [X(AKBAR, 1510, 760, .62, face=-.4, **k.get('ak', {})), X(COURTIER, 260, GROUND, .8, face=.3, **k.get('c1', {})),
-                          X(COURTIER2, 560, GROUND, .8, face=.3, **k.get('c2', {})), X(BIRBAL, 880, GROUND, .85, face=.4, **k.get('b', {}))]
+S(CH('फ़तेहपुर सीकरी का दरबार') + 1.4, palace_terrace, push=(1.0, 1.08))
+S(T('आगरा से कुछ कोस') - .2, palace_terrace, X(AKBAR, 960, GROUND + 60, 1.0, face=.1, arms=('down', 'gesture'), mouth='smile'), push=(1.0, 1.06))
+S(T('ऊँचे दरवाज़े') - .2, court_bg, *CAST_COURT(), push=(1.0, 1.1), focus=(1500, 400))
+S(T('कहते हैं कि इसी महल') - .2, courtyard, X(BIRBAL, 960, GROUND, .9, face=0, mouth='smile', arms=('gesture', 'down')))
+S(T('आज भी उस इमारत') - .2, courtyard, push=(1.0, 1.1), focus=(960, 400))
 S(T('दरबार में बड़े बड़े विद्वान') - .2, court_bg, *CAST_COURT(), push=(1.0, 1.05))
 S(T('और इन सबके बीच, बीरबल') - .2, court_bg, *CAST_COURT(), push=(1.0, 1.6), focus=(880, 640))
 S(T('बीरबल के पास न तलवार') - .2, court_bg, X(SOLDIER, 600, GROUND, .9, face=.4), X(BIRBAL, 1200, GROUND, .9, face=-.3, arms=('down', 'down'), eyes='half'), push=(1.0, 1.05))
@@ -229,7 +225,7 @@ S(T('उसी दिन उस ग़रीब') - .2, court_bg, X(AKBAR, 1510,
   X(POOR_MAN, 900, GROUND, .85, face=.4, eyes='wide', mouth='open', arms=('present', 'present')), after=lambda c, t: coins(c, t) if t > T('और उसे उसका पूरा') else None)
 S(T('कहानी के कुछ रूपों में') - .2, court_bg, X(POOR_MAN, 960, 1300, 1.6, face=.1, eyes='closed', mouth='open', arms=('present', 'present')), push=(1.0, 1.06))
 S(T('और बीरबल? उन्होंने') - .2, courtyard, X(AKBAR, 600, GROUND, .9, face=.4, mouth='open', eyes='closed'), X(BIRBAL, 1320, GROUND, .9, face=-.4, mouth='smile'), after=low_pot)
-ART(T('ये किस्सा कई अलग') - .2, 'cooks', frm=(.5, .8, 1.3), to=(.5, .8, 1.6))
+S(T('ये किस्सा कई अलग') - .2, village, X(DADI, 960, GROUND, 1.0, talk=[sp('ये किस्सा कई अलग', 'कहीं महल की छत')]))
 S(T('पर खिचड़ी की हांडी हर रूप') - .2, courtyard, before=rig(960), push=(1.0, 1.1), focus=(960, 330))
 
 # =================================================================== 8. the lessons
@@ -237,10 +233,8 @@ S(CH('कहानी की सीख') + 1.4, village, X(DADI, 960, GROUND, 1.
 S(T('पहली सीख') - .2, court_bg, X(POOR_MAN, 960, 1300, 1.6, face=.1, eyes='half', mouth='flat'))
 S(T('दूसरी सीख') - .2, courtyard, X(BIRBAL, 960, 1300, 1.6, face=-.1, eyes='half', mouth='smirk', arms=('chin', 'down')), before=rig(1500))
 S(T('और तीसरी सीख, अकबर की') - .2, court_bg, X(AKBAR, 960, 1300, 1.6, face=.1, mouth='smile', arms=('present', 'down')))
-doc.map(T('बीरबल की असली ज़िंदगी') - .3, IND, [(T('बीरबल की असली ज़िंदगी') - .3, 76, 30, .8), (T('उत्तर पश्चिम की पहाड़ियों'), 74.5, 31.0, .75)],
-        layers=[IND.place('आगरा', 78.01, 27.18, T('बीरबल की असली ज़िंदगी'), None, size=40), IND.place('मलंदरी दर्रा', 72.55, 34.55, T('उत्तर पश्चिम की पहाड़ियों') - .2, None, size=40),
-                IND.route([(78.01, 27.18), (77.21, 28.61), (74.3, 31.5), (73.0, 33.7), (72.55, 34.55)], T('उत्तर पश्चिम की पहाड़ियों') - .3, 2.5, OXBLOOD)])
-ART(T('कहते हैं कि अकबर ने उनके') - .2, 'akbar_aged', frm=(.5, .3, 1.0), to=(.5, .27, 1.1), portrait=.3)
+S(T('बीरबल की असली ज़िंदगी') - .2, forest_night, X(BIRBAL, 960, GROUND, .9, face=0, eyes='closed', mouth='flat'), push=(1.0, 1.06))
+S(T('कहते हैं कि अकबर ने उनके') - .2, court_bg, X(AKBAR, 960, 1300, 1.6, face=.1, eyes='closed', mouth='flat', brow_tilt=1))
 S(T('पर बीरबल की अक़्ल') - .2, village, X(DADI, 700, GROUND, 1.0, face=.3, talk=[sp('पर बीरबल की अक़्ल', 'में ज़िंदा है')]), X(BIRBAL, 1250, GROUND, .95, face=-.3, mouth='smile'))
 S(T('तो अब तुम बताओ') - .2, court_bg, *CAST5(b=dict(talk=[sp('तो अब तुम बताओ', 'किस्सा कौन सा है')], arms=('gesture', 'down'))))
 S(T('कमेंट में ज़रूर') - .2, courtyard, X(AKBAR, 620, GROUND, .95, face=.3, arms=('down', 'gesture')), X(BIRBAL, 1300, GROUND, .95, face=-.3, arms=('gesture', 'down'), talk=[sp('कमेंट में ज़रूर बताना')]), before=rig(960))
@@ -255,18 +249,9 @@ def words(c, t):
     statement(c, t, T('एक हांडी खिचड़ी से') - .1, T('आज की कहानी है') - .3, 'एक हांडी खिचड़ी')
     title_card(c, t, T('आज की कहानी है') + .6, CH('बादशाह और बीरबल') - .2, 'आज की कहानी', 'बीरबल की खिचड़ी')
     # 1 (real facts)
-    caption(c, t, T('पर कहानी से पहले') + .3, T('अकबर और बीरबल, दोनों') - .4, 'अकबर का दरबार, अकबरनामा', 'Basawan, c. 1590–95 · public domain', 'असली इतिहास')
-    name_card(c, t, T('अकबर और बीरबल, दोनों') + .3, T('जलालुद्दीन मुहम्मद अकबर') - .5, 'बादशाह', 'अकबर', 'मुग़ल बादशाह', 'Govardhan, c. 1630 · public domain', x=1000)
-    name_card(c, t, T('जलालुद्दीन मुहम्मद अकबर') + .3, T('और बीरबल का असली नाम') - .5, 'जलालुद्दीन मुहम्मद', 'अकबर', 'राज: 1556 – 1605', 'Akbar and Jahangir, c. 1602–4 · Cleveland Museum of Art, CC0', x=1000)
-    name_card(c, t, T('और बीरबल का असली नाम') + .3, T('उनका जन्म पंद्रह सौ') - .5, 'राजा', 'बीरबल', 'असली नाम: महेश दास', 'Mughal portrait · public domain', x=1000)
-    year_title(c, t, T('उनका जन्म पंद्रह सौ') - .1, T('वो एक ब्राह्मण कवि थे') - .4, 1528, 'कालपी के पास')
     statement(c, t, T('अकबर ने उन्हें बीरबल नाम') + .3, T('वो बादशाह के सबसे क़रीबी') - .3, 'महेश दास से राजा बीरबल', y=H - 160, size=80)
     note(c, t, T('पर जो किस्से आज हम'), T('तो आज की कहानी भी') - .3, 'इतिहास नहीं, लोककथा')
-    caption(c, t, T('इतिहासकार इन्हें लोककथाएँ') + .3, T('सदियों तक दादी नानी') - .4, 'तूती-नामा का एक पन्ना', 'Mughal, c. 1560 · Cleveland Museum of Art, CC0')
     # 2
-    caption(c, t, CH('फ़तेहपुर सीकरी का दरबार') + 1.8, T('आगरा से कुछ कोस') - .4, 'फ़तेहपुर सीकरी, पंच महल', 'Photo: Diego Delso, CC BY-SA 3.0')
-    caption(c, t, T('ऊँचे दरवाज़े') + .3, T('कहते हैं कि इसी महल') - .4, 'फ़तेहपुर सीकरी, दीवान-ए-ख़ास', 'Photo: Clément Bardot, CC BY-SA 4.0')
-    caption(c, t, T('कहते हैं कि इसी महल') + .3, T('आज भी उस इमारत') - .4, 'बीरबल का महल, फ़तेहपुर सीकरी', 'Samuel Bourne, c. 1870 · public domain')
     note(c, t, T('आज भी उस इमारत'), T('दरबार में बड़े बड़े विद्वान') - .3, 'इतिहासकारों को शक')
     statement(c, t, T('उनकी अक़्ल.') - .1, T('जब भी दरबार में कोई') - .3, 'हथियार: अक़्ल', y=H - 160, size=90)
     # 3
@@ -277,13 +262,11 @@ def words(c, t):
     # 7
     statement(c, t, T('और उसे उसका पूरा') - .1, T('कहानी के कुछ रूपों में') - .3, 'पूरा इनाम', y=260)
     note(c, t, T('कहानी के कुछ रूपों में'), T('और बीरबल? उन्होंने') - .3, 'कहानी के अलग रूप')
-    caption(c, t, T('ये किस्सा कई अलग') + .3, T('पर खिचड़ी की हांडी हर रूप') - .4, 'तूती-नामा का एक पन्ना', 'Mughal, c. 1560 · Cleveland Museum of Art, CC0')
     # 8
     statement(c, t, T('पहली सीख') + .2, T('दूसरी सीख') - .3, 'फ़ैसले से पहले', sub='दूसरे की जगह खड़े होकर सोचो', y=260)
     statement(c, t, T('दूसरी सीख') + .2, T('और तीसरी सीख, अकबर की') - .3, 'बहस नहीं, एक तस्वीर', size=90, y=260)
     statement(c, t, T('और तीसरी सीख, अकबर की') + .2, T('बीरबल की असली ज़िंदगी') - .3, 'ग़लती मानना', sub='बड़प्पन है', y=260)
-    year_title(c, t, T('बीरबल की असली ज़िंदगी') - .1, T('पर बीरबल की अक़्ल') - .3, 1586, 'मलंदरी दर्रे की जंग')
-    caption(c, t, T('कहते हैं कि अकबर ने उनके') + .3, T('पर बीरबल की अक़्ल') - .4, 'बूढ़े अकबर का चित्र', 'c. 1640–50 · Cleveland Museum of Art, CC0')
+    year_title(c, t, T('बीरबल की असली ज़िंदगी') - .1, T('पर बीरबल की अक़्ल') - .3, 1586, 'मलंदरी दर्रे की जंग', dark=True)
     statement(c, t, T('तो अब तुम बताओ') + .3, T('कमेंट में ज़रूर') + 1.5, 'आप क्या करते?', sub='कमेंट में बताइए', y=260)
     statement(c, t, T('ऐसी ही और कहानियों') + .2, film.end_time, 'सब्सक्राइब करें', sub='किस्सा-कोठरी', y=260)
 

@@ -24,36 +24,18 @@ DESCRIPTION:
 - Wikipedia, "Birbal" (Mahesh Das; title Raja; death at Malandari Pass 1586; tales as 19th-century oral folklore): https://en.wikipedia.org/wiki/Birbal
 - USC Digital Folklore Archives, "Akbar and Birbal: Kichri Story": https://folklore.usc.edu/?p=25145
 
-🖼 Picture credits
-- Court of Akbar, Akbarnama, Basawan, c. 1590–95 — Wikimedia Commons, public domain
-- Birbal, Mughal portrait — Wikimedia Commons, public domain
-- Akbar with Lion and Calf, Govardhan, c. 1630 — Wikimedia Commons, public domain
-- Akbar Mounting his Horse, attr. Sur Das Gujarati, Chester Beatty Akbar Nama — Cleveland Museum of Art via Wikimedia Commons, CC0
-- Akbar and Jahangir examine a goshawk, c. 1602–4 — Cleveland Museum of Art, CC0
-- Portrait of the Aged Akbar, c. 1640–50 — Cleveland Museum of Art, CC0
-- Circumcision ceremony for Akbar's sons, Akbar-nama, Dharam Das, c. 1602–3 — Cleveland Museum of Art, CC0
-- Humayun defeating the Afghans, Akbar-nama, c. 1590 — Cleveland Museum of Art, CC0
-- Beerbul palace at Fatehpur Sikri, Samuel Bourne, c. 1870 — Wikimedia Commons (KITLV), public domain
-- The Palace of Beerbul (DPLA) — Wikimedia Commons, public domain
-- Diwan-i-Khas, Fatehpur Sikri — photo Clément Bardot, CC BY-SA 4.0
-- Panch Mahal, Fatehpur Sikri — photo Diego Delso, CC BY-SA 3.0
-- View on the Yamuna at Agra, Thomas & William Daniell — Wikimedia Commons, public domain
-- Raja Sansar Chand of Kangra and courtiers, c. 1783 — Cleveland Museum of Art, CC0
-- Maharaja Anup Singh of Bikaner Receives a Courtier, c. 1690 — Cleveland Museum of Art, CC0
-- A Mughal courtier, c. 1575 — Cleveland Museum of Art, CC0
-- Tuti-nama (Tales of a Parrot) pages, c. 1560 (three folios) — Cleveland Museum of Art, CC0
-- Jain Ascetic Walking Along a Riverbank, c. 1600 — Cleveland Museum of Art, CC0
-- Royal Women Celebrating Diwali, c. 1760 — Cleveland Museum of Art, CC0
-- A Princess on a Terrace with Attendants at Night, c. 1760 — Cleveland Museum of Art, CC0
-- A Night Scene of Shiva Puja, c. 1760–70 — Cleveland Museum of Art, CC0
-- Maharana Jagat Singh II Hunting Deer at Night, c. 1735–40 — Cleveland Museum of Art, CC0
-- Ink-and-wash drawings (pond at night, the khichdi pot): made for this video
-Maps: Natural Earth (public domain); historical borders: historical-basemaps by A. Ourednik
+🖼 Cartoon characters and scenes: drawn for Kissa-Kothri (original)
 Narration voice: Kokoro (Apache-2.0)
 Music: "Errigal" by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0 License, http://creativecommons.org/licenses/by/4.0/
 
 #AkbarBirbal #HindiKahani #BirbalKiKhichdi #KissaKothri #HindiStory
 
 TAGS: बीरबल की खिचड़ी, अकबर बीरबल, अकबर बीरबल की कहानी, हिंदी कहानी, Birbal ki khichdi, Akbar Birbal ki kahani, Akbar Birbal story in Hindi, Akbar Birbal, Birbal story, Hindi kahani, Hindi kahaniya, moral story Hindi, Birbal khichdi story, Akbar Birbal kissa, Fatehpur Sikri, Raja Birbal, Mahesh Das, lok katha, Kissa Kothri
-PINNED COMMENT: अगर आप उस दरबार में होते, तो उस ग़रीब के लिए क्या करते? 🤔 और अकबर-बीरबल का आपका सबसे पसंदीदा किस्सा कौन सा है? अगली कहानी आपके कमेंट से चुनी जा सकती है!
-CHECKLIST: Not made for kids · Language Hindi · Category Education · "Altered or synthetic content" = YES (AI voice) · Schedule 6–8 PM IST
+CHECKLIST: Made for kids = YES · Language Hindi · Category Film & Animation · "Altered or synthetic content" = YES (AI voice) · Schedule 6–8 PM IST
+
+===== SHORT =====
+SHORT TITLE: बीरबल की खिचड़ी 🍲 कभी नहीं पकेगी? #shorts
+SHORT DESCRIPTION: आग नीचे, हांडी ऊपर... बीरबल ने बादशाह को कैसे सबक़ सिखाया? पूरी कहानी चैनल पर 👉 @Kissa-Kothri
+#shorts #AkbarBirbal #HindiKahani
+SHORT TAGS: बीरबल की खिचड़ी, अकबर बीरबल, Akbar Birbal shorts, Birbal ki khichdi, Hindi kahani, Hindi cartoon, moral story, kids story Hindi, cartoon kahani, Kissa Kothri, shorts
+CHECKLIST: Made for kids = YES · "Altered or synthetic content" = YES (AI voice)

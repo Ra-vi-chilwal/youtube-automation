@@ -1,8 +1,31 @@
-# DAILY RUN: make today's Hindi video (history or kahani) and deliver the MP4
+# DAILY RUN: make today's Hindi cartoon kahani (video + Short) and deliver it
 
 You run unattended in a fresh cloud session every morning for Ravindar's **Hindi history/documentary YouTube channel**. Nobody is watching, so never ask questions: decide, and note your decisions in `notes.txt`. The result he receives is **video.mp4 + thumbnail.jpg + upload.txt**, sent with SendUserFile. He uploads them himself.
 
 Time budget: about 2.5 hours in total. The render itself takes ~40 minutes for 10 minutes of film.
+
+## ★ CURRENT MODE (owner's decision, 2026-12-03 evening) — read this first, it overrides the rest
+**Every day: one fully-CARTOON Hindi kahani for kids (long video) + one YouTube Short. No history videos for now.**
+
+1. **Topic = the type of cartoon kahani that gets the most views/likes right now.**
+   - Check vidIQ stats pages of the big Hindi cartoon-story channels, e.g. `vidiq.com/youtube-stats/channel/@hindikahaniyan/` (Hindi Kahaniya, 11.4M subs), plus 2–3 others you find (search "vidiq youtube stats Hindi kahaniya cartoon", "Hindi moral stories cartoon channel"). Look at their recent uploads and outliers (views vs their usual).
+   - On 2026-12-03 the winners were: **लालची ___ वाला** ("Lalchi Doodhwala", 5.67M, outlier >100x), **जादुई ___** ("Jadui Baas Ka Ghar" 16.3M, "Jadui Ped" 9.2M), **गरीब vs अमीर** ("4 Garib Betiya" 8.3M), and village food/comedy ("Gaon me Manchurian" 79.6K in 2 days).
+   - Pick that TYPE, but write an **original** story (your own plot, names and twist). Never copy another channel's plot, title or characters. Don't repeat a story in done.txt; vary the type day to day among the ones that are working.
+   - Write the real numbers you saw into notes.txt and the delivery message. Never invent numbers.
+2. **Script:** kids-friendly Hindi, simple words, lots of dialogue, a clear villain/greedy character who learns a lesson, a happy ending and a "सीख". About **7–9 minutes (~950–1,200 words)**, 5–7 chapters with `[CHAPTER: अध्याय एक | ...]`. Open on the most exciting moment, then "आज की कहानी है ___". End with the सीख, a question to the viewer, and the channel outro line `ऐसी ही और कहानियों के लिए, सब्सक्राइब कीजिए किस्सा-कोठरी.` No real history facts, dates or maps needed. Nothing scary, no violence, no meanness to children, no bad words.
+3. **Look: 100% cartoon.** Every shot is a cartoon scene from `tools/cartoon.py` (cast: FARMER, MILKMAN, SETH, SETHANI, WOMAN, OLD_MAN, BOY, GIRL, DADI-style specs, AKBAR/BIRBAL/kings if needed; sets: village, market, house_inside(rich=), courtyard, river_day, darbar, forest_night…; props: cow, glow_pot, magic_tree, coins, khichdi_rig). **No paintings, photos or maps anywhere**, and `Doc(film, chapter_map=None, ...)` so chapter cards are plain. Add new sets/props/costumes to `tools/cartoon.py` when the story needs them and commit them. Template: `episodes/2026-12-03_birbal-khichdi/episode_cartoon.py` (the `X` actor class, `scene()`, `S()`, talk ranges, walking, bubbles). Children are characters at s ≈ 0.6.
+4. **Short (every day):** `tools/shorts.py` makes a vertical 1080×1920 Short with its own voice (hf_alpha, a bit faster), burned-in Hindi subtitles and a title. Write `short_script.txt` (~90–110 words, 30–45 s): the hook in the first 2 seconds, the funniest/most surprising moment of today's story, a quick ending, last line "पूरी कहानी, किस्सा-कोठरी पर." Template: `episodes/2026-12-03_birbal-khichdi/short.py` (`python3 short.py stills` to check, `python3 short.py` to render → `short.mp4`; ~2 minutes). Keep characters within cx ± 280 of each scene's centre.
+5. **thumbnail.jpg:** cartoon (the 2 main characters big, funny expressions, the key prop, 2–3 huge words). See `thumbnail_cartoon.jpg` in the same folder.
+6. **upload.txt:** as in section 7, but checklist **Made for kids = YES** · Language Hindi · Category Film & Animation · "Altered or synthetic content" = YES (AI voice) · no pinned-comment line (comments are off on kids videos). Title style: "<कहानी का नाम> | Hindi Kahani | Moral Story | Cartoon". Add a second block for the Short:
+   ```
+   ===== SHORT =====
+   SHORT TITLE: <max ~60 chars, Hindi + #shorts>
+   SHORT DESCRIPTION: <1–2 lines + "पूरी कहानी चैनल पर" + 3 hashtags incl. #shorts>
+   SHORT TAGS: <8–12 tags>
+   CHECKLIST: Made for kids = YES · "Altered or synthetic content" = YES
+   ```
+7. **Deliver:** SendUserFile (proactive): `video.mp4`, `short.mp4`, `thumbnail.jpg`, `upload.txt`. Then the Hinglish message: today's story + type, one real number for that type, "video + short + thumbnail + upload.txt bhej diye, YouTube Studio mein upload karke 6-8 PM IST schedule kar do (Short bhi)".
+8. Log line: `YYYY-MM-DD | KAHANI | <कहानी> | type: <लालची/जादुई/गरीब-अमीर/...> | <title used>`. Commit `episode.py`, `short.py`, both scripts, `notes.txt`, `upload.txt`, `sources.md` (the demand numbers), `thumbnail.jpg`, and any `tools/cartoon.py` changes.
 
 ## 0. Setup (~5 min)
 ```bash
@@ -14,7 +37,7 @@ bash setup.sh && source .studio/env.sh
 - Read the skill's `SKILL.md` and its `references/doc.md`. Use `examples/kohinoor/` as your template; it's a working Hindi film.
 
 ## 1. Topic
-**Format of the day:** **every day → HISTORY** (owner's decision 2026-12-03: the KAHANI idea is dropped for now; section 2b is kept only for reference and is NOT used unless the owner turns it back on). A folder in `queue/` always wins, whatever the day.
+**Format of the day:** see **CURRENT MODE** above: every day is a cartoon KAHANI for kids + a Short. The HISTORY rules in this section and section 2 are paused. A folder in `queue/` always wins, whatever the day.
 
 1. If `queue/` has a folder dated today or earlier that isn't listed in `log/done.txt`, use the oldest one. Its `script.txt` is already written and fact-checked; don't rewrite it.
 2. Otherwise pick a **trending** topic, so views come in.
@@ -39,7 +62,7 @@ bash setup.sh && source .studio/env.sh
   - Use a different storytelling device from the last line of `log/done.txt` (an object narrating, a city, a witness, or a straight storyteller), so the channel never looks templated.
   - End sentences with "." (not "।"). The voice splits sentences on ".".
 
-## 2b. KAHANI days — PAUSED (owner dropped this on 2026-12-03; do not use)
+## 2b. KAHANI rules (used every day, together with CURRENT MODE above; where they differ, CURRENT MODE wins)
 - **Series order (the owner's choice, from 2026-12-03): first the complete अकबर-बीरबल series, then विक्रम-बेताल. No alternating.**
   - **Now: अकबर-बीरबल.** One well-known किस्सा per video (or 2 short linked ones), lots of dialogue and Birbal's wit. Never repeat one already in done.txt. Title: "<किस्से का नाम> | <hook> | Akbar Birbal Hindi Kahani". Go roughly in this order, skipping any already done:
     बीरबल की खिचड़ी (done 2026-12-03) · कौवों की गिनती · हथेली पर बाल क्यों नहीं · बैंगन की तारीफ़ · लकीर छोटी करो · जादुई छड़ी (चोर पकड़ना) · कुएँ का पानी किसका · मुर्गी पहले या अंडा · रेत और चीनी · बादशाह की मूँछ किसने खींची · मूर्खों की सूची · तीन सवाल · स्वर्ग की यात्रा · अकबर-बीरबल की पहली मुलाक़ात · then other well-known किस्से with proven demand.

@@ -1,0 +1,118 @@
+"""Vertical YouTube Short (1080x1920, 30 fps) from the cartoon cast — independent of the 16:9 film engine.
+
+    sys.path.insert(0, os.path.expanduser('~/yt/tools')); from shorts import Short
+    sh = Short(folder, 'short_script.txt')        # makes short_vo.wav + short_words.json with the Kokoro voice (hf_alpha)
+    T, E = sh.cue, sh.end                           # same as the film: start / end time of a phrase
+    sh.scene(0, lambda c, t: (courtyard(c, t), actor(c, 960, 1010, .8, BIRBAL, t, talk=sh.talking(t, 'बीरबल बोले', 'पक जाएगी'))), cx=960)
+    sh.scene(T('अगले दिन'), ..., cx=700, zoom=(1.0, 1.1))
+    sh.title('बीरबल की खिचड़ी', until=3.0)          # big title at the top for the first seconds
+    sh.render('short.mp4', music='music/errigal.mp3')
+
+Each scene draws on the normal 1920x1080 set coordinates; the Short shows a 9:16 window of it, centred on cx
+(about 600 px of set width is visible), scaled up to fill the 1920 px height. Keep characters within cx ± 280.
+Big Hindi subtitles (3–4 words at a time) are burned in automatically, lower third.
+"""
+import os, sys, re, json, math, subprocess
+sys.path.insert(0, os.environ.get('CHS_ENGINE', os.path.expanduser('~/yt/.studio/complete-history-studio/engine')))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import numpy as np, skia
+from cartoon import *
+from doc import text as dtext, tw, SERIF, CINZEL
+
+SW, SH, FPS = 1080, 1920, 30
+K_ = SH / 1080.0          # set scale so a 1080-tall set fills 1920
+
+def _norm(s): return re.sub(r'[^a-z0-9ऀ-ॿ]+', ' ', s.lower()).strip()
+
+class Short:
+    def __init__(self, folder, script, voice='hf_alpha', speed=1.05, remake=False):
+        self.dir = folder; self.scenes = []; self.titles = []
+        vo, wj = os.path.join(folder, 'short_vo.wav'), os.path.join(folder, 'short_words.json')
+        if remake or not os.path.exists(wj):
+            import tempfile, shutil
+            engine = os.environ['CHS_ENGINE']; tmp = tempfile.mkdtemp(prefix='shortvo_')   # own folder: never touch the film's words.json
+            shutil.copy(os.path.join(folder, script), os.path.join(tmp, 'script.txt'))
+            subprocess.run([sys.executable, os.path.join(engine, '..', 'scripts', 'voice.py'), 'script.txt', 'vo.wav',
+                            '--voice', voice, '--lang', 'hi', '--flat', '--speed', str(speed)], check=True, cwd=tmp)
+            shutil.copy(os.path.join(tmp, 'vo.wav'), vo); shutil.copy(os.path.join(tmp, 'words.json'), wj); shutil.rmtree(tmp)
+        self.vo = vo; self.words = json.load(open(wj, encoding='utf-8'))
+        self._txt = ''; self._map = []
+        for i, w in enumerate(self.words):
+            n = _norm(w[2]) + ' '; self._map += [i] * len(n); self._txt += n
+        self.end_time = self.words[-1][1] + 1.0
+
+    def _find(self, phrase, nth=1):
+        q = _norm(phrase); k = -1
+        for _ in range(nth):
+            k = self._txt.find(q, k + 1)
+            if k < 0: raise KeyError(f'phrase not in short voice: {phrase}')
+        return self._map[k], self._map[k + len(q) - 1]
+    def cue(self, phrase, nth=1): return self.words[self._find(phrase, nth)[0]][0]
+    def end(self, phrase, nth=1): return self.words[self._find(phrase, nth)[1]][1]
+    def talking(self, t, a, b=None): return self.cue(a) <= t <= self.end(b or a)
+
+    def scene(self, t0, draw, cx=960, zoom=(1.0, 1.06), cy=540): self.scenes.append((t0, draw, cx, zoom, cy)); self.scenes.sort(key=lambda s: s[0])
+    def title(self, s, until=3.0, sub=None): self.titles.append((s, until, sub))
+
+    def _draw_scene(self, c, i, t):
+        t0, draw, cx, zoom, cy = self.scenes[i]
+        t1 = self.scenes[i + 1][0] if i + 1 < len(self.scenes) else self.end_time
+        u = min(1, max(0, (t - t0) / max(.1, t1 - t0))); z = zoom[0] + (zoom[1] - zoom[0]) * ease(u)
+        c.save(); c.translate(SW / 2, SH / 2); c.scale(K_ * z, K_ * z); c.translate(-cx, -cy); draw(c, t); c.restore()
+
+    def _subs(self, c, t):
+        # chunks of up to 4 words, split at sentence ends
+        if not hasattr(self, '_chunks'):
+            self._chunks = []; cur = []
+            for w in self.words:
+                cur.append(w)
+                if len(cur) >= 4 or w[2].endswith(('.', '?', '!', ',')): self._chunks.append(cur); cur = []
+            if cur: self._chunks.append(cur)
+        for ch in self._chunks:
+            if ch[0][0] - .05 <= t <= ch[-1][1] + .15:
+                s = ' '.join(w[2] for w in ch).rstrip('.,')
+                size = 84
+                while tw(s, size, SERIF) > SW - 120: size -= 4
+                w_ = tw(s, size, SERIF) + 70
+                c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(SW / 2 - w_ / 2, 1470, SW / 2 + w_ / 2, 1470 + size + 50), 30, 30), fp('#120A04', 170))
+                dtext(c, s, SW / 2, 1470 + size * .95, size, SERIF, '#FFF6D8', 'center', 255, wght=700)
+                return
+
+    def frame(self, c, t):
+        c.clear(skia.ColorWHITE)
+        i = max([k for k, s in enumerate(self.scenes) if s[0] <= t] or [0])
+        if i > 0 and t < self.scenes[i][0] + .35:
+            self._draw_scene(c, i - 1, t)
+            c.saveLayerAlpha(None, int(255 * ease((t - self.scenes[i][0]) / .35))); self._draw_scene(c, i, t); c.restore()
+        else: self._draw_scene(c, i, t)
+        for (s, until, sub) in self.titles:
+            if t < until + .4:
+                a = min(1, (until + .4 - t) / .4)
+                size = 120
+                while tw(s, size, SERIF) > SW - 100: size -= 6
+                c.drawRect(skia.Rect(0, 150, SW, 190 + size + (80 if sub else 30)), fp('#120A04', 150 * a))
+                dtext(c, s, SW / 2, 180 + size, size, SERIF, '#FFD600', 'center', 255 * a, wght=700)
+                if sub: dtext(c, sub, SW / 2, 240 + size + 30, 54, SERIF, '#FFFFFF', 'center', 255 * a, wght=600)
+        self._subs(c, t)
+
+    def still(self, t, out):
+        s = skia.Surface(SW, SH); self.frame(s.getCanvas(), t); s.makeImageSnapshot().save(out, skia.kPNG)
+
+    def render(self, out, music=None, music_db=-21):
+        n = int(self.end_time * FPS); tmp = os.path.join(self.dir, '_short_video.mp4')
+        ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', f'{SW}x{SH}', '-r', str(FPS), '-i', '-',
+                               '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p', tmp], stdin=subprocess.PIPE)
+        surf = skia.Surface(SW, SH)
+        for f in range(n):
+            self.frame(surf.getCanvas(), f / FPS)
+            ff.stdin.write(surf.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType).tobytes())
+        ff.stdin.close(); ff.wait()
+        if music and os.path.exists(music):
+            fc = f'[1:a]volume={music_db}dB,aloop=loop=-1:size=2e9,atrim=0:{self.end_time:.2f},afade=t=out:st={self.end_time - 1.5:.2f}:d=1.5[m];[2:a]apad[v];[v][m]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5[a]'
+            cmd = ['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-i', music, '-i', self.vo, '-filter_complex', fc, '-map', '0:v', '-map', '[a]',
+                   '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', out]
+        else:
+            cmd = ['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-i', self.vo, '-map', '0:v', '-map', '1:a', '-af', 'loudnorm=I=-14:TP=-1.5',
+                   '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', out]
+        subprocess.run(cmd, check=True); os.remove(tmp)
+        return out
