@@ -1,0 +1,258 @@
+"""Cartoon cast + sets for KAHANI videos (Akbar-Birbal, Vikram-Betaal, Panchatantra...).
+
+Built on the studio's own puppet engine (core.draw_char3: pill body, big round head, ink outline), with Indian
+costumes added on top: pagdi (turban) with plume, long jama robe, crown, dhoti, a floating Betaal ghost.
+All drawn in code: original characters, no AI images, no copyrighted cartoons.
+
+    sys.path.insert(0, os.path.expanduser('~/yt/tools')); from cartoon import *
+    darbar(c, t)                                       # Mughal court backdrop (1920x1080)
+    actor(c, 700, 1000, .9, BIRBAL, t, talk=speaking)  # x,y = feet; talk=True flaps the mouth
+    actor(c, 1250, 1000, .9, AKBAR, t, face=-.4, arms=('down', 'gesture'))
+Sets: darbar, courtyard, night_pond_set, palace_terrace, forest_night, cremation_ground, village.
+Cast: AKBAR, BIRBAL, COURTIER, COURTIER2, SOLDIER, POOR_MAN, SERVANT, VIKRAM, BETAAL (use betaal()), SAGE, QUEEN.
+"""
+import math, random, os, sys
+sys.path.insert(0, os.environ.get('CHS_ENGINE', os.path.expanduser('~/yt/.studio/complete-history-studio/engine')))
+import skia
+from core import (draw_char3, HEAD_CY, HEAD_R, BODY_TOP, BODY_BOT, fp, ink, shape, circ, rect, poly, ease, K,
+                  blink, walk_legs, lerp, radial, linear, C, hx, vignette)
+
+INK = '#2A1D12'
+SKIN, SKIN_D = '#C98E62', '#A8724A'
+SKIN2, SKIN2_D = '#B07A50', '#8E5E3A'
+
+def _c(col, dark=None):
+    d = dark or '#' + ''.join(f'{max(0, int(col[i:i + 2], 16) - 36):02x}' for i in (1, 3, 5))
+    return dict(suit=col, suit_d=d, shirt=col, tie=col)
+
+# ---------------------------------------------------------------- cast (spec for draw_char3 + our costume keys)
+AKBAR = dict(skin=SKIN, skin_d=SKIN_D, **_c('#F2E6CC'), hair='slick', hair_col='#1E1610', moustache=True,
+             pagdi='#E8D7A8', pagdi_band='#C9A227', plume=True, jewel='#B3262A', jama='#F4EBD6', sash='#B3262A', pearls=True)
+BIRBAL = dict(skin=SKIN, skin_d=SKIN_D, **_c('#E9A23B'), hair='slick', hair_col='#1E1610', moustache=True,
+              pagdi='#E07A1F', pagdi_band='#F4D35E', jama='#F3D9A0', sash='#2F6E4E', tilak=True)
+COURTIER = dict(skin=SKIN2, skin_d=SKIN2_D, **_c('#6E8B9E'), hair='slick', hair_col='#1E1610', moustache=True,
+                pagdi='#2F5D74', jama='#DCE6EA', sash='#8E2B22', beard=True)
+COURTIER2 = dict(skin=SKIN, skin_d=SKIN_D, **_c('#8E5A9E'), hair='slick', hair_col='#2A2018', moustache=True,
+                 pagdi='#7A3E8E', jama='#EBDDF0', sash='#C9A227')
+SOLDIER = dict(skin=SKIN2, skin_d=SKIN2_D, **_c('#8E2B22'), hair='slick', hair_col='#1E1610', moustache=True,
+               pagdi='#8E2B22', jama='#C9B48A', sash='#3A2A1A', spear=True)
+POOR_MAN = dict(skin=SKIN2, skin_d=SKIN2_D, **_c('#C8B89A'), hair='slick', hair_col='#2A2018',
+                pagdi='#D8CFC0', dhoti='#E8E0CE', patches=True, thin=True)
+SERVANT = dict(skin=SKIN, skin_d=SKIN_D, **_c('#7E9A5A'), hair='slick', hair_col='#1E1610', pagdi='#5E7A3A', jama='#E6EED8')
+VIKRAM = dict(skin=SKIN, skin_d=SKIN_D, **_c('#8E2B22'), hair='slick', hair_col='#1E1610', moustache=True,
+              crown='#D4A72C', jama='#B3262A', sash='#D4A72C', pearls=True, sword=True)
+SAGE = dict(skin=SKIN2, skin_d=SKIN2_D, **_c('#D9822B'), hair='bun', hair_col='#E8E4DA', beard_white=True, dhoti='#E58A2E', tilak=True)
+QUEEN = dict(skin=SKIN, skin_d=SKIN_D, **_c('#B3262A'), hair='long', hair_col='#1E1610', hat='veil', hat_col='#D94F70',
+             jama='#E8708E', pearls=True, bindi=True)
+
+
+def _head_xy(x, y, s, bob=0.0): return x, y + (HEAD_CY - bob) * s
+
+def _robe(c, x, y, s, spec):
+    """long jama / dhoti drawn over the pill body, below the waist (flares out, hides the stick legs a bit)"""
+    col = spec.get('jama') or spec.get('dhoti')
+    if not col: return
+    c.save(); c.translate(x, y); c.scale(s, s)
+    w = 70 if spec.get('thin') else 92
+    p = skia.Path(); p.moveTo(-74, BODY_BOT - 90); p.lineTo(74, BODY_BOT - 90)
+    p.quadTo(w + 30, -60, w + 18, -36 if spec.get('jama') else -70); p.lineTo(-w - 18, -36 if spec.get('jama') else -70)
+    p.quadTo(-w - 30, -60, -74, BODY_BOT - 90); p.close(); shape(c, p, col, 4.2)
+    for k in range(-2, 3): c.drawLine(k * 26, BODY_BOT - 70, k * 34, -44 if spec.get('jama') else -76, ink(2.2, INK, 90))
+    if spec.get('sash'):
+        rect(c, -80, BODY_BOT - 104, 80, BODY_BOT - 78, spec['sash'], 3.6, r=8)
+        p2 = skia.Path(); p2.moveTo(20, BODY_BOT - 80); p2.lineTo(44, BODY_BOT - 80); p2.lineTo(38, -90); p2.lineTo(18, -96); p2.close()
+        shape(c, p2, spec['sash'], 3.0)
+    if spec.get('patches'):
+        rect(c, -40, BODY_BOT - 50, -10, BODY_BOT - 22, '#B8A27E', 2.4); rect(c, 30, -120, 58, -96, '#A89270', 2.4)
+    c.restore()
+
+def _headgear(c, x, y, s, spec, face=0.0, bob=0.0):
+    hxp, hyp = _head_xy(x, y, s, bob); R = HEAD_R
+    c.save(); c.translate(hxp + face * 6 * s, hyp); c.scale(s, s)
+    if spec.get('pagdi'):
+        col = spec['pagdi']
+        p = skia.Path(); p.moveTo(-R - 8, -18); p.cubicTo(-R - 20, -R - 70, R + 20, -R - 70, R + 8, -18)
+        p.quadTo(0, -48, -R - 8, -18); p.close(); shape(c, p, col, 4.4)
+        for k in range(3):     # wraps
+            q = skia.Path(); q.moveTo(-R - 4 + k * 8, -32 - k * 22); q.quadTo(0, -70 - k * 26, R - 4 - k * 8, -40 - k * 22)
+            c.drawPath(q, ink(3.0, INK, 150))
+        if spec.get('pagdi_band'): c.drawLine(-R + 2, -36, R - 2, -36, ink(9, spec['pagdi_band'], 255))
+        if spec.get('jewel'): circ(c, 6 + face * 30, -78, 14, spec['jewel'], 3)
+        if spec.get('plume'):
+            pl = skia.Path(); pl.moveTo(8 + face * 30, -86); pl.cubicTo(30, -170, 90, -180, 70, -120); pl.cubicTo(60, -150, 30, -140, 18 + face * 30, -86); pl.close()
+            shape(c, pl, '#F7F2E6', 3)
+    if spec.get('crown'):
+        cw = skia.Path(); cw.moveTo(-72, -R + 14); cw.lineTo(-78, -R - 40); cw.lineTo(-40, -R - 10); cw.lineTo(0, -R - 62)
+        cw.lineTo(40, -R - 10); cw.lineTo(78, -R - 40); cw.lineTo(72, -R + 14); cw.close(); shape(c, cw, spec['crown'], 4)
+        circ(c, 0, -R - 30, 12, '#B3262A', 3)
+    if spec.get('tilak'): c.drawLine(face * 34, -64, face * 34, -40, ink(6, '#C8202A', 255))
+    if spec.get('bindi'): circ(c, face * 34, -58, 8, '#C8202A', 0.1)
+    if spec.get('beard') or spec.get('beard_white'):
+        bc = '#E8E4DA' if spec.get('beard_white') else spec.get('hair_col', '#1E1610')
+        b = skia.Path(); b.moveTo(-62 + face * 30, 30); b.cubicTo(-50 + face * 30, 120, 50 + face * 30, 120, 62 + face * 30, 30)
+        b.quadTo(face * 30, 70, -62 + face * 30, 30); b.close(); shape(c, b, bc, 3)
+    if spec.get('pearls'):
+        c.restore(); c.save(); c.translate(x, y); c.scale(s, s)
+        for k in range(9):
+            a = math.pi * (.15 + .7 * k / 8); circ(c, 60 * math.cos(a), BODY_TOP + 26 + 46 * math.sin(a), 7, '#F7F2E6', 1.6)
+    c.restore()
+
+def _props(c, x, y, s, spec, t):
+    c.save(); c.translate(x, y); c.scale(s, s)
+    if spec.get('spear'):
+        c.drawLine(118, 20, 118, -720, ink(9, '#5E4A2A')); poly(c, [(104, -720), (118, -770), (132, -720)], '#B8C2C8', 3)
+    if spec.get('sword'):
+        p = skia.Path(); p.moveTo(-96, BODY_BOT - 70); p.quadTo(-140, -60, -110, 10); c.drawPath(p, ink(10, '#8A8A92'))
+    c.restore()
+
+def actor(c, x, y, s, spec, t=0.0, talk=False, face=0.0, eyes='dot', mouth=None, arms=('down', 'down'), walk=False,
+          bob=None, brow=0.0, brow_tilt=0.0, phase=0.0, **kw):
+    """one character. talk=True flaps the mouth (use while their dialogue is spoken); walk=True swings the legs."""
+    if bob is None: bob = 4 * math.sin(t * 2.2 + phase)            # gentle breathing so nobody is frozen
+    if mouth is None: mouth = (('open', 'mid', 'smile', 'mid')[int(t * 9) % 4]) if talk else 'smile'
+    if blink(t, 3.1, phase): eyes = 'closed'
+    legs = walk_legs(t * 11 + phase) if walk else None
+    base = {k: v for k, v in spec.items() if k in ('skin', 'skin_d', 'suit', 'suit_d', 'shirt', 'tie', 'hair', 'hair_col',
+                                                   'moustache', 'hat', 'hat_col', 'glasses')}
+    if spec.get('pagdi') or spec.get('crown'): base['hair'] = 'bald'
+    draw_char3(c, x, y, s, base, face=face, eyes=eyes, mouth=mouth, arms=arms, bob=bob, brow=brow, brow_tilt=brow_tilt,
+               legs=legs, **kw)
+    _robe(c, x, y, s, spec)
+    _headgear(c, x, y, s, spec, face, bob)
+    _props(c, x, y, s, spec, t)
+
+def betaal(c, x, y, s, t, talk=False):
+    """the Betaal: a pale, friendly-spooky floating spirit (no gore), hangs upside down if s < 0"""
+    fl = 14 * math.sin(t * 1.6)
+    c.save(); c.translate(x, y + fl); c.scale(abs(s), s)
+    body = skia.Path(); body.moveTo(-90, -40); body.cubicTo(-110, -330, 110, -330, 90, -40)
+    for k in range(5): body.quadTo(70 - k * 40, 10 + 18 * math.sin(t * 4 + k), 50 - k * 40, -30)
+    body.close(); c.drawPath(body, fp('#9FE0C8', 60, blur=24)); shape(c, body, '#E4F3EC', 4)
+    for ex in (-34, 34):
+        circ(c, ex, -210, 22, '#1E2A26', 3); circ(c, ex + 6, -216, 6, '#FFFFFF', 0.1)
+    m = skia.Path()
+    if talk and int(t * 9) % 2: m.addOval(skia.Rect(-22, -168, 22, -136))
+    else: m.moveTo(-26, -160); m.quadTo(0, -140, 26, -160)
+    c.drawPath(m, ink(4)); c.restore()
+
+def speech(c, t, t0, t1, text, x, y, size=54, tail=(0, 1)):
+    """speech bubble (Hindi). x,y = bubble centre; tail = direction to the speaker"""
+    from doc import text as dtext, tw, SERIF
+    a = min(1, max(0, (t - t0) / .25)) * min(1, max(0, (t1 - t) / .25))
+    if a <= 0: return
+    sc = .85 + .15 * ease(min(1, (t - t0) / .25))
+    w = min(1500, tw(text, size, SERIF) + 80); h = size + 60
+    c.save(); c.translate(x, y); c.scale(sc, sc)
+    b = skia.Path(); b.addRRect(skia.RRect.MakeRectXY(skia.Rect(-w / 2, -h / 2, w / 2, h / 2), 36, 36))
+    tl = skia.Path(); tx, ty = tail; tl.moveTo(-24, h / 2 - 4); tl.lineTo(tx * 90, h / 2 + 70 * ty); tl.lineTo(24, h / 2 - 4); tl.close()
+    b = skia.Op(b, tl, skia.PathOp.kUnion_PathOp)
+    c.drawPath(b, fp('#FFFDF6', 245 * a)); c.drawPath(b, ink(5, INK, 255 * a))
+    dtext(c, text, 0, size * .36, size, SERIF, INK, 'center', 255 * a, wght=700)
+    c.restore()
+
+# ---------------------------------------------------------------- sets (1920x1080, flat cartoon colours)
+def _grad(c, top, bot, y0=0, y1=1080):
+    p = skia.Paint(Shader=linear(0, y0, 0, y1, [hx(top), hx(bot)])); c.drawRect(skia.Rect(0, y0, 1920, y1), p)
+
+def _arch(c, x, y, w, h, fill, edge='#7A3E1E'):
+    p = skia.Path(); p.moveTo(x - w / 2, y); p.lineTo(x - w / 2, y - h * .6); p.quadTo(x - w / 2, y - h, x, y - h)
+    p.quadTo(x + w / 2, y - h, x + w / 2, y - h * .6); p.lineTo(x + w / 2, y); p.close(); shape(c, p, fill, 5, edge)
+
+def darbar(c, t=0.0):
+    """Mughal court: red sandstone arches, hanging lamps, carpet, a throne platform at right"""
+    _grad(c, '#C65A3A', '#9E3E26', 0, 760)
+    for i, x in enumerate(range(160, 1920, 320)):
+        _arch(c, x, 760, 230, 520, '#F3D9B0' if i % 2 else '#EFD2A4')
+        c.drawLine(x, 240, x, 330, ink(3)); circ(c, x, 344, 18, '#F2B44A', 3)
+        c.drawCircle(x, 344, 60, fp('#FFD27A', 60 + 20 * math.sin(t * 3 + i), blur=24))
+    rect(c, 0, 760, 1920, 1080, '#7A2E22', 0)
+    for k in range(9): c.drawLine(0, 790 + k * 34, 1920, 790 + k * 34, ink(3, '#C9A227', 120))
+    rect(c, 1180, 700, 1840, 790, '#C9A227', 5, r=10)
+    rect(c, 1360, 470, 1680, 712, '#B3262A', 5, r=24); rect(c, 1390, 500, 1650, 700, '#D94F4A', 3, r=18)
+    for x in (1340, 1700): c.drawLine(x, 200, x, 712, ink(10, '#C9A227'))
+    poly(c, [(1300, 210), (1520, 120), (1740, 210)], '#2F6E4E', 5)
+
+def courtyard(c, t=0.0):
+    """Birbal's courtyard: mud walls, a neem tree, open sky"""
+    _grad(c, '#9FD3E6', '#F4E6C8', 0, 700)
+    circ(c, 1650, 160, 70, '#FFE08A', 4)
+    rect(c, 0, 420, 1920, 760, '#E2B77E', 5)
+    for x in range(60, 1920, 220): rect(c, x, 470, x + 90, 560, '#7A5A3A', 4, r=40)
+    circ(c, 260, 330, 170, '#5E8B3D', 5); circ(c, 400, 280, 140, '#6E9B4A', 5); rect(c, 300, 420, 350, 760, '#7A5A3A', 4)
+    rect(c, 0, 760, 1920, 1080, '#D8B47E', 0)
+    for k in range(24): r = random.Random(k); c.drawLine(r.uniform(0, 1900), r.uniform(800, 1060), r.uniform(0, 1900), r.uniform(800, 1060), ink(2, '#B8925E', 60))
+
+def night_pond_set(c, t=0.0):
+    """cold pond at night, palace with one lit window far away"""
+    _grad(c, '#13203A', '#2C3E66', 0, 640)
+    r = random.Random(3)
+    for k in range(70): c.drawCircle(r.uniform(0, 1920), r.uniform(0, 520), r.uniform(1.5, 3.5), fp('#F2EEE0', r.uniform(120, 230)))
+    circ(c, 1620, 150, 56, '#F4F0DC', 3)
+    pal = [(1000, 640), (1000, 430), (1060, 430), (1060, 360), (1110, 310), (1160, 360), (1160, 430), (1400, 430), (1400, 380),
+           (1440, 340), (1480, 380), (1480, 430), (1560, 430), (1560, 640)]
+    poly(c, pal, '#0E1424', 4, '#3A4A6A')
+    fl = .85 + .15 * math.sin(t * 9) * math.sin(t * 3.7)
+    c.drawCircle(1270, 500, 80, fp('#FFC85A', 110 * fl, blur=30)); rect(c, 1252, 478, 1288, 524, '#FFD27A', 3)
+    _grad(c, '#1A2A48', '#0C1426', 640, 1080)
+    for k in range(12):
+        yy = 670 + k * 30; w = 50 + 12 * math.sin(t * 1.5 + k)
+        c.drawRect(skia.Rect(1270 - w / 2, yy, 1270 + w / 2, yy + 8), fp('#FFC85A', (130 - k * 9) * fl, blur=4))
+    for k in range(30):
+        x0 = r.uniform(0, 1900); yy = r.uniform(680, 1060)
+        c.drawLine(x0 + 8 * math.sin(t + k), yy, x0 + 90 + 8 * math.sin(t + k), yy, ink(2.4, '#5A7AA8', 120))
+
+def palace_terrace(c, t=0.0, mode='day'):
+    _grad(c, '#8EC5E0' if mode == 'day' else '#1A2440', '#F6E3C0' if mode == 'day' else '#3A3A60', 0, 700)
+    for x in (140, 1780): rect(c, x - 40, 200, x + 40, 760, '#F0D8B0', 5); poly(c, [(x - 70, 200), (x, 110), (x + 70, 200)], '#E8C890', 5)
+    rect(c, 0, 640, 1920, 700, '#F0D8B0', 5)
+    for x in range(40, 1920, 70): rect(c, x, 600, x + 30, 640, '#E8C890', 3)
+    rect(c, 0, 700, 1920, 1080, '#E6C9A0', 0)
+
+def forest_night(c, t=0.0):
+    _grad(c, '#0E1A22', '#24384A', 0, 760)
+    circ(c, 1500, 180, 70, '#F4F0DC', 3)
+    for k, x in enumerate(range(-60, 2000, 180)):
+        h = 420 + 120 * math.sin(k * 1.7)
+        poly(c, [(x - 110, 800), (x, 800 - h), (x + 110, 800)], '#14281E' if k % 2 else '#1C3326', 4, '#0A140E')
+    rect(c, 0, 780, 1920, 1080, '#1A2418', 0)
+
+def cremation_ground(c, t=0.0):
+    """Vikram-Betaal: an old peepal/siris tree at night, mist (no bodies, no gore)"""
+    forest_night(c, t)
+    tr = skia.Path(); tr.moveTo(860, 800); tr.cubicTo(880, 600, 840, 480, 900, 360); tr.lineTo(980, 360)
+    tr.cubicTo(1000, 480, 960, 600, 1000, 800); tr.close(); shape(c, tr, '#3A2A1E', 5)
+    for a in (-1, 1):
+        b = skia.Path(); b.moveTo(940, 380); b.cubicTo(940 + a * 160, 300, 940 + a * 320, 330, 940 + a * 420, 260); c.drawPath(b, ink(22, '#3A2A1E'))
+    for k in range(6): c.drawCircle(300 + k * 300 + 40 * math.sin(t * .3 + k), 860, 220, fp('#B8C8C0', 26, blur=40))
+
+def village(c, t=0.0):
+    _grad(c, '#A8D8EA', '#F6EBD0', 0, 700)
+    for i, x in enumerate((300, 640, 1300, 1620)):
+        rect(c, x - 120, 520, x + 120, 760, '#C89A64', 5); poly(c, [(x - 150, 530), (x, 400), (x + 150, 530)], '#B8863E', 5)
+        rect(c, x - 30, 640, x + 30, 760, '#5A3A1E', 4)
+    rect(c, 0, 760, 1920, 1080, '#C8A86A', 0)
+
+def khichdi_rig(c, t=0.0, x=1150):
+    """the joke prop: small fire on the ground, the pot hung far up on a tall bamboo"""
+    c.drawLine(x + 260, 960, x + 240, 170, ink(16, '#8A6A3A')); c.drawLine(x + 240, 170, x, 160, ink(12, '#8A6A3A'))
+    sw = 6 * math.sin(t * .9); c.drawLine(x, 160, x + sw, 260, ink(4))
+    pot = [(x - 70 + sw, 270), (x + 70 + sw, 270), (x + 100 + sw, 330), (x + 70 + sw, 400), (x - 70 + sw, 400), (x - 100 + sw, 330)]
+    poly(c, pot, '#9A5A36', 5); rect(c, x - 80 + sw, 258, x + 80 + sw, 280, '#6A3A22', 4, r=6)
+    for k in range(7):
+        ph = t * 6 + k * 1.3; hh = 70 + 26 * math.sin(ph)
+        poly(c, [(x - 70 + k * 22, 960), (x - 60 + k * 22 + 4 * math.sin(ph), 960 - hh), (x - 50 + k * 22, 960)], '#F2A33A' if k % 2 else '#E8602A', 2)
+    for k in range(5): c.drawLine(x - 90 + k * 40, 970, x - 40 + k * 30, 940, ink(10, '#5A3A20'))
+    c.drawCircle(x, 930, 140, fp('#FFB44A', 50, blur=40))
+
+
+# ---------------------------------------------------------------- using cartoon scenes inside a doc film
+def toon(draw, push=(1.0, 1.06), focus=(960, 600)):
+    """wrap draw(c, t) as a doc.scene function with a slow camera push:  doc.scene(T('...'), toon(my_scene), paper_bg=False)"""
+    def fn(c, t, u):
+        z = push[0] + (push[1] - push[0]) * ease(u)
+        c.save(); c.translate(focus[0], focus[1]); c.scale(z, z); c.translate(-focus[0], -focus[1]); draw(c, t); c.restore()
+    return fn
+
+def says(film, phrase, nth=1):
+    """(t0, t1) while a phrase is spoken: talk = t0 <= t <= t1  (use for mouth flaps and speech bubbles)"""
+    return film.cue(phrase, nth), film.end(phrase, nth)

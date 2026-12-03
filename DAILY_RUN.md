@@ -40,8 +40,13 @@ bash setup.sh && source .studio/env.sh
   - End sentences with "." (not "।"). The voice splits sentences on ".".
 
 ## 2b. KAHANI days (instead of the history rules in section 2)
-- **Main series (the owner's choice): अकबर-बीरबल and विक्रम-बेताल.** Alternate between them: if the last KAHANI line in `log/done.txt` was Akbar-Birbal, do Vikram-Betaal, and the other way round. Never repeat a story already in done.txt. For Vikram-Betaal, follow the 25 tales of बैताल पच्चीसी in order, one tale per video (tale number in the title, e.g. "विक्रम-बेताल | कहानी 3"), and always end on Betaal's question and Vikram's answer. For Akbar-Birbal, pick one well-known किस्सा (or 2 linked ones), told with lots of dialogue and Birbal's wit.
-- Other tales (Panchatantra and the rest below) only if both series have run out, or the queue says so.
+- **Series order (the owner's choice, from 2026-12-03): first the complete अकबर-बीरबल series, then विक्रम-बेताल. No alternating.**
+  - **Now: अकबर-बीरबल.** One well-known किस्सा per video (or 2 short linked ones), lots of dialogue and Birbal's wit. Never repeat one already in done.txt. Title: "<किस्से का नाम> | <hook> | Akbar Birbal Hindi Kahani". Go roughly in this order, skipping any already done:
+    बीरबल की खिचड़ी (done 2026-12-03) · कौवों की गिनती · हथेली पर बाल क्यों नहीं · बैंगन की तारीफ़ · लकीर छोटी करो · जादुई छड़ी (चोर पकड़ना) · कुएँ का पानी किसका · मुर्गी पहले या अंडा · रेत और चीनी · बादशाह की मूँछ किसने खींची · मूर्खों की सूची · तीन सवाल · स्वर्ग की यात्रा · अकबर-बीरबल की पहली मुलाक़ात · then other well-known किस्से with proven demand.
+    The **last** Akbar-Birbal video is the series finale: the real Birbal's story (Mahesh Das to Raja Birbal, death in 1586) told as history, with sources. After it, write `SERIES DONE: Akbar-Birbal` in the done.txt line.
+  - **After that: विक्रम-बेताल.** Follow the 25 tales of बैताल पच्चीसी in order, one tale per video (tale number in the title, e.g. "विक्रम-बेताल | कहानी 3"), and always end on Betaal's question and Vikram's answer. Video 1 tells the frame story (the yogi, the fruits with rubies, the tree in the burning ground) with tale 1. Tale 1 and some later tales have adult parts in the old texts: tell them in a family-friendly way and note that in notes.txt.
+  - After both: the owner decides; until then use the other pools below.
+- Other tales (Panchatantra and the rest below) only if both series are done, or the queue says so.
 - Choose a classic Indian tale (or 2–3 short linked tales) with proven demand. Check what story videos are getting views now, the same way as in section 1. Good pools:
   - पंचतंत्र and हितोपदेश
   - जातक कथाएँ
@@ -52,15 +57,22 @@ bash setup.sh && source .studio/env.sh
 - Style: told like a grandmother's / दास्तानगो's story. Warm and dramatic, with dialogue and suspense, and a clear "सीख" at the end. Open on the most gripping moment of the story, then "आज की कहानी है ___". End with the सीख, the question to the viewer, "कमेंट में ज़रूर बताना", and the channel outro line from section 2.
 - **Tell the complete story. Never cut it short.** Aim for **10–11 minutes (~1,350–1,550 words)**. If the story is naturally shorter, add its setting (Akbar's court and Fatehpur Sikri, or Ujjain and Vikramaditya), a second related किस्सा, or the story behind it. Don't pad it with repetition. Use 6–9 chapters with the same `[CHAPTER: अध्याय एक | <title>]` lines.
 - Be honest about where a tale comes from, in one or two lines ("ये कहानी पंचतंत्र से है, जिसका श्रेय विष्णु शर्मा को दिया जाता है"; "अकबर-बीरबल के किस्से लोककथाएँ हैं, इतिहास नहीं").
-- Pictures for the main series:
-  - **Vikram-Betaal**: Ernest Griset's illustrations for Burton's *Vikram and the Vampire* (1870, public domain; search "Vikram and the Vampire Griset"), plus Ujjain and Mahakal temple prints, Rajput and Pahari miniatures of kings, cremation grounds at night and forests.
-  - **Akbar-Birbal**: real Akbarnama paintings of Akbar's court (search "Akbarnama"), Fatehpur Sikri, "The Palace of Beerbul" (DPLA). Caption honestly: "अकबर का दरबार, अकबरनामा (c. 1590–95). किस्सा लोककथा है."
-- Pictures for other tales: real old illustrated manuscripts and paintings of these tales. Search terms that work:
-  - "Anvar-i Suhayli", "Kalila wa Dimna", "Hitopadesha"
-  - "Jataka" (and Ajanta paintings), "Baital Pachisi"
-  - Mughal/Rajput/Pahari miniatures of animals, kings and forests
-  - "Hamzanama" for adventure scenes
-  Use `statement`, `note` and slow pushes into details of one painting to act the scenes out. Maps only if the tale names real places.
+- **Look: CARTOON (the owner's choice, from 2026-12-03).** KAHANI videos are acted out by cartoon characters so viewers stay interested. Use `~/yt/tools/cartoon.py` (built on the studio's puppet engine; all original, drawn in code):
+  ```python
+  sys.path.insert(0, os.path.expanduser('~/yt/tools')); from cartoon import *
+  def court(c, t):
+      darbar(c, t)
+      a0, a1 = says(film, 'जहाँपनाह, ये तो')                 # mouth moves while this line is spoken
+      actor(c, 1510, 760, .62, AKBAR, t, face=-.4, arms=('down', 'gesture'))
+      actor(c, 760, 1010, .9, BIRBAL, t, face=.4, talk=a0 <= t <= a1, arms=('chin', 'down'))
+      speech(c, t, a0, a1 + .5, 'जहाँपनाह, ये तो...', 760, 140, tail=(-.2, 1))
+  doc.scene(T('...'), toon(court), paper_bg=False)
+  ```
+  - Cast: AKBAR, BIRBAL, COURTIER, COURTIER2, SOLDIER, POOR_MAN, SERVANT, QUEEN, VIKRAM, SAGE, `betaal()` (a friendly-spooky white spirit). Make new costumes with the same spec keys (pagdi, crown, jama, dhoti, sash, beard, tilak…).
+  - Sets: `darbar`, `courtyard`, `palace_terrace`, `village`, `night_pond_set`, `forest_night`, `cremation_ground`, plus props like `khichdi_rig`. Write new sets/props in cartoon.py when a story needs them (commit them).
+  - Act every sentence out: a new pose, expression (`eyes='wide'`, `mouth='o'`, `brow`), a character walking in (`walk=True` + `lerp` on x), or a new set. `talk=` on whoever is speaking; a `speech()` bubble for the 1–2 key lines of each scene (short, ≤ 8 words). Cut between wide shots and close-ups (s = 1.3–1.6, feet below the frame) via `toon(..., push=, focus=)`.
+  - About 80% cartoon. Real public-domain paintings only for the short honest bits (the real Akbar/Birbal facts, Fatehpur Sikri, "ये किस्सा लोककथा है"), with captions. Chapter cards and `statement` text stay as they are.
+  - Check `stills` for every scene: faces not cut off, bubbles inside the frame and not over faces, Hindi joined correctly.
 - No violence against children and no scary content. Keep it family-friendly. On the upload checklist write "Not made for kids" (general/family audience). Do NOT mark it as kids content unless it really targets children.
 - Title style: "<कहानी का नाम> | <hook> | Hindi Kahani". Hashtags: #HindiKahani #Panchatantra, etc.
 - In `log/done.txt` write the format: `YYYY-MM-DD | KAHANI | …` (history lines get `HISTORY`).
@@ -81,7 +93,7 @@ python3 ~/yt/tools/pics.py search "Aurangzeb portrait"
 python3 ~/yt/tools/pics.py getlist imgs.txt m2
 ```
 - Wikimedia often answers 429 (too many requests). The tool retries, but use the museum ids (met/cma/aic) as the backup.
-- Never use AI images or modern illustrations. Look at each picture (Read the jpg) before you use it.
+- Never use AI images or modern illustrations. (The cartoon scenes drawn in code by `tools/cartoon.py` are our own and are the KAHANI look; they are fine.) Look at each picture (Read the jpg) before you use it.
 - If you only get a few pictures, lean on maps, `statement`, `year_title` and different crops of the same painting.
 
 ## 5. Edit file `episode.py` (copy the pattern of examples/kohinoor/episode.py)
@@ -99,7 +111,7 @@ python3 episode.py all 2        # → episode_final.mp4
 - Spot-check 6 frames from the final file.
 
 ## 7. thumbnail.jpg and upload.txt
-- **thumbnail.jpg**: 1280×720. Use the strongest public-domain picture, darkened on one side, with a maximum of 3 big Devanagari words in RozhaOne (`$DEVA_FONTS`), yellow or white, with a thick dark outline. Use Pillow with `layout_engine=ImageFont.Layout.RAQM` so the Hindi joins correctly. Look at it.
+- **thumbnail.jpg** (KAHANI days: **cartoon thumbnail** — render the 2 main characters big from `tools/cartoon.py` in the story's key set with the key prop, funny expressions (shocked king, smug Birbal), and 2–3 big words; see `episodes/2026-12-03_birbal-khichdi/thumbnail_cartoon.jpg`). HISTORY days: 1280×720. Use the strongest public-domain picture, darkened on one side, with a maximum of 3 big Devanagari words in RozhaOne (`$DEVA_FONTS`), yellow or white, with a thick dark outline. Use Pillow with `layout_engine=ImageFont.Layout.RAQM` so the Hindi joins correctly. Look at it.
 - **upload.txt**, plain text, ready to paste:
 ```
 TITLE: <best title — Hindi + a few English keywords, curiosity, no false claims>
