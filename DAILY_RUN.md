@@ -14,7 +14,7 @@ bash setup.sh && source .studio/env.sh
 - Read the skill's `SKILL.md` and its `references/doc.md`. Use `examples/kohinoor/` as your template; it's a working Hindi film.
 
 ## 1. Topic
-**Format of the day** (IST date): **Mon, Wed, Fri, Sun → HISTORY**. **Tue, Thu, Sat → KAHANI** (a story video, see section 2b). A folder in `queue/` always wins, whatever the day.
+**Format of the day:** **every day → HISTORY** (owner's decision 2026-12-03: the KAHANI idea is dropped for now; section 2b is kept only for reference and is NOT used unless the owner turns it back on). A folder in `queue/` always wins, whatever the day.
 
 1. If `queue/` has a folder dated today or earlier that isn't listed in `log/done.txt`, use the oldest one. Its `script.txt` is already written and fact-checked; don't rewrite it.
 2. Otherwise pick a **trending** topic, so views come in.
@@ -39,7 +39,7 @@ bash setup.sh && source .studio/env.sh
   - Use a different storytelling device from the last line of `log/done.txt` (an object narrating, a city, a witness, or a straight storyteller), so the channel never looks templated.
   - End sentences with "." (not "।"). The voice splits sentences on ".".
 
-## 2b. KAHANI days (instead of the history rules in section 2)
+## 2b. KAHANI days — PAUSED (owner dropped this on 2026-12-03; do not use)
 - **Series order (the owner's choice, from 2026-12-03): first the complete अकबर-बीरबल series, then विक्रम-बेताल. No alternating.**
   - **Now: अकबर-बीरबल.** One well-known किस्सा per video (or 2 short linked ones), lots of dialogue and Birbal's wit. Never repeat one already in done.txt. Title: "<किस्से का नाम> | <hook> | Akbar Birbal Hindi Kahani". Go roughly in this order, skipping any already done:
     बीरबल की खिचड़ी (done 2026-12-03) · कौवों की गिनती · हथेली पर बाल क्यों नहीं · बैंगन की तारीफ़ · लकीर छोटी करो · जादुई छड़ी (चोर पकड़ना) · कुएँ का पानी किसका · मुर्गी पहले या अंडा · रेत और चीनी · बादशाह की मूँछ किसने खींची · मूर्खों की सूची · तीन सवाल · स्वर्ग की यात्रा · अकबर-बीरबल की पहली मुलाक़ात · then other well-known किस्से with proven demand.
