@@ -1,0 +1,15 @@
+2026-12-04 (Fri) — unattended run decisions
+- CURRENT MODE (owner 2026-12-03): cartoon kahani for kids + Short every day. queue/ only has the done Shivaji folder.
+- The 2b "Akbar-Birbal series order" is NOT followed today: CURRENT MODE says topic = the TYPE of cartoon kahani getting
+  most views, original story. Akbar-Birbal series can resume if the owner wants it.
+- Demand (vidIQ, @hindikahaniyan, data as of 2026-11-14): जादुई top 2 videos (16.34M, 9.17M); लालची 8.2M and
+  "Lalchi Doodhwala" 5.59M with outlier >100x. Other vidIQ pages checked were stale (2024/2025) and not used. See sources.md.
+- Chose जादुई + लालची together: "जादुई मटका और लालची सेठ". Original plot: potter Bholu + daughter Chutki, a thirsty baba
+  (Seth refuses him water, Chutki shares), the matka doubles what goes in but "दिल देखता है"; Seth grabs it via a fake old
+  loan paper, greed → pot turns red, blasts mud, his coins become clay laddoos, pot rolls home; Seth apologises, tears the
+  paper, Chutki returns only his own gold, Seth opens a free water stall (प्याऊ). सीख: लालच बुरी बला, बाँटने से बढ़ता है, ग़लती मानो.
+- Kids-safe: no violence; the only "punishment" is mud (slapstick). Seth's fake paper ("तेरे बाप ने उधार लिया") is about
+  money, not threats. Script says once that it's a new story written by Kissa-Kothri.
+- New in tools/cartoon.py: KUMHAR, CHUTKI, BABA, magic_matka (gold/red/plain + shake), chaak, pots_row, mud_on, mud_blast,
+  coin_pile (mud=True → clay laddoos), treasure_box, roti, pyaau (free-water stall sign), village_lane, rolling_matka.
+- Voice hf_alpha, music errigal.mp3, 100% cartoon (no paintings/photos/maps).

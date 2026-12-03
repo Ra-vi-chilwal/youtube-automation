@@ -334,3 +334,130 @@ def magic_tree(c, x, y, s=1.0, t=0.0):
         a = k * .7; circ(c, 200 * math.cos(a) * .9, -520 + 120 * math.sin(a), 22, '#F2C84A', 3)
     c.drawCircle(0, -500, 300, fp('#FFF2A8', 40 + 20 * math.sin(t * 3), blur=60))
     c.restore()
+
+
+# ---------------------------------------------------------------- जादुई मटका (2026-12-04): potter, baba, magic matka, mud, pyaau
+KUMHAR = dict(skin=SKIN2, skin_d=SKIN2_D, **_c('#D98A4A'), hair='slick', hair_col='#1E1610', moustache=True,
+              pagdi='#E8C27A', dhoti='#F2E6CC')
+CHUTKI = dict(skin=SKIN, skin_d=SKIN_D, **_c('#F2B23A'), hair='long', hair_col='#1E1610', jama='#E8602A', bindi=True)
+BABA = dict(skin=SKIN2, skin_d=SKIN2_D, **_c('#E8DCC4'), hair='bun', hair_col='#E8E4DA', beard_white=True, dhoti='#F2EADA')
+
+def magic_matka(c, x, y, s=1.0, t=0.0, mode='gold', shake=0.0):
+    """small clay matka; mode 'gold' glows + sparkles, 'red' angry glow, 'plain' no glow. y = bottom. shake 0..1 rattles it"""
+    x += shake * 7 * math.sin(t * 50)
+    c.save(); c.translate(x, y); c.scale(s, s)
+    glow = {'gold': '#FFE08A', 'red': '#FF5A3A'}.get(mode)
+    if glow: c.drawCircle(0, -100, 190, fp(glow, 110 + 50 * math.sin(t * 4), blur=44))
+    p = skia.Path(); p.moveTo(-46, -190); p.cubicTo(-150, -170, -150, -10, -60, 0); p.lineTo(60, 0)
+    p.cubicTo(150, -10, 150, -170, 46, -190); p.close(); shape(c, p, '#B8582E' if mode != 'gold' else '#C8683A', 5)
+    rect(c, -56, -214, 56, -186, '#9A4422', 4.5, r=8)
+    c.drawLine(-110, -110, 110, -110, ink(5, '#F2C84A' if mode == 'gold' else '#7A3018'))
+    for k in range(5): circ(c, -80 + k * 40, -80, 7, '#F2E6CC', 2)
+    if mode == 'gold':
+        for k in range(7):
+            a = t * 1.7 + k * .9; r_ = 150 + 30 * math.sin(t * 3 + k)
+            sx, sy = r_ * math.cos(a), -110 + r_ * math.sin(a) * .7; L = 9 + 5 * math.sin(t * 6 + k)
+            c.drawLine(sx - L, sy, sx + L, sy, ink(3.5, '#FFF6C8')); c.drawLine(sx, sy - L, sx, sy + L, ink(3.5, '#FFF6C8'))
+    c.restore()
+
+def chaak(c, x, y, s=1.0, t=0.0, pot=True):
+    """potter's wheel on the ground with a pot being shaped (spins)"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    oval(c, -170, -50, 170, 20, '#6A4A2A', 5)
+    for k in range(6):
+        a = t * 5 + k * math.pi / 3; c.drawLine(150 * math.cos(a), -15 + 30 * math.sin(a), 0, -15, ink(3, '#3A2A1A', 140))
+    oval(c, -110, -60, 110, -20, '#8A6A3A', 4)
+    if pot:
+        p = skia.Path(); p.moveTo(-40, -150); p.cubicTo(-110, -130, -100, -50, -50, -45); p.lineTo(50, -45)
+        p.cubicTo(100, -50, 110, -130, 40, -150); p.close(); shape(c, p, '#B8764A', 4)
+        for k in range(3): c.drawLine(-60 + k * 10, -70 - k * 22, 60 - k * 10, -70 - k * 22, ink(2.5, '#8E5230', 160 + 60 * math.sin(t * 8 + k)))
+    c.restore()
+
+def pots_row(c, x0, y, n=5, s=1.0, gap=130):
+    """a row of plain clay pots for sale"""
+    for k in range(n):
+        x = x0 + k * gap * s; ss = s * (.8 + .2 * ((k * 37) % 3) / 2)
+        c.save(); c.translate(x, y); c.scale(ss, ss)
+        p = skia.Path(); p.moveTo(-34, -130); p.cubicTo(-100, -120, -95, -8, -40, 0); p.lineTo(40, 0); p.cubicTo(95, -8, 100, -120, 34, -130); p.close()
+        shape(c, p, ('#B8582E', '#C8763A', '#A84A26')[k % 3], 4); rect(c, -40, -146, 40, -126, '#8E4222', 3.5, r=6)
+        c.drawLine(-70, -70, 70, -70, ink(3, '#F2E6CC', 200))
+        c.restore()
+
+def mud_on(c, x, y, s, t=0.0, amt=1.0):
+    """brown wet mud blobs over an actor standing at x,y (scale s) — the greedy seth after the blast"""
+    r = random.Random(7)
+    c.save(); c.translate(x, y); c.scale(s, s)
+    for k in range(int(26 * amt)):
+        bx, by = r.uniform(-110, 110), r.uniform(-640, -60); rr = r.uniform(14, 34)
+        if abs(bx) < 80 and -500 < by < -330: continue          # keep the eyes and mouth clear
+        circ(c, bx, by, rr, '#6A4A2E' if k % 3 else '#7E5A36', 0.1)
+    for k in range(8):                                           # drips
+        bx = r.choice((-1, 1)) * r.uniform(80, 110) if k < 4 else r.uniform(-90, 90); by = r.uniform(-560, -340) if k < 4 else r.uniform(-300, -150)
+        L = 30 + 20 * ((t * .6 + k * .3) % 1)
+        c.drawLine(bx, by, bx, by + L, ink(10, '#6A4A2E'))
+    c.restore()
+
+def mud_blast(c, x, y, t, t0, s=1.0):
+    """splash of mud flying out of a pot at time t0 (x,y = pot mouth)"""
+    k = (t - t0) / .9
+    if k < 0: return
+    k = min(k, 1.0); r = random.Random(11)
+    c.save(); c.translate(x, y); c.scale(s, s)
+    for i in range(34):
+        a = r.uniform(-math.pi * .95, -math.pi * .05); v = r.uniform(250, 720)
+        px = math.cos(a) * v * k; py = math.sin(a) * v * k + 520 * k * k
+        circ(c, px, py, r.uniform(14, 34) * (1 - .3 * k), '#6A4A2E' if i % 3 else '#8A6238', 0.1)
+    if k < .5: c.drawCircle(0, 0, 260 * k * 2, fp('#FFF2D0', 180 * (1 - k * 2), blur=30))
+    c.restore()
+
+def coin_pile(c, x, y, s=1.0, mud=False, n=14):
+    """pile of gold coins (or, mud=True, little clay laddoos)"""
+    c.save(); c.translate(x, y); c.scale(s, s); r = random.Random(5)
+    for k in range(n):
+        row = 0 if k < 6 else (1 if k < 10 else (2 if k < 13 else 3)); w = (6, 4, 3, 1)[row]; i = k - (0, 6, 10, 13)[row]
+        cx_ = (i - (w - 1) / 2) * 44 + r.uniform(-4, 4); cy_ = -18 - row * 30
+        if mud: circ(c, cx_, cy_, 22, '#7E5A36', 3)
+        else: oval(c, cx_ - 24, cy_ - 15, cx_ + 24, cy_ + 15, '#F2C84A', 3); c.drawLine(cx_ - 10, cy_, cx_ + 10, cy_, ink(2.5, '#B8902A'))
+    c.restore()
+
+def treasure_box(c, x, y, s=1.0, full=True):
+    c.save(); c.translate(x, y); c.scale(s, s)
+    rect(c, -120, -150, 120, 0, '#8A5A30', 5, r=10); rect(c, -120, -150, 120, -120, '#C9A227', 4, r=6)
+    if full:
+        for k in range(7): oval(c, -100 + k * 30, -175 - (k % 2) * 12, -60 + k * 30, -150 - (k % 2) * 12, '#F2C84A', 3)
+    circ(c, 0, -80, 16, '#C9A227', 3)
+    c.restore()
+
+def roti(c, x, y, s=1.0):
+    c.save(); c.translate(x, y); c.scale(s, s)
+    oval(c, -70, -26, 70, 26, '#E8C27A', 4)
+    for (bx, by) in ((-30, -6), (20, 8), (34, -10), (-6, 12)): circ(c, bx, by, 7, '#B8823A', 0.1)
+    c.restore()
+
+def pyaau(c, x, y, s=1.0, t=0.0):
+    """free water stall: a wooden plank with big clay matkas and a cloth sign"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    rect(c, -260, -130, 260, -100, '#8A5A30', 4, r=6)
+    for lx in (-230, 230): rect(c, lx - 12, -100, lx + 12, 0, '#6A4220', 3)
+    c.restore()
+    pots_row(c, x - 170 * s, y - 130 * s, n=3, s=1.2 * s, gap=140)
+    c.save(); c.translate(x, y); c.scale(s, s)
+    rect(c, -200, -420, 200, -330, '#F7F2E6', 4, r=10)
+    c.restore()
+    from doc import text as dtext, SERIF
+    dtext(c, 'मुफ़्त पानी', x, y - 355 * s, int(54 * s), SERIF, '#2F5D74', 'center', 255, wght=700)
+
+def village_lane(c, t=0.0):
+    """a sloping village lane (for the rolling matka)"""
+    _grad(c, '#A8D8EA', '#F6EBD0', 0, 770)
+    for i, x in enumerate((260, 760, 1300, 1720)):
+        hh = 500 + i * 30
+        rect(c, x - 130, hh, x + 130, 800, '#C89A64' if i % 2 else '#D4A874', 5); poly(c, [(x - 160, hh + 10), (x, hh - 110), (x + 160, hh + 10)], '#B8863E', 5)
+        rect(c, x - 28, 690, x + 28, 800, '#5A3A1E', 4)
+    poly(c, [(0, 800), (1920, 860), (1920, 1080), (0, 1080)], '#C8A86A', 0)
+    c.drawLine(0, 800, 1920, 860, ink(4, '#9A7A44'))
+
+def rolling_matka(c, t, t0, t1, x0=200, x1=1700):
+    """matka rolling along the lane (village_lane slope) between t0 and t1"""
+    k = max(0, min(1, (t - t0) / max(.1, t1 - t0))); x = lerp(x0, x1, k); y = 800 + 60 * x / 1920 + 20
+    c.save(); c.translate(x, y - 70); c.rotate(k * 900); c.translate(0, 95); magic_matka(c, 0, 0, .7, t, 'gold'); c.restore()
