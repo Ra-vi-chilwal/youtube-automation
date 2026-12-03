@@ -174,7 +174,7 @@ def darbar(c, t=0.0):
 
 def courtyard(c, t=0.0):
     """Birbal's courtyard: mud walls, a neem tree, open sky"""
-    _grad(c, '#9FD3E6', '#F4E6C8', 0, 700)
+    _grad(c, '#9FD3E6', '#F4E6C8', 0, 770)
     circ(c, 1650, 160, 70, '#FFE08A', 4)
     rect(c, 0, 420, 1920, 760, '#E2B77E', 5)
     for x in range(60, 1920, 220): rect(c, x, 470, x + 90, 560, '#7A5A3A', 4, r=40)
@@ -226,7 +226,7 @@ def cremation_ground(c, t=0.0):
     for k in range(6): c.drawCircle(300 + k * 300 + 40 * math.sin(t * .3 + k), 860, 220, fp('#B8C8C0', 26, blur=40))
 
 def village(c, t=0.0):
-    _grad(c, '#A8D8EA', '#F6EBD0', 0, 700)
+    _grad(c, '#A8D8EA', '#F6EBD0', 0, 770)
     for i, x in enumerate((300, 640, 1300, 1620)):
         rect(c, x - 120, 520, x + 120, 760, '#C89A64', 5); poly(c, [(x - 150, 530), (x, 400), (x + 150, 530)], '#B8863E', 5)
         rect(c, x - 30, 640, x + 30, 760, '#5A3A1E', 4)
@@ -286,7 +286,7 @@ def house_inside(c, t=0.0, rich=False):
     rect(c, 0, 760, 1920, 1080, '#C89A64' if not rich else '#B3262A', 0)
 
 def market(c, t=0.0):
-    _grad(c, '#9FD3E6', '#F6EBD0', 0, 700)
+    _grad(c, '#9FD3E6', '#F6EBD0', 0, 770)
     for i, x in enumerate((240, 720, 1200, 1680)):
         rect(c, x - 200, 420, x + 200, 760, '#E2B77E', 5)
         cols = ('#D94F4A', '#3A8E6E', '#E8B04A', '#3A7EC8')
