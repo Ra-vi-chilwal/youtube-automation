@@ -1,0 +1,17 @@
+2026-12-03 (Thu, KAHANI day) — unattended run decisions
+- queue/ had only 2026-12-02_shivaji-agra (already in done.txt) → picked a KAHANI topic.
+- No previous KAHANI line in done.txt, so either main series could start. Chose Akbar-Birbal ("बीरबल की खिचड़ी").
+  Reason: Vikram-Betaal must start at tale 1 of Baital Pachisi, and tale 1 (Platts' translation) has adult content
+  (secret nights together, trident marks on a sleeping woman's thigh, poisoned sweets) — hard to keep family-friendly
+  without heavy rewriting. Next KAHANI day should be Vikram-Betaal (alternation); tale 1 will need careful softening,
+  and the frame story (Shantshil / fruit with rubies / corpse on the siris tree) can carry part of it.
+- Demand proof (nexlev.io stats, Rajshri Kids, as of 2026-11-28): new Akbar-Birbal episode 90K views in 10 days;
+  older Akbar-Birbal compilations 3M / 2.4M / 1.9M views. YouTube pages themselves not readable from here.
+- Narrator device: grandmother-style storyteller by a winter fire ("अलाव के पास बैठो") — differs from 12-02's straight storyteller.
+- Script 1,391 words, VO 10:50 (hf_alpha) + 12 s calm tail for the end screen = 11:03.
+- Pictures: Wikimedia API rate-limited (429) mid-run; several wiki images (Akbar 1605 portrait, Ghulam Ali Khan villagers,
+  cooking photos) never downloaded. Used Cleveland Museum CC0 art instead. Taj Mahal (Daniell print) cropped so the Taj
+  is not shown in Akbar-era scenes (built after Akbar).
+- Two ink-and-wash drawings written for this film (objects only): night_pond (lamp in a palace window) and khichdi_pot.
+- Swapped a Shiva-puja painting crop out of the "lamp" shots so a religious scene isn't used as a story prop.
+- Music: music/errigal.mp3 (Kevin MacLeod, CC BY 4.0).
