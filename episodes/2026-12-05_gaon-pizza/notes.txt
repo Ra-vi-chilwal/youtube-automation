@@ -1,0 +1,16 @@
+2026-12-05 (Sat) — unattended run decisions
+- CURRENT MODE (owner 2026-12-03): cartoon kahani for kids + Short. queue/ has only the done Shivaji folder.
+- Demand (vidIQ @hindikahaniyan, snapshot Dec 4 2026): newest upload "Gaon me Maggi" 225.06K views in 20 h, outlier 2.37x
+  (village food comedy); "लालची दूधवाला" 5.68M, outlier >100x. See sources.md. Other vidIQ pages had no stats in the body.
+- Chose village food comedy + लालची (yesterday was जादुई + लालची, so no magic today): "गाँव में पिज़्ज़ा और लालची हलवाई".
+  Original plot: Sundarpur kids Golu & Pinki see pizza in a school book; greedy Lallu Halwai sells a laddoo-sized pizza for ₹100;
+  Dadi makes a desi tawa pizza with the whole mohalla's help and feeds everyone free; for the mela "सबसे बड़ा पकवान" contest
+  Lallu eavesdrops, hears only half ("ख़मीर makes dough rise") and dumps a whole sack of yeast; the dough becomes a balloon,
+  floats him over the mela and drops him gently into the pond (slapstick, nobody hurt); he apologises; the village makes a
+  long line of pizzas together and wins; kids lift the trophy; Lallu now sells Dadi's desi pizza for ₹10 + free slice on Sundays.
+  सीख: लालच से चीज़ें फूटती हैं, बड़ी नहीं होतीं · मिलकर बनाओ, बाँटकर खाओ · आधी बात चुराने से अच्छा पूरी बात सीखो.
+- Kids-safe: no violence, no fear; the flight is comic and the landing is soft water. Kids only wash veggies (no knives/fire).
+- New in tools/cartoon.py: HALWAI, DADI, MASTERJI, SARPANCH, GOLU, PINKI; 'topi' cap; pizza, tiny_pizza, chulha(tawa/lid),
+  dough (rising in parat), dough_balloon, sign_board, jalebi_tray, gullak, trophy, school, book, chauraha, halwai_counter,
+  mela, talab, splash, flour_on, fish, pizza_line.
+- Voice hf_alpha, music errigal.mp3, 100% cartoon (no paintings/photos/maps).

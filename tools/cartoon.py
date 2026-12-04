@@ -85,6 +85,9 @@ def _headgear(c, x, y, s, spec, face=0.0, bob=0.0):
         cw = skia.Path(); cw.moveTo(-72, -R + 14); cw.lineTo(-78, -R - 40); cw.lineTo(-40, -R - 10); cw.lineTo(0, -R - 62)
         cw.lineTo(40, -R - 10); cw.lineTo(78, -R - 40); cw.lineTo(72, -R + 14); cw.close(); shape(c, cw, spec['crown'], 4)
         circ(c, 0, -R - 30, 12, '#B3262A', 3)
+    if spec.get('topi'):        # white Gandhi-style cap (halwai, sarpanch)
+        tp = skia.Path(); tp.moveTo(-R + 4, -34); tp.lineTo(-R + 14, -R - 22); tp.quadTo(0, -R - 6, R - 14, -R - 22); tp.lineTo(R - 4, -34)
+        tp.quadTo(0, -54, -R + 4, -34); tp.close(); shape(c, tp, spec['topi'], 4.2); c.drawLine(-R + 12, -44, R - 12, -44, ink(3, INK, 120))
     if spec.get('tilak'): c.drawLine(face * 34, -64, face * 34, -40, ink(6, '#C8202A', 255))
     if spec.get('bindi'): circ(c, face * 34, -58, 8, '#C8202A', 0.1)
     if spec.get('beard') or spec.get('beard_white'):
@@ -114,7 +117,7 @@ def actor(c, x, y, s, spec, t=0.0, talk=False, face=0.0, eyes='dot', mouth=None,
     legs = walk_legs(t * 11 + phase) if walk else None
     base = {k: v for k, v in spec.items() if k in ('skin', 'skin_d', 'suit', 'suit_d', 'shirt', 'tie', 'hair', 'hair_col',
                                                    'moustache', 'hat', 'hat_col', 'glasses')}
-    if spec.get('pagdi') or spec.get('crown'): base['hair'] = 'bald'
+    if spec.get('pagdi') or spec.get('crown') or spec.get('topi'): base['hair'] = 'bald'
     draw_char3(c, x, y, s, base, face=face, eyes=eyes, mouth=mouth, arms=arms, bob=bob, brow=brow, brow_tilt=brow_tilt,
                legs=legs, **kw)
     _robe(c, x, y, s, spec)
@@ -461,3 +464,176 @@ def rolling_matka(c, t, t0, t1, x0=200, x1=1700):
     """matka rolling along the lane (village_lane slope) between t0 and t1"""
     k = max(0, min(1, (t - t0) / max(.1, t1 - t0))); x = lerp(x0, x1, k); y = 800 + 60 * x / 1920 + 20
     c.save(); c.translate(x, y - 70); c.rotate(k * 900); c.translate(0, 95); magic_matka(c, 0, 0, .7, t, 'gold'); c.restore()
+
+
+# ---------------------------------------------------------------- गाँव में पिज़्ज़ा (2026-12-05): halwai, dadi, pizza, dough balloon, mela
+HALWAI = dict(skin='#D89A6A', skin_d='#B87A4A', **_c('#F2B23A'), hair='slick', hair_col='#1E1610', moustache=True,
+              topi='#FBFAF4', dhoti='#F2EEE2', sash='#E8602A')
+DADI = dict(skin=SKIN, skin_d=SKIN_D, **_c('#F2EEE6'), hair='bun', hair_col='#ECE8E0', glasses=True, hat='veil', hat_col='#F7F2E6',
+            jama='#F2EEE6', sash='#3A8E6E', bindi=True)
+MASTERJI = dict(skin=SKIN2, skin_d=SKIN2_D, **_c('#D8C8A8'), hair='slick', hair_col='#2A2018', moustache=True, glasses=True, dhoti='#F2EEE6')
+SARPANCH = dict(skin=SKIN2, skin_d=SKIN2_D, **_c('#F2F0E8'), hair='bald', hair_col='#E8E4DA', moustache=True, topi='#FBFAF4',
+                jama='#F7F4EC', sash='#C9A227', beard_white=True)
+GOLU = dict(BOY, suit='#E8602A', suit_d='#B8401A', shirt='#E8602A', tie='#E8602A')
+PINKI = dict(GIRL)
+
+def pizza(c, x, y, s=1.0, t=0.0, steam=True, desi=True):
+    """round pizza (top view, tilted). x,y = centre"""
+    c.save(); c.translate(x, y); c.scale(s, s * .62)
+    circ(c, 0, 0, 120, '#D9A55A', 5); circ(c, 0, 0, 100, '#D8452E', 2.5)
+    r = random.Random(4)
+    for k in range(16):
+        a = r.uniform(0, 6.28); d = r.uniform(10, 85); px, py = d * math.cos(a), d * math.sin(a)
+        col = ('#F7F0D8', '#5AA84A', '#F2C84A', '#9A4AA0')[k % 4]
+        if col == '#F7F0D8': rect(c, px - 14, py - 10, px + 14, py + 10, col, 2, r=4)
+        else: circ(c, px, py, 10, col, 2)
+    c.restore()
+    if steam:
+        for k in range(3):
+            ph = (t * .7 + k * .33) % 1; sx = x - 40 * s + k * 40 * s
+            p = skia.Path(); p.moveTo(sx, y - 30 * s); p.cubicTo(sx - 20 * s, y - (60 + 80 * ph) * s, sx + 20 * s, y - (90 + 80 * ph) * s, sx, y - (130 + 90 * ph) * s)
+            c.drawPath(p, ink(5 * s, '#FFFFFF', 160 * (1 - ph)))
+
+def tiny_pizza(c, x, y, s=1.0):
+    c.save(); c.translate(x, y); c.scale(s, s); circ(c, 0, 0, 22, '#D9A55A', 3); circ(c, 0, 0, 15, '#D8452E', 1.5); circ(c, 4, -3, 4, '#F7F0D8', 1); c.restore()
+
+def chulha(c, x, y, s=1.0, t=0.0, tawa=True, lid=False):
+    """clay chulha with fire and a tawa on top. y = ground"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    p = skia.Path(); p.moveTo(-150, 0); p.lineTo(-130, -150); p.lineTo(130, -150); p.lineTo(150, 0); p.close(); shape(c, p, '#B8763E', 5)
+    _arch(c, 0, 0, 120, 110, '#3A2010', INK)
+    for k in range(5):
+        ph = t * 7 + k * 1.4; hh = 50 + 20 * math.sin(ph)
+        poly(c, [(-45 + k * 22, 0), (-35 + k * 22 + 4 * math.sin(ph), -hh), (-25 + k * 22, 0)], '#F2A33A' if k % 2 else '#E8602A', 2)
+    c.drawCircle(0, -40, 90, fp('#FFB44A', 60, blur=30))
+    if tawa:
+        oval(c, -170, -185, 170, -140, '#3A3A40', 5)
+    if lid:
+        p2 = skia.Path(); p2.moveTo(-150, -165); p2.cubicTo(-140, -290, 140, -290, 150, -165); p2.close(); shape(c, p2, '#9AA2AA', 5); circ(c, 0, -262, 16, '#5A626A', 3)
+    c.restore()
+
+def dough(c, x, y, h=1.0, t=0.0, wob=0.0):
+    """rising dough in a big parat. y = ground, h = how swollen (0.3 small .. 6 huge balloon)"""
+    rect(c, x - 210, y - 60, x + 210, y, '#B8B8C0', 5, r=14)
+    w = 170 * min(h, 1.8) + 40 * max(0, h - 1.8); hh = 70 * h
+    ww = w * (1 + .03 * math.sin(t * 6) * wob)
+    p = skia.Path(); p.moveTo(x - 190, y - 50); p.cubicTo(x - ww * 1.2, y - 50 - hh * 1.3, x + ww * 1.2, y - 50 - hh * 1.3, x + 190, y - 50); p.close()
+    shape(c, p, '#F6E8C8', 5)
+    for k in range(4): circ(c, x - 60 + k * 40, y - 60 - hh * (.3 + .1 * k), 6 + 2 * k, '#E8D4A8', 0.1)
+
+def dough_balloon(c, x, y, s=1.0, t=0.0):
+    """the escaped dough: a big round puffy ball, x,y = centre"""
+    wb = 1 + .03 * math.sin(t * 5)
+    c.save(); c.translate(x, y); c.scale(s * wb, s / wb)
+    circ(c, 0, 0, 260, '#F6E8C8', 6)
+    for (bx, by, r_) in ((-90, -80, 30), (60, -120, 22), (110, 40, 34), (-60, 90, 26), (0, 0, 18)): circ(c, bx, by, r_, '#E8D4A8', 0.1)
+    c.drawLine(-170, -60, -120, -150, ink(6, '#FFFFFF', 180))
+    c.restore()
+
+def sign_board(c, x, y, text, sub=None, s=1.0, col='#F2C84A', w=None):
+    """painted shop board with Hindi text, x,y = centre"""
+    from doc import text as dtext, tw, SERIF
+    fs = int(58 * s); w = w or (tw(text, fs, SERIF) + 80 * s); h = (fs + 50 * s) + (fs * .8 if sub else 0)
+    rect(c, x - w / 2, y - h / 2, x + w / 2, y + h / 2, col, 5, r=12)
+    dtext(c, text, x, y - (fs * .35 if sub else -fs * .36), fs, SERIF, '#7A1E12', 'center', 255, wght=700)
+    if sub: dtext(c, sub, x, y + fs * .75, int(fs * .8), SERIF, '#2A1D12', 'center', 255, wght=700)
+
+def jalebi_tray(c, x, y, s=1.0):
+    c.save(); c.translate(x, y); c.scale(s, s); oval(c, -110, -26, 110, 26, '#C9C9D0', 4)
+    for k in range(5):
+        cx_ = -70 + k * 35; p = skia.Path(); p.addCircle(cx_, -18, 16); c.drawPath(p, ink(7, '#F29A1E'))
+    c.restore()
+
+def gullak(c, x, y, s=1.0, broken=False):
+    c.save(); c.translate(x, y); c.scale(s, s)
+    if not broken:
+        oval(c, -70, -120, 70, 0, '#C8683A', 5); rect(c, -24, -128, 24, -116, INK, 0.1)
+    else:
+        poly(c, [(-80, 0), (-60, -70), (-20, -40), (-10, 0)], '#C8683A', 4); poly(c, [(10, 0), (30, -60), (80, -30), (70, 0)], '#C8683A', 4)
+        for k in range(3): oval(c, -40 + k * 30, -22, -10 + k * 30, -4, '#D8D8DE', 2.5)
+    c.restore()
+
+def trophy(c, x, y, s=1.0, t=0.0):
+    c.save(); c.translate(x, y); c.scale(s, s)
+    c.drawCircle(0, -120, 120, fp('#FFFFFF', 60 + 30 * math.sin(t * 4), blur=30))
+    rect(c, -60, -30, 60, 0, '#6A4A2A', 4); rect(c, -14, -90, 14, -30, '#D8DCE2', 4)
+    p = skia.Path(); p.moveTo(-70, -200); p.lineTo(70, -200); p.cubicTo(70, -110, -70, -110, -70, -200); p.close(); shape(c, p, '#E6EAF0', 5)
+    for sx in (-1, 1): c.drawArc(skia.Rect(sx * 70 - 30, -190, sx * 70 + 30, -130), -90 if sx > 0 else 90, 180, False, ink(8, '#C8CED6'))
+    c.restore()
+
+def school(c, t=0.0):
+    _grad(c, '#EAD9B8', '#D8C49E', 0, 760)
+    rect(c, 560, 200, 1360, 600, '#2E4A3A', 8, v='#6A4A2A'); rect(c, 0, 760, 1920, 1080, '#B8925E', 0)
+    for x in (200, 1700): rect(c, x - 70, 260, x + 70, 480, '#9CC9DE', 5); c.drawLine(x, 260, x, 480, ink(5)); c.drawLine(x - 70, 370, x + 70, 370, ink(5))
+    from doc import text as dtext, SERIF
+    dtext(c, 'क ख ग  1 2 3', 960, 300, 60, SERIF, '#F2F0E8', 'center', 230, wght=700)
+
+def book(c, x, y, s=1.0, t=0.0):
+    """open picture book with a pizza drawn in it, x,y = centre"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    rect(c, -260, -150, 0, 150, '#FFFDF6', 5, r=8); rect(c, 0, -150, 260, 150, '#FFFDF6', 5, r=8)
+    for k in range(5): c.drawLine(40, -90 + k * 40, 220, -90 + k * 40, ink(4, '#9A8A6A'))
+    c.restore()
+    pizza(c, x - 130 * s, y, .9 * s, t, steam=False)
+
+def chauraha(c, t=0.0):
+    """village crossing with the halwai shop at right"""
+    village(c, t)
+    rect(c, 1180, 430, 1880, 760, '#E8C890', 5); p = skia.Path(); p.moveTo(1150, 440); p.lineTo(1910, 440); p.lineTo(1870, 370); p.lineTo(1190, 370); p.close(); shape(c, p, '#D94F4A', 5)
+    for k in range(7): rect(c, 1190 + k * 100, 370, 1240 + k * 100, 440, '#F7F2E6', 0.1)
+
+def halwai_counter(c, t=0.0, x0=1180, x1=1880, y=800):
+    rect(c, x0, y, x1, y + 200, '#8A5A30', 5, r=8); rect(c, x0 - 20, y - 24, x1 + 20, y + 6, '#C9A227', 4, r=6)
+    jalebi_tray(c, x0 + 150, y - 30, .9); jalebi_tray(c, x1 - 150, y - 30, .9)
+    for k in range(3): poly(c, [(x0 + 300 + k * 60, y - 24), (x0 + 330 + k * 60, y - 80), (x0 + 360 + k * 60, y - 24)], '#E8B04A', 3)
+
+def mela(c, t=0.0):
+    """village fair: a giant wheel, stalls, bunting"""
+    _grad(c, '#8ECFE6', '#F6EBD0', 0, 770)
+    cx, cy = 360, 400
+    c.drawLine(cx - 150, 760, cx, cy, ink(12, '#6A4A2A')); c.drawLine(cx + 150, 760, cx, cy, ink(12, '#6A4A2A'))
+    c.drawCircle(cx, cy, 250, ink(8, '#D94F4A'))
+    for k in range(8):
+        a = t * .5 + k * math.pi / 4; px, py = cx + 250 * math.cos(a), cy + 250 * math.sin(a)
+        c.drawLine(cx, cy, px, py, ink(4, '#D94F4A')); rect(c, px - 34, py, px + 34, py + 44, ('#F2C84A', '#3A7EC8', '#3A8E6E', '#E05A8E')[k % 4], 4, r=8)
+    for i, x in enumerate((900, 1300, 1700)):
+        rect(c, x - 170, 520, x + 170, 760, '#F2E6CC', 5)
+        p = skia.Path(); p.moveTo(x - 200, 530); p.lineTo(x, 430); p.lineTo(x + 200, 530); p.close(); shape(c, p, ('#E8602A', '#3A8E6E', '#9A5AC8')[i], 5)
+    for k in range(26):
+        x = k * 78; poly(c, [(x, 120 + 20 * math.sin(k)), (x + 39, 170 + 20 * math.sin(k)), (x + 78, 120 + 20 * math.sin(k + 1))], ('#F2C84A', '#D94F4A', '#3A7EC8', '#5AA84A')[k % 4], 2.5)
+    rect(c, 0, 760, 1920, 1080, '#D8B47E', 0)
+
+def talab(c, t=0.0):
+    """village pond with a tree"""
+    _grad(c, '#A8D8EA', '#F6EBD0', 0, 700)
+    circ(c, 1650, 330, 170, '#5E8B3D', 5); circ(c, 1500, 280, 130, '#6E9B4A', 5); rect(c, 1560, 420, 1610, 720, '#7A5A3A', 4)
+    rect(c, 0, 680, 1920, 1080, '#7EB86A', 0)
+    oval(c, 200, 700, 1450, 880, '#4A9AC8', 6, '#2A6A98')
+    for k in range(10):
+        x0 = 330 + (k * 113 + t * 30) % 900; yy = 740 + (k % 4) * 30; c.drawLine(x0, yy, x0 + 70, yy, ink(3, '#BEE4F4', 180))
+
+def splash(c, x, y, t, t0, s=1.0):
+    k = (t - t0) / .8
+    if k < 0 or k > 1.4: return
+    k = min(k, 1.0); r = random.Random(9)
+    for i in range(24):
+        a = r.uniform(-math.pi * .9, -math.pi * .1); v = r.uniform(200, 520) * s
+        circ(c, x + math.cos(a) * v * k, y + math.sin(a) * v * k + 420 * k * k * s, r.uniform(10, 24) * s * (1 - .4 * k), '#BEE4F4', 2)
+
+def flour_on(c, x, y, s, t=0.0, amt=1.0):
+    """white dough/flour blobs on an actor (after the pond)"""
+    r = random.Random(17)
+    c.save(); c.translate(x, y); c.scale(s, s)
+    for k in range(int(20 * amt)):
+        bx, by = r.uniform(-100, 100), r.uniform(-660, -80); rr = r.uniform(14, 30)
+        if abs(bx) < 80 and -500 < by < -330: continue
+        circ(c, bx, by, rr, '#F6E8C8', 2.5)
+    c.restore()
+
+def fish(c, x, y, s=1.0, t=0.0):
+    c.save(); c.translate(x, y); c.scale(s, s); c.rotate(10 * math.sin(t * 8))
+    oval(c, -30, -14, 20, 14, '#F2A33A', 3); poly(c, [(18, 0), (40, -16), (40, 16)], '#F2A33A', 3); circ(c, -16, -3, 3, INK, 0.1); c.restore()
+
+def pizza_line(c, y, t=0.0, x0=-60, x1=1980, n=14, s=.7):
+    rect(c, x0, y - 40, x1, y + 50, '#E6C27A', 4)
+    for k in range(n): pizza(c, x0 + 80 + k * (x1 - x0 - 160) / (n - 1), y, s, t, steam=(k % 3 == 0))
