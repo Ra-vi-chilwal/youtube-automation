@@ -1,0 +1,18 @@
+2026-12-06 (Sun) — unattended run decisions
+- CURRENT MODE (owner 2026-12-03): cartoon kahani for kids + Short. queue/ has only the done Shivaji folder.
+- Demand: vidIQ fetch failed today (permission not granted in the unattended run), so used the real Dec 4 vidIQ snapshot already
+  in the repo: "4 Garib Betiya" (Garib vs Amir) 8.35M views on Hindi Kahaniya. See sources.md. No numbers invented.
+- Type = गरीब vs अमीर (not used yet; last two days were लालची). Winter theme for December.
+- Original plot "गरीब का अलाव और कंजूस सेठ": Rampur village, poor farmer Ramu, Sita, kids Chhotu & Munni share one patched razai;
+  miser Seth Karodimal sells razai ₹100 / wood ₹50. Munni's idea: every house brings one stick -> a shared alav in Ramu's aangan
+  (Ramu tells kids to sit away from the fire; only adults handle it). Seth's jealous "royal alav" with ₹10 ticket: nobody comes,
+  only a cat (which leaves without a ticket). On the coldest night Seth wraps himself in 10 razai to show off, slips on frosty grass,
+  rolls down the hill like a ball into a haystack in Ramu's aangan (soft, comic, nobody hurt). Kids count 1-10 unwrapping him;
+  he's still shivering; Munni gives him her place, Sita tea, Ramu his torn razai. Dadaji: "गर्मी रज़ाई से नहीं, साथ से आती है".
+  Next morning Seth opens his godown, gives free razai, new board "सबके लिए अलाव, हर शाम, चौपाल पर"; Munni even gives her extra
+  razai to a neighbour Dadi.
+- Since Made for kids disables comments, the viewer question ends with "अपने मम्मी पापा को ज़रूर बताना" instead of "कमेंट में".
+- New in tools/cartoon.py: RAMU, SITA, CHHOTU, MUNNI, DADAJI, KARODIMAL; razai, under_razai, razai_stack, razai_ball, wrapped,
+  alav, wood_pile, kulhad, tears, haystack, cat, royal_chair, haveli; sets hill (+slope_y), aangan_night, hut_night,
+  haveli_inside, haveli_front, godown, chaupal_night.
+- Voice hf_alpha, music errigal.mp3, 100% cartoon (no paintings/photos/maps). Film ~8:12, Short ~46 s.

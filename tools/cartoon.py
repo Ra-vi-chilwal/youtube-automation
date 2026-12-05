@@ -637,3 +637,211 @@ def fish(c, x, y, s=1.0, t=0.0):
 def pizza_line(c, y, t=0.0, x0=-60, x1=1980, n=14, s=.7):
     rect(c, x0, y - 40, x1, y + 50, '#E6C27A', 4)
     for k in range(n): pizza(c, x0 + 80 + k * (x1 - x0 - 160) / (n - 1), y, s, t, steam=(k % 3 == 0))
+
+
+# ---------------------------------------------------------------- गरीब का अलाव और कंजूस सेठ (2026-12-06): winter nights, razai, alav, haveli on the hill
+RAMU = dict(POOR_MAN, moustache=True)
+SITA = dict(WOMAN, **_c('#8A5E9E'), jama='#A47AB4', hat_col='#C8A070', patches=True)
+CHHOTU = dict(BOY, **_c('#6E8A4A'), patches=True)
+MUNNI = dict(GIRL, **_c('#E07A3A'), jama='#F0A060')
+DADAJI = dict(OLD_MAN)
+KARODIMAL = dict(SETH)
+QUILT_COLS = ('#D94F4A', '#F2C84A', '#5AA84A', '#3A7EC8', '#E05A8E', '#E8602A', '#9A5AC8', '#2AA8A0', '#F28AB4', '#8EC44A')
+
+def _stars(c, t, n=46, y1=430):
+    r = random.Random(3)
+    for k in range(n):
+        x, y, rr = r.uniform(0, 1920), r.uniform(20, y1), r.uniform(2, 4.5)
+        c.drawCircle(x, y, rr, fp('#FFFBE0', 150 + 100 * math.sin(t * 2 + k)))
+
+def _mist(c, t, y=740, a=38):
+    for k in range(8): c.drawCircle((k * 300 + t * 22) % 2400 - 240, y + 30 * math.sin(k * 1.7), 210, fp('#DDE6F0', a, blur=50))
+
+def _moon(c, x=1650, y=150): c.drawCircle(x, y, 120, fp('#F4F0DC', 50, blur=40)); circ(c, x, y, 55, '#F4F0DC', 3)
+
+def razai(c, x, y, w=360, h=220, col='#D94F4A', patched=False, s=1.0):
+    """a puffy quilt, x,y = top centre"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    p = skia.Path(); p.addRRect(skia.RRect.MakeRectXY(skia.Rect(-w / 2, 0, w / 2, h), 40, 40)); shape(c, p, col, 5)
+    for k in range(1, 4): c.drawLine(-w / 2 + k * w / 4, 14, -w / 2 + k * w / 4, h - 14, ink(2.5, INK, 80))
+    c.drawLine(-w / 2 + 14, h / 2, w / 2 - 14, h / 2, ink(2.5, INK, 80))
+    if patched:
+        for (px, py, pc) in ((-w * .3, h * .28, '#C8B89A'), (w * .18, h * .64, '#8EA4B8'), (w * .34, h * .2, '#B8A27E'), (-w * .08, h * .75, '#D8C49E')):
+            rect(c, px - 28, py - 22, px + 28, py + 22, pc, 3)
+            for j in range(3): c.drawLine(px - 26 + j * 22, py - 26, px - 20 + j * 22, py - 18, ink(2.2))
+    c.restore()
+
+def under_razai(c, xs, y, s=1.0, col='#B8863E', shift=0.0, patched=True):
+    """one quilt over a row of actors (draw the actors first); y = ground; shift slides it left/right (tug of war)"""
+    x0, x1 = min(xs) - 125 * s + shift, max(xs) + 125 * s + shift
+    razai(c, (x0 + x1) / 2, y - 330 * s, w=x1 - x0, h=330 * s + 10, col=col, patched=patched)
+
+def razai_stack(c, x, y, s=1.0, n=6, k0=0):
+    """folded quilts piled up, x,y = bottom centre"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    for k in range(n):
+        p = skia.Path(); p.addRRect(skia.RRect.MakeRectXY(skia.Rect(-120 + 6 * (k % 2), -60 * (k + 1), 120 + 6 * (k % 2), -60 * k), 24, 24))
+        shape(c, p, QUILT_COLS[(k + k0) % 10], 4)
+    c.restore()
+
+def alav(c, x, y, s=1.0, t=0.0, lit=True):
+    """bonfire of logs in a ring of stones; y = ground"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    if lit: c.drawCircle(0, -90, 300, fp('#FFB44A', 70 + 12 * math.sin(t * 9), blur=70))
+    for a in (-22, 22, -6, 8):
+        c.save(); c.translate(0, -14); c.rotate(a); rect(c, -125, -16, 125, 14, '#7A4A22', 4, r=12); c.restore()
+    for k in range(7): circ(c, -150 + k * 50, -4, 20, '#8A8A90', 3)
+    if lit:
+        for k in range(7):
+            ph = t * 6 + k * 1.3; hh = 130 + 45 * math.sin(ph) - abs(k - 3) * 24; bx = -90 + k * 30
+            poly(c, [(bx - 32, -20), (bx + 10 * math.sin(ph * 1.3), -20 - hh), (bx + 32, -20)], ('#E8602A', '#F2A33A', '#F2D24A')[k % 3], 2.5)
+        for k in range(6):
+            ph = (t * .8 + k / 6) % 1; sx = -60 + k * 25 + 20 * math.sin(t * 3 + k)
+            c.drawCircle(sx, -170 - 260 * ph, 6 * (1 - ph) + 1, fp('#FFD27A', 255 * (1 - ph)))
+    c.restore()
+
+def wood_pile(c, x, y, s=1.0, rows=4):
+    c.save(); c.translate(x, y); c.scale(s, s)
+    for r_ in range(rows):
+        n = rows - r_ + 2
+        for k in range(n):
+            cx, cy = (k - (n - 1) / 2) * 70, -35 - r_ * 60; circ(c, cx, cy, 34, '#B8864A', 4); circ(c, cx, cy, 15, '#D8A86A', 2)
+    c.restore()
+
+def kulhad(c, x, y, s=1.0, t=0.0, steam=True):
+    """clay tea cup, x,y = bottom centre"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    p = skia.Path(); p.moveTo(-34, -70); p.lineTo(34, -70); p.lineTo(24, 0); p.lineTo(-24, 0); p.close(); shape(c, p, '#C0643A', 4)
+    oval(c, -34, -80, 34, -62, '#7A3A1A', 3)
+    if steam:
+        for k in range(2):
+            ph = (t * .7 + k * .5) % 1; sx = -12 + k * 24
+            q = skia.Path(); q.moveTo(sx, -84); q.cubicTo(sx - 16, -110 - 50 * ph, sx + 16, -130 - 50 * ph, sx, -160 - 60 * ph)
+            c.drawPath(q, ink(5, '#FFFFFF', 170 * (1 - ph)))
+    c.restore()
+
+def tears(c, x, y, s, t, face=0.0):
+    """two little tear drops running from the eyes of an actor standing at x,y"""
+    for dx in (-36, 36):
+        ph = (t * .9 + (dx > 0) * .5) % 1
+        circ(c, x + (dx + face * 40) * s, y + (-405 + 90 * ph) * s, 9 * s, '#8ED0F4', 2)
+
+def haystack(c, x, y, s=1.0):
+    c.save(); c.translate(x, y); c.scale(s, s)
+    p = skia.Path(); p.moveTo(-200, 0); p.cubicTo(-190, -230, 190, -230, 200, 0); p.close(); shape(c, p, '#E8C25A', 5)
+    r = random.Random(5)
+    for k in range(26):
+        a, b = r.uniform(-170, 170), r.uniform(-160, -10); c.drawLine(a, b, a + r.uniform(-30, 30), b + r.uniform(10, 30), ink(2.5, '#B8902A'))
+    c.restore()
+
+def cat(c, x, y, s=1.0, t=0.0, walk=False):
+    c.save(); c.translate(x, y); c.scale(s, s)
+    for k, lx in enumerate((-40, -20, 20, 40)): c.drawLine(lx, -30, lx + (10 * math.sin(t * 14 + k * 2) if walk else 0), 0, ink(7))
+    oval(c, -60, -70, 60, -20, '#8A8A90', 4)
+    q = skia.Path(); q.moveTo(-58, -50); q.cubicTo(-110, -60, -100, -130, -80, -140 + 8 * math.sin(t * 3)); c.drawPath(q, ink(10, '#8A8A90')); c.drawPath(q, ink(2))
+    circ(c, 66, -86, 34, '#8A8A90', 4); poly(c, [(44, -110), (50, -140), (66, -116)], '#8A8A90', 3); poly(c, [(72, -116), (88, -140), (94, -108)], '#8A8A90', 3)
+    circ(c, 58, -90, 4, INK, 0.1); circ(c, 80, -90, 4, INK, 0.1); c.drawLine(98, -80, 120, -84, ink(2)); c.drawLine(98, -76, 120, -72, ink(2))
+    c.restore()
+
+def royal_chair(c, x, y, s=1.0):
+    c.save(); c.translate(x, y); c.scale(s, s)
+    rect(c, -120, -560, 120, -200, '#B3262A', 5, r=40); rect(c, -150, -230, 150, -170, '#C9A227', 5, r=10)
+    for lx in (-130, 130): rect(c, lx - 12, -170, lx + 12, 0, '#C9A227', 4)
+    circ(c, 0, -560, 30, '#C9A227', 4); c.restore()
+
+def haveli(c, x, y, s=1.0, t=0.0, lit=False):
+    """the seth's big haveli, x,y = bottom centre"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    rect(c, -400, -440, 400, 0, '#F2D8A0', 5); rect(c, -430, -470, 430, -430, '#D98A4A', 5)
+    for dx in (-300, 0, 300):
+        q = skia.Path(); q.moveTo(dx - 80, -470); q.cubicTo(dx - 80, -580, dx + 80, -580, dx + 80, -470); q.close(); shape(c, q, '#F7E4B8', 5)
+        c.drawLine(dx, -560, dx, -610, ink(5)); circ(c, dx, -614, 8, '#C9A227', 3)
+    for row, yy in enumerate((-380, -200)):
+        for dx in (-300, -150, 150, 300):
+            w = skia.Path(); w.moveTo(dx - 40, yy + 110); w.lineTo(dx - 40, yy + 30); w.quadTo(dx, yy - 20, dx + 40, yy + 30); w.lineTo(dx + 40, yy + 110); w.close()
+            shape(c, w, '#FFD86A' if lit else '#5A7A9A', 4)
+            if lit: c.drawCircle(dx, yy + 60, 70, fp('#FFD86A', 60, blur=30))
+    d = skia.Path(); d.moveTo(-70, 0); d.lineTo(-70, -170); d.quadTo(0, -250, 70, -170); d.lineTo(70, 0); d.close(); shape(c, d, '#7A3E1E', 5)
+    c.restore()
+
+def hill(c, t=0.0, night=True):
+    """slope from the haveli (top right) down to the village (bottom left); slope_y(x) gives the ground"""
+    if night: _grad(c, '#0E1838', '#3A4A78', 0, 900); _stars(c, t); _moon(c, 260, 150)
+    else: _grad(c, '#A8D8EA', '#F6EBD0', 0, 900)
+    haveli(c, 1660, slope_y(1660) + 20, .55, t, lit=night)
+    poly(c, [(0, slope_y(0)), (1920, slope_y(1920)), (1920, 1080), (0, 1080)], '#4E7A5A' if night else '#7EB86A', 5)
+    r = random.Random(8)
+    for k in range(70):
+        x = r.uniform(0, 1920); yy = slope_y(x) + r.uniform(20, 300); c.drawCircle(x, yy, r.uniform(2, 4), fp('#EAF4FF', 200))   # frost
+    if night: _mist(c, t, 900, 30)
+
+def slope_y(x): return 960 - 470 * x / 1920
+
+def razai_ball(c, x, y, r, t=0.0, rot=0.0, n=10):
+    """a ball of rolled-up quilts, x,y = centre; rot in degrees"""
+    c.save(); c.translate(x, y); c.rotate(rot)
+    for k in range(n):
+        rr = r * (1 - k * .085); circ(c, 0, 0, rr, QUILT_COLS[k % 10], 4)
+    q = skia.Path(); q.moveTo(0, 0)
+    for k in range(60): a = k * .32; d = r * k / 60; q.lineTo(d * math.cos(a), d * math.sin(a))
+    c.drawPath(q, ink(2.5, INK, 110))
+    rect(c, r * .45, -18, r * .8, 18, '#C8B89A', 3)   # a patch, so the roll is visible
+    c.restore()
+
+def wrapped(c, x, y, s, spec, t, n=10, **kw):
+    """an actor wrapped in n quilts: a big ball with only the head poking out; y = ground"""
+    actor(c, x, y, s, spec, t, **kw)
+    if n <= 0: return
+    r = (125 + 11 * n) * s; razai_ball(c, x, y - r, r, t, rot=6 * math.sin(t * 2), n=n)
+    c.save(); c.clipRect(skia.Rect(x - 260 * s, y - 760 * s, x + 260 * s, y - 330 * s)); actor(c, x, y, s, spec, t, **kw); c.restore()
+
+def aangan_night(c, t=0.0):
+    """Ramu's courtyard on a winter night: mud wall, little hut, stars, mist"""
+    _grad(c, '#0E1838', '#2E3E6A', 0, 780); _stars(c, t); _moon(c)
+    rect(c, 0, 470, 1920, 780, '#9A7650', 5)
+    rect(c, 1320, 330, 1820, 780, '#B8915E', 5); poly(c, [(1280, 350), (1570, 190), (1860, 350)], '#8A6A3A', 5)
+    rect(c, 1520, 560, 1620, 780, '#4A2E16', 4)
+    for k in range(10): c.drawLine(1300 + k * 56, 345, 1330 + k * 56, 210 + abs(k - 5) * 20, ink(2, '#6A4A22', 120))
+    rect(c, 0, 760, 1920, 1080, '#7A6244', 0)
+    c.drawRect(skia.Rect(0, 0, 1920, 1080), fp('#101830', 50)); _mist(c, t)
+
+def hut_night(c, t=0.0):
+    house_inside(c, t, rich=False); c.drawRect(skia.Rect(0, 0, 1920, 1080), fp('#101830', 120))
+    c.drawCircle(1600, 700, 170, fp('#FFC85A', 70, blur=40)); rect(c, 1585, 670, 1615, 730, '#F2E6CC', 3); circ(c, 1600, 658, 10, '#FFC85A', 2)
+
+def haveli_inside(c, t=0.0):
+    """rich room at night with a big window looking down at the village and a glowing alav"""
+    house_inside(c, t, rich=True)
+    rect(c, 1260, 200, 1780, 620, '#0E1838', 6, r=20)
+    c.save(); c.clipRect(skia.Rect(1263, 203, 1777, 617))
+    for k in range(14): c.drawCircle(1280 + k * 37, 260 + (k * 53) % 90, 3, fp('#FFFBE0', 200))
+    for x in (1340, 1480, 1700): rect(c, x - 40, 520, x + 40, 620, '#3A3050', 3); poly(c, [(x - 50, 525), (x, 480), (x + 50, 525)], '#2A2440', 3)
+    c.drawCircle(1580, 590, 70, fp('#FFB44A', 140 + 40 * math.sin(t * 8), blur=24)); circ(c, 1580, 595, 14, '#F2A33A', 2)
+    c.restore(); c.drawLine(1520, 200, 1520, 620, ink(6, '#C9A227')); c.drawLine(1260, 410, 1780, 410, ink(6, '#C9A227'))
+    c.drawRect(skia.Rect(0, 0, 1920, 1080), fp('#101830', 60))
+
+def haveli_front(c, t=0.0, night=True):
+    if night: _grad(c, '#0E1838', '#3A4A78', 0, 780); _stars(c, t); _moon(c, 300, 140)
+    else: _grad(c, '#A8D8EA', '#F6EBD0', 0, 780)
+    haveli(c, 960, 780, 1.05, t, lit=night)
+    rect(c, 0, 760, 1920, 1080, '#8A7A5A' if night else '#C8A86A', 0)
+    if night: _mist(c, t, 780, 28)
+
+def godown(c, t=0.0):
+    """the seth's store with doors wide open, quilts piled inside (morning)"""
+    _grad(c, '#F7D8A8', '#F6EBD0', 0, 770); c.drawCircle(300, 200, 90, fp('#FFE08A', 255)); circ(c, 300, 200, 90, '#FFE08A', 4)
+    rect(c, 1000, 260, 1900, 770, '#E2B77E', 5); rect(c, 980, 230, 1920, 280, '#B3262A', 5)
+    rect(c, 1120, 380, 1780, 770, '#5A3A1E', 5)
+    for k, x in enumerate((1220, 1450, 1680)): razai_stack(c, x, 770, .85, 6, k0=k * 3)
+    rect(c, 1060, 380, 1120, 770, '#8A5A30', 4); rect(c, 1780, 380, 1840, 770, '#8A5A30', 4)
+    rect(c, 0, 760, 1920, 1080, '#C8A86A', 0)
+
+def chaupal_night(c, t=0.0):
+    """village square at night: big peepal tree, stone platform"""
+    _grad(c, '#0E1838', '#2E3E6A', 0, 780); _stars(c, t); _moon(c, 1700, 140)
+    for i, x in enumerate((200, 1720)):
+        rect(c, x - 120, 540, x + 120, 780, '#7A6244', 5); poly(c, [(x - 150, 550), (x, 430), (x + 150, 550)], '#5A4A2E', 5)
+        rect(c, x - 26, 680, x + 26, 780, '#FFC85A', 3)
+    circ(c, 960, 300, 260, '#2E5A3A', 5); circ(c, 760, 360, 170, '#3A6A44', 5); circ(c, 1160, 360, 170, '#3A6A44', 5)
+    rect(c, 930, 420, 990, 780, '#5A3A1E', 4); rect(c, 700, 700, 1220, 780, '#9A9AA0', 5, r=10)
+    rect(c, 0, 770, 1920, 1080, '#6E5A40', 0); c.drawRect(skia.Rect(0, 0, 1920, 1080), fp('#101830', 40))
