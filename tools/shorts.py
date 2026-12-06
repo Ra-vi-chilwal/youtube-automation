@@ -10,7 +10,12 @@
 
 Each scene draws on the normal 1920x1080 set coordinates; the Short shows a 9:16 window of it, centred on cx
 (about 600 px of set width is visible), scaled up to fill the 1920 px height. Keep characters within cx ± 280.
-Big Hindi subtitles (3–4 words at a time) are burned in automatically, lower third.
+Big Hindi subtitles (3–4 words at a time) are burned in automatically.
+
+INSTAGRAM SAFE ZONE (2026-12-06): Instagram posts/feed crop the vertical video to the centre (square on desktop,
+4:5 in the app). Everything important must sit in the central square, screen y 420..1500 = set y 240..845.
+So in Shorts put feet on the ground at  GS = 830  (not 1010), heads then land around screen y 600-700,
+subtitles sit at the top of that square (y≈450, above the heads, never over props on the ground); the title is at y≈270.
 """
 import os, sys, re, json, math, subprocess
 sys.path.insert(0, os.environ.get('CHS_ENGINE', os.path.expanduser('~/yt/.studio/complete-history-studio/engine')))
@@ -21,6 +26,8 @@ from doc import text as dtext, tw, SERIF, CINZEL
 
 SW, SH, FPS = 1080, 1920, 30
 K_ = SH / 1080.0          # set scale so a 1080-tall set fills 1920
+GS = 830                  # ground line for characters in Shorts (Instagram-safe)
+SUB_Y, TITLE_Y = 450, 270    # subtitles at the top of the central square (above the heads), title just above it
 
 def _norm(s): return re.sub(r'[^a-z0-9ऀ-ॿ]+', ' ', s.lower()).strip()
 
@@ -74,8 +81,8 @@ class Short:
                 size = 84
                 while tw(s, size, SERIF) > SW - 120: size -= 4
                 w_ = tw(s, size, SERIF) + 70
-                c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(SW / 2 - w_ / 2, 1470, SW / 2 + w_ / 2, 1470 + size + 50), 30, 30), fp('#120A04', 170))
-                dtext(c, s, SW / 2, 1470 + size * .95, size, SERIF, '#FFF6D8', 'center', 255, wght=700)
+                c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(SW / 2 - w_ / 2, SUB_Y, SW / 2 + w_ / 2, SUB_Y + size + 50), 30, 30), fp('#120A04', 170))
+                dtext(c, s, SW / 2, SUB_Y + size * .95, size, SERIF, '#FFF6D8', 'center', 255, wght=700)
                 return
 
     def frame(self, c, t):
@@ -90,9 +97,9 @@ class Short:
                 a = min(1, (until + .4 - t) / .4)
                 size = 120
                 while tw(s, size, SERIF) > SW - 100: size -= 6
-                c.drawRect(skia.Rect(0, 150, SW, 190 + size + (80 if sub else 30)), fp('#120A04', 150 * a))
-                dtext(c, s, SW / 2, 180 + size, size, SERIF, '#FFD600', 'center', 255 * a, wght=700)
-                if sub: dtext(c, sub, SW / 2, 240 + size + 30, 54, SERIF, '#FFFFFF', 'center', 255 * a, wght=600)
+                c.drawRect(skia.Rect(0, TITLE_Y, SW, TITLE_Y + 40 + size + (80 if sub else 30)), fp('#120A04', 150 * a))
+                dtext(c, s, SW / 2, TITLE_Y + 30 + size, size, SERIF, '#FFD600', 'center', 255 * a, wght=700)
+                if sub: dtext(c, sub, SW / 2, TITLE_Y + 120 + size, 54, SERIF, '#FFFFFF', 'center', 255 * a, wght=600)
         self._subs(c, t)
 
     def still(self, t, out):

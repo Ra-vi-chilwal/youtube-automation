@@ -845,3 +845,52 @@ def chaupal_night(c, t=0.0):
     circ(c, 960, 300, 260, '#2E5A3A', 5); circ(c, 760, 360, 170, '#3A6A44', 5); circ(c, 1160, 360, 170, '#3A6A44', 5)
     rect(c, 930, 420, 990, 780, '#5A3A1E', 4); rect(c, 700, 700, 1220, 780, '#9A9AA0', 5, r=10)
     rect(c, 0, 770, 1920, 1080, '#6E5A40', 0); c.drawRect(skia.Rect(0, 0, 1920, 1080), fp('#101830', 40))
+
+
+# ---------------------------------------------------------------- पैसों का पेड़? (Short, 2026-12-06): growing mango tree, buried coin, lota
+def mound(c, x, y, s=1.0, coin=False, t=0.0):
+    """a little heap of soil (something sown), coin glinting if coin=True"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    p = skia.Path(); p.moveTo(-90, 0); p.cubicTo(-70, -60, 70, -60, 90, 0); p.close(); shape(c, p, '#8A5A30', 4)
+    if coin:
+        circ(c, 10, -38, 16, '#F2C84A', 3); c.drawCircle(16, -44, 10 + 4 * math.sin(t * 6), fp('#FFFBE0', 160, blur=6))
+    c.restore()
+
+def mango(c, x, y, s=1.0):
+    oval(c, x - 22 * s, y - 16 * s, x + 22 * s, y + 16 * s, '#F2B23A', 3); c.drawLine(x, y - 16 * s, x + 4 * s, y - 26 * s, ink(3, '#5A3A1E'))
+
+def mango_tree(c, x, y, g=1.0, t=0.0, fruit=False):
+    """g: 0 nothing, 0.05-0.2 sprout, 1 full tree; y = ground"""
+    if g <= 0.01: return
+    if g < .22:
+        h = 40 + 260 * g
+        c.drawLine(x, y, x, y - h, ink(7, '#4A8A3A'))
+        for d in (-1, 1):
+            p = skia.Path(); p.moveTo(x, y - h); p.quadTo(x + d * 50, y - h - 40, x + d * 80, y - h + 10); p.quadTo(x + d * 40, y - h + 10, x, y - h); shape(c, p, '#6EBB4A', 3)
+        return
+    k = (g - .22) / .78; s = .35 + .65 * k
+    c.save(); c.translate(x, y); c.scale(s, s)
+    p = skia.Path(); p.moveTo(-45, 0); p.lineTo(-30, -330); p.lineTo(30, -330); p.lineTo(45, 0); p.close(); shape(c, p, '#7A5A3A', 5)
+    for (cx, cy, r) in ((-160, -400, 150), (160, -400, 150), (0, -520, 190), (-90, -330, 110), (100, -330, 110)): circ(c, cx, cy, r, '#3E8A44', 5)
+    if fruit:
+        for (mx, my) in ((-170, -380), (-60, -300), (60, -430), (170, -360), (-120, -500), (110, -540), (10, -340), (-20, -600)): mango(c, mx, my, 1.5)
+    c.restore()
+
+def lota(c, x, y, s=1.0, t=0.0, pour=False):
+    """brass lota held at x,y (centre); pour tips it and drips water"""
+    c.save(); c.translate(x, y); c.scale(s, s); c.rotate(-35 if pour else 0)
+    circ(c, 0, 0, 44, '#D9A520', 4); rect(c, -22, -64, 22, -36, '#D9A520', 4); oval(c, -30, -72, 30, -58, '#E8C050', 3)
+    c.restore()
+    if pour:
+        for k in range(5):
+            ph = (t * 2 + k / 5) % 1; circ(c, x - 50 * s, y - 20 * s + 160 * s * ph, 7 * s, '#8ED0F4', 1.5)
+
+def mango_basket(c, x, y, s=1.0):
+    c.save(); c.translate(x, y); c.scale(s, s)
+    for (mx, my) in ((-60, -70), (0, -80), (60, -70), (-30, -100), (30, -100)): mango(c, mx, my, 1.6)
+    p = skia.Path(); p.moveTo(-110, -70); p.lineTo(110, -70); p.lineTo(80, 0); p.lineTo(-80, 0); p.close(); shape(c, p, '#B8863E', 4)
+    for k in range(4): c.drawLine(-95 + k * 60, -64, -70 + k * 48, -4, ink(2.5, '#7A5A2A'))
+    c.restore()
+
+def coins_out(c, x, y, s=1.0, n=7):
+    for k in range(n): oval(c, x + (-60 + k * 20) * s, y - (8 + (k % 3) * 14) * s, x + (-28 + k * 20) * s, y + (8 - (k % 3) * 14) * s, '#F2C84A', 2.5)

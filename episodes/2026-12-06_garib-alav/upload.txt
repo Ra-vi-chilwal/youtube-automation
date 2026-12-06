@@ -28,9 +28,14 @@ Music: "Errigal" by Kevin MacLeod (incompetech.com), licensed under Creative Com
 TAGS: गरीब का अलाव, कंजूस सेठ, गरीब और अमीर, हिंदी कहानी, नैतिक कहानी, सर्दी की कहानी, गाँव की कहानी, Garib vs Amir, Garib ka Alav, Kanjoos Seth, Kanjoos Seth ki kahani, Hindi kahani, Hindi kahaniya, moral story Hindi, Hindi moral stories, cartoon kahani, Hindi cartoon, kids story Hindi, winter story Hindi, Kissa Kothri
 CHECKLIST: Made for kids = YES · Language Hindi · Category Film & Animation · "Altered or synthetic content" = YES (AI voice) · Schedule 6–8 PM IST
 
-===== SHORT =====
-SHORT TITLE: 10 रज़ाइयाँ पहनकर लुढ़का कंजूस सेठ! 🔥 #shorts
-SHORT DESCRIPTION: सौ रुपये की रज़ाई बेचने वाला सेठ, दस रज़ाइयाँ पहनकर पहाड़ी से सीधा गरीब के अलाव पर! पूरी कहानी चैनल पर 👉 @Kissa-Kothri
+===== SHORT =====  (alag kahani: "पैसों का पेड़?" — 40 sec, poori kahani)
+SHORT TITLE: क्या पैसे पेड़ पर उगते हैं? 🌳💰 #shorts
+SHORT DESCRIPTION: छोटू ने आँगन में सिक्का बो दिया... फिर दादा जी ने दी एक गुठली! मेहनत का फल मीठा होता है. और कहानियाँ चैनल पर 👉 @Kissa-Kothri
 #shorts #HindiKahani #MoralStory
-SHORT TAGS: गरीब का अलाव, कंजूस सेठ, गरीब और अमीर, Garib vs Amir, Kanjoos Seth, Hindi kahani shorts, Hindi cartoon, moral story, kids story Hindi, cartoon kahani, Kissa Kothri, shorts
-CHECKLIST: Made for kids = YES · "Altered or synthetic content" = YES (AI voice)
+SHORT TAGS: पैसों का पेड़, पैसे पेड़ पर उगते हैं, मेहनत का फल, आम का पेड़, Paise ka Ped, Hindi kahani shorts, Hindi cartoon, moral story, kids story Hindi, cartoon kahani, Kissa Kothri, shorts
+CHECKLIST: Made for kids = YES · "Altered or synthetic content" = YES (AI voice) · Thumbnail = short_thumbnail.jpg (vertical)
+
+===== INSTAGRAM (same short.mp4 as a Reel, cover = short_thumbnail.jpg) =====
+CAPTION: क्या पैसे पेड़ पर उगते हैं? 🌳💰 छोटू ने सिक्का बोया, दादा जी ने गुठली... देखिए आगे क्या हुआ! 
+सीख: मेहनत का फल मीठा होता है 🥭
+#HindiKahani #MoralStory #KidsStories #HindiCartoon #KissaKothri #Reels

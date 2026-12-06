@@ -16,3 +16,8 @@
   alav, wood_pile, kulhad, tears, haystack, cat, royal_chair, haveli; sets hill (+slope_y), aangan_night, hut_night,
   haveli_inside, haveli_front, godown, chaupal_night.
 - Voice hf_alpha, music errigal.mp3, 100% cartoon (no paintings/photos/maps). Film ~8:12, Short ~46 s.
+- Owner feedback 2026-12-06 (live): Short must be its OWN complete 30-40 s story (not a trailer of the video), it goes to Instagram too,
+  and Instagram was cutting the video. Redid today's Short as a separate story "पैसों का पेड़?" (Chhotu sows a coin, nothing grows;
+  Dadaji gives a mango seed; it becomes a tree; mangoes fill the gullak; "मेहनत वाले पेड़ पर"). 40.5 s, voice speed 1.14.
+  Fixed tools/shorts.py: characters on GS=830, subtitles/title in the central square (Instagram crop-safe). New props: mango_tree,
+  mound, lota, mango, mango_basket, coins_out. Separate vertical short_thumbnail.jpg.
