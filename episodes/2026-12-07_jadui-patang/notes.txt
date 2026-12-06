@@ -1,0 +1,20 @@
+2026-12-07 (Mon) — unattended run decisions
+- CURRENT MODE (owner 2026-12-03): cartoon kahani for kids + Short. queue/ has only the done Shivaji folder (skipped).
+- Demand: vidIQ pages fetched today (see sources.md). Type = जादुई (+ लालची villain): Jadui Baas Ka Ghar 16.34M, Jadui Ped 9.17M on
+  Hindi Kahaniya; "तीन बहु के बाल का जादू" 20.69M (>100x) on Fantastic Hindi Kahaniya. Last pure जादुई day was Dec 4, so it's back in rotation.
+- Original plot "जादुई पतंग और लालची सेठ": Sonpur village before Sankranti; Seth Dhaniram sells kites at ₹20; poor Bholu has ₹5 and is
+  sent away; Bholu + sister Gudiya + Dadi make a kite from old newspaper. They free an old Baba's cap from the peepal with it; Baba gives
+  a golden thread: the kite now helps anyone in trouble, "but whoever flies it with greed, it will fly away with him". Kite finds Dadi's
+  glasses on the roof, brings a cat down from the neem, pulls Kamla kaki's bucket out of the well. Seth (wants the "lost treasure of the
+  old fort") offers 100 kites, Bholu refuses, Seth steals it at night; on the hill it lifts him into the sky, over sad kite-less kids and
+  a shivering old Amma, then drops him softly into Bholu's haystack (comic, nobody hurt). Kids help him out; Gudiya: "जो मुश्किल में हो,
+  उसकी मदद करो". Seth changes: free kites for every child on Sankranti, til-laddoo, a shawl for Amma. सीख x3 + a kite-safety line
+  ("खुले मैदान में, बड़ों के साथ, छत पर नहीं") since it's a kids video.
+- Viewer question ends "अपने मम्मी पापा को ज़रूर बताना" (comments are off on Made-for-kids).
+- Short = separate original story "चाँद किसने चुराया?" (Munni thinks the moon was stolen, suspects the cat and Dadaji's round laddoos,
+  finds it in a water bucket, then the cloud moves — "बिना देखे किसी पर इल्ज़ाम मत लगाओ"). Voice speed 1.16, 39.4 s. Feet on GS,
+  subtitles/faces inside the Instagram square (checked stills with the 420..1500 box).
+- New in tools/cartoon.py: BHOLU, GUDIYA, DHANIRAM, DADI_NOSPECS, KITE_BABA, AMMA, KAMLA; kite (paper/glow), kite_string, charkhi,
+  sky_kites, cloud, peepal, maidan, kite_shop, hut_yard (day/night, peg), kuan, balti (moon reflection), chashma, topi, laddoo_plate,
+  akhbar, hay_on, flyer (actor hanging from a kite), sky_over (fields/pond far below).
+- Voice hf_alpha, music errigal.mp3, 100% cartoon (no paintings/photos/maps). Film ~7:58.

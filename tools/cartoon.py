@@ -894,3 +894,182 @@ def mango_basket(c, x, y, s=1.0):
 
 def coins_out(c, x, y, s=1.0, n=7):
     for k in range(n): oval(c, x + (-60 + k * 20) * s, y - (8 + (k % 3) * 14) * s, x + (-28 + k * 20) * s, y + (8 - (k % 3) * 14) * s, '#F2C84A', 2.5)
+
+
+# ---------------------------------------------------------------- जादुई पतंग और लालची सेठ (2026-12-07): kites, golden thread, maidan, flying seth
+BHOLU = dict(BOY, **_c('#2AA8A0'), patches=True)
+GUDIYA = dict(GIRL, **_c('#9A5AC8'), jama='#C08AE0')
+DHANIRAM = dict(SETH, **_c('#E8602A'), pagdi='#3A7EC8', pagdi_band='#F2C84A', sash='#3A7EC8')
+DADI_NOSPECS = dict(DADI, glasses=False)
+KITE_BABA = dict(BABA)
+AMMA = dict(DADI, **_c('#B8B0A0'), jama='#C8C0B0', sash='#8A8070', hat_col='#D8D0C0', glasses=False)
+KAMLA = dict(WOMAN)
+KITE_COLS = ('#D94F4A', '#F2C84A', '#5AA84A', '#3A7EC8', '#E05A8E', '#E8602A', '#9A5AC8', '#2AA8A0')
+
+def kite(c, x, y, s=1.0, t=0.0, col='#D94F4A', paper=False, glow=False, rot=0.0, tail=True):
+    """a patang (diamond kite); x,y = centre; paper=True: home-made newspaper kite; glow=True: magic sparkle"""
+    c.save(); c.translate(x, y); c.rotate(rot + 6 * math.sin(t * 2.3 + x * .01)); c.scale(s, s)
+    if glow: c.drawCircle(0, 0, 190, fp('#FFE08A', 90 + 40 * math.sin(t * 4), blur=40))
+    if tail:
+        q = skia.Path(); q.moveTo(0, 120)
+        for k in range(1, 7): q.lineTo(14 * math.sin(t * 5 + k), 120 + k * 28)
+        c.drawPath(q, ink(3))
+        for k in (2, 4, 6): poly(c, [(-16 + 14 * math.sin(t * 5 + k), 120 + k * 28 - 8), (16 + 14 * math.sin(t * 5 + k), 120 + k * 28 + 8),
+                                     (16 + 14 * math.sin(t * 5 + k), 120 + k * 28 - 8), (-16 + 14 * math.sin(t * 5 + k), 120 + k * 28 + 8)], '#F2C84A' if glow else col, 2)
+    body = [(0, -120), (90, 0), (0, 120), (-90, 0)]
+    poly(c, body, '#EDE8DA' if paper else col, 5)
+    if paper:
+        for k in range(9):
+            yy = -80 + k * 20; half = 90 * (1 - abs(yy) / 120) - 12
+            if half > 8: c.drawLine(-half, yy, half, yy, ink(3, '#8A8A90', 150))
+        rect(c, -26, -50, 26, -14, '#B8B8C0', 2)
+    else:
+        poly(c, [(0, -120), (90, 0), (0, 0)], '#FFF3C4', 3); poly(c, [(0, 120), (-90, 0), (0, 0)], '#FFF3C4', 3); circ(c, 0, 0, 22, '#FFFFFF', 3)
+    c.drawLine(0, -120, 0, 120, ink(4, '#7A5A3A')); p = skia.Path(); p.moveTo(-90, 0); p.quadTo(0, -60, 90, 0); c.drawPath(p, ink(4, '#7A5A3A'))
+    if glow:
+        for k in range(5):
+            a = t * 2 + k * 1.25; r_ = 140 + 20 * math.sin(t * 3 + k); sx, sy = r_ * math.cos(a), r_ * math.sin(a)
+            c.drawLine(sx - 10, sy, sx + 10, sy, ink(3, '#FFF6C8')); c.drawLine(sx, sy - 10, sx, sy + 10, ink(3, '#FFF6C8'))
+    c.restore()
+
+def kite_string(c, x0, y0, x1, y1, gold=False, sag=60):
+    p = skia.Path(); p.moveTo(x0, y0); p.quadTo((x0 + x1) / 2, max(y0, y1) + sag, x1, y1)
+    if gold: c.drawPath(p, fp('#FFE08A', 0)); c.drawPath(p, ink(9, '#FFE08A', 90)); c.drawPath(p, ink(4, '#E8B020'))
+    else: c.drawPath(p, ink(2.5, '#F7F4EC'))
+
+def charkhi(c, x, y, s=1.0, t=0.0, gold=True):
+    """kite-string spool (चरखी); x,y = centre"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    if gold: c.drawCircle(0, 0, 90, fp('#FFE08A', 80 + 30 * math.sin(t * 4), blur=30))
+    c.drawLine(0, 40, 0, 110, ink(10, '#7A5A3A'))
+    rect(c, -50, -40, 50, 40, '#E8B020' if gold else '#F2F0E8', 4, r=8)
+    for k in range(5): c.drawLine(-46, -30 + k * 15, 46, -30 + k * 15, ink(2, '#B8860B' if gold else '#C8C0B0'))
+    for sx in (-1, 1): rect(c, sx * 50 - 10, -60, sx * 50 + 10, 60, '#8A5A30', 4, r=5)
+    c.restore()
+
+def sky_kites(c, t, n=9, y0=80, y1=380, seed=4, s=.45):
+    r = random.Random(seed)
+    for k in range(n):
+        x = r.uniform(80, 1840) + 20 * math.sin(t * .8 + k); y = r.uniform(y0, y1) + 12 * math.sin(t * 1.3 + k)
+        kite(c, x, y, s * r.uniform(.7, 1.1), t, KITE_COLS[k % 8])
+
+def cloud(c, x, y, s=1.0, col='#FFFFFF', a=255):
+    c.save(); c.translate(x, y); c.scale(s, s)
+    p = skia.Path()
+    for (cx, cy, r) in ((-110, 10, 70), (-40, -30, 90), (50, -20, 80), (120, 15, 60), (0, 25, 70)): p.addCircle(cx, cy, r)
+    p = skia.Op(p, skia.Path(), skia.PathOp.kUnion_PathOp)
+    c.drawPath(p, fp(col, a)); c.drawPath(p, ink(4, INK, a * .6)); c.restore()
+
+def peepal(c, x, y, s=1.0):
+    c.save(); c.translate(x, y); c.scale(s, s)
+    rect(c, -45, -460, 45, 0, '#6A4A2A', 5)
+    for (cx, cy, r) in ((-170, -480, 170), (170, -490, 170), (0, -640, 200), (-60, -420, 130), (90, -420, 130)): circ(c, cx, cy, r, '#4E8E44', 5)
+    for k in range(10): r_ = random.Random(k); circ(c, r_.uniform(-260, 260), r_.uniform(-720, -380), 18, '#6EB25A', 2.5)
+    c.restore()
+
+def maidan(c, t=0.0, kites=True):
+    """open field (खुला मैदान): sky with kites, peepal tree at left, far fields"""
+    _grad(c, '#8FD0F0', '#F4F0DC', 0, 760); circ(c, 1700, 140, 70, '#FFE08A', 4)
+    cloud(c, 600, 160, .7); cloud(c, 1250, 110, .55)
+    if kites: sky_kites(c, t, 6, 90, 330, seed=11)
+    poly(c, [(0, 640), (600, 600), (1300, 630), (1920, 590), (1920, 770), (0, 770)], '#8EC46A', 4)
+    peepal(c, 300, 770, 1.0)
+    rect(c, 0, 760, 1920, 1080, '#A8C86A', 0)
+    for k in range(40): r_ = random.Random(k + 50); x_ = r_.uniform(0, 1920); y_ = r_.uniform(790, 1060); c.drawLine(x_, y_, x_ + 6, y_ - 22, ink(3, '#6E9A3A'))
+
+def kite_shop(c, t=0.0):
+    """the seth's kite shop: stall with rows of kites hanging"""
+    _grad(c, '#9FD3E6', '#F6EBD0', 0, 770)
+    rect(c, 820, 300, 1900, 770, '#E2B77E', 5)
+    p = skia.Path(); p.moveTo(780, 310); p.lineTo(1940, 310); p.lineTo(1900, 230); p.lineTo(820, 230); p.close(); shape(c, p, '#D94F4A', 5)
+    for k in range(8): rect(c, 830 + k * 135, 230, 830 + k * 135 + 66, 310, '#FFF3C4', 0)
+    rect(c, 900, 370, 1840, 640, '#7A4A22', 5)
+    for row in range(2):
+        for k in range(6): kite(c, 990 + k * 150, 440 + row * 130, .42, 0.0, KITE_COLS[(k + row * 3) % 8], tail=False)
+    rect(c, 860, 620, 1880, 700, '#B8763E', 5); rect(c, 860, 700, 1880, 770, '#8A5A30', 5)
+    for k in range(5): charkhi(c, 960 + k * 200, 590, .5, t, gold=False)
+    rect(c, 0, 760, 1920, 1080, '#D8B47E', 0)
+
+def hut_yard(c, t=0.0, night=False, hay=True, peg=True):
+    """Bholu's aangan: little thatched hut with a peg (खूँटी) on the wall, a haystack, neem tree"""
+    if night: _grad(c, '#0E1838', '#2E3E6A', 0, 780); _stars(c, t); _moon(c, 300, 140)
+    else: _grad(c, '#9FD3E6', '#F4E6C8', 0, 770); circ(c, 300, 160, 70, '#FFE08A', 4)
+    circ(c, 1700, 330, 170, '#5E8B3D', 5); circ(c, 1820, 290, 130, '#6E9B4A', 5); rect(c, 1730, 420, 1790, 770, '#7A5A3A', 4)
+    rect(c, 700, 420, 1300, 770, '#C89A64', 5); poly(c, [(650, 440), (1000, 250), (1350, 440)], '#B8863E', 5)
+    for k in range(12): c.drawLine(680 + k * 56, 432, 720 + k * 46, 290 + abs(k - 6) * 14, ink(2, '#8A6A2A', 120))
+    rect(c, 940, 580, 1060, 770, '#5A3A1E', 4)
+    if peg: rect(c, 1140, 520, 1180, 535, '#5A3A1E', 3)
+    rect(c, 0, 760, 1920, 1080, '#C8A86A', 0)
+    if night: c.drawRect(skia.Rect(0, 0, 1920, 1080), fp('#101830', 70))
+
+def kuan(c, x, y, s=1.0):
+    """village well with a pulley frame; x,y = bottom centre"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    rect(c, -170, -150, 170, 0, '#B8B0A0', 5, r=10)
+    for k in range(4): c.drawLine(-170, -120 + k * 32, 170, -120 + k * 32, ink(2.5, INK, 90))
+    oval(c, -170, -175, 170, -125, '#3A3050', 5)
+    for sx in (-1, 1): rect(c, sx * 150 - 12, -420, sx * 150 + 12, -150, '#7A5A3A', 4)
+    rect(c, -170, -440, 170, -410, '#7A5A3A', 4); circ(c, 0, -400, 26, '#8A8A90', 4)
+    c.restore()
+
+def balti(c, x, y, s=1.0, water=True, moon=False, t=0.0):
+    """a bucket; x,y = bottom centre; moon=True shows the moon's reflection in the water"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    poly(c, [(-70, -130), (70, -130), (55, 0), (-55, 0)], '#8A9AA8', 5)
+    p = skia.Path(); p.moveTo(-70, -130); p.quadTo(0, -230, 70, -130); c.drawPath(p, ink(5))
+    oval(c, -70, -146, 70, -114, '#3A6A98' if water else '#5A6A78', 4)
+    if moon:
+        c.drawCircle(0, -130, 40, fp('#FFF6C8', 120 + 40 * math.sin(t * 3), blur=14)); oval(c, -26, -140, 26, -120, '#FFF6C8', 2)
+    c.restore()
+
+def chashma(c, x, y, s=1.0):
+    c.save(); c.translate(x, y); c.scale(s, s)
+    for sx in (-1, 1): circ(c, sx * 32, 0, 26, '#CFE8F4', 5)
+    c.drawLine(-8, -4, 8, -4, ink(5)); c.drawLine(-58, -4, -80, -14, ink(5)); c.drawLine(58, -4, 80, -14, ink(5)); c.restore()
+
+def topi(c, x, y, s=1.0, col='#F2F0E8'):
+    c.save(); c.translate(x, y); c.scale(s, s)
+    p = skia.Path(); p.moveTo(-70, 20); p.lineTo(-60, -30); p.quadTo(0, -60, 60, -30); p.lineTo(70, 20); p.close(); shape(c, p, col, 4)
+    c.restore()
+
+def laddoo_plate(c, x, y, s=1.0):
+    c.save(); c.translate(x, y); c.scale(s, s); oval(c, -120, -24, 120, 24, '#D8D8DE', 4)
+    for (lx, ly) in ((-60, -30), (0, -34), (60, -30), (-30, -64), (30, -64), (0, -94)): circ(c, lx, ly, 30, '#E0A040', 3); c.drawCircle(lx - 8, ly - 8, 4, fp('#FFF6C8', 200))
+    c.restore()
+
+def akhbar(c, x, y, s=1.0, rot=0.0):
+    """an old newspaper sheet"""
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s); rect(c, -110, -75, 110, 75, '#EDE8DA', 4)
+    rect(c, -90, -58, 0, -20, '#B8B8C0', 2)
+    for k in range(6): c.drawLine(10, -55 + k * 12, 92, -55 + k * 12, ink(3, '#8A8A90', 150))
+    for k in range(5): c.drawLine(-90, -5 + k * 14, 92, -5 + k * 14, ink(3, '#8A8A90', 150))
+    c.restore()
+
+def hay_on(c, x, y, s, t=0.0):
+    """straw stuck on an actor's head/moustache (x,y = feet), plus one straw on the nose"""
+    r = random.Random(9)
+    for k in range(14):
+        a, b = x + r.uniform(-110, 110) * s, y + r.uniform(-560, -470) * s
+        c.drawLine(a, b, a + r.uniform(-34, 34) * s, b + r.uniform(-20, 20) * s, ink(5 * s, '#E8C25A'))
+    c.drawLine(x - 10 * s, y - 418 * s, x + 50 * s, y - 440 * s, ink(6 * s, '#E8C25A'))
+
+def flyer(c, x, y, s, spec, t, kx=None, ky=None, gold=True, **kw):
+    """an actor hanging in the air from a kite string: both hands up, legs kicking; x,y = feet"""
+    kw.setdefault('arms', ('hat', 'hat')); kw.setdefault('eyes', 'wide'); kw.setdefault('mouth', 'o')
+    sway = 18 * math.sin(t * 2.4)
+    actor(c, x + sway, y, s, spec, t, walk=True, phase=0, **kw)
+    hx_, hy_ = x + sway, y - 490 * s
+    if kx is not None: kite_string(c, hx_, hy_, kx, ky, gold=gold, sag=-20)
+    return hx_, hy_
+
+def sky_over(c, t=0.0, below='fields', scroll=0.0):
+    """high in the sky, looking down: fields or a pond far below scroll past (scroll in px)"""
+    _grad(c, '#7EC6EE', '#D8EEF8', 0, 1080)
+    for k in range(5): cloud(c, (k * 520 - scroll * .5) % 2400 - 240, 140 + (k % 3) * 120, .6 + (k % 2) * .2, a=230)
+    g = 760
+    poly(c, [(0, g), (1920, g - 30), (1920, 1080), (0, 1080)], '#8EC46A', 4)
+    for k in range(10):
+        x0 = (k * 300 - scroll) % 3000 - 300
+        if below == 'fields': rect(c, x0, g + 40 + (k % 2) * 90, x0 + 240, g + 120 + (k % 2) * 90, ('#C8D85A', '#7EB84A', '#E8C25A')[k % 3], 3)
+    if below == 'pond':
+        px = 960 - scroll * .2; oval(c, px - 420, g + 60, px + 420, g + 260, '#4A9AC8', 4)
