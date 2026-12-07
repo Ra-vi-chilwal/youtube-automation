@@ -5,3 +5,4 @@
 2026-12-05 | KAHANI | गाँव में पिज़्ज़ा और लालची हलवाई (original) | type: गाँव food comedy + लालची | गाँव में पिज़्ज़ा और लालची हलवाई | Hindi Kahani | Moral Story | Cartoon
 2026-12-06 | KAHANI | गरीब का अलाव और कंजूस सेठ (original) | type: गरीब vs अमीर (winter) | गरीब का अलाव और कंजूस सेठ | Hindi Kahani | Moral Story | Cartoon | SHORT: पैसों का पेड़? (own story)
 2026-12-07 | KAHANI | जादुई पतंग और लालची सेठ (original) | type: जादुई + लालची | जादुई पतंग और लालची सेठ | Hindi Kahani | Moral Story | Cartoon | SHORT: चाँद किसने चुराया? (own story)
+2026-12-08 | KAHANI | लालची चायवाला (original) | type: लालची ___ वाला + गाँव (winter chai) | लालची चायवाला | Hindi Kahani | Moral Story | Cartoon | SHORT: बोलने वाली मछली (own story)

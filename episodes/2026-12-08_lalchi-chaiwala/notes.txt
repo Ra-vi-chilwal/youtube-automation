@@ -1,0 +1,23 @@
+2026-12-08 (Tue) — unattended run decisions
+- CURRENT MODE (owner 2026-12-03): cartoon kahani for kids + Short. queue/ has only the done Shivaji folder (skipped).
+- Demand: vidIQ pages fetched today (see sources.md). Type = "लालची ___ वाला" (Lalchi Doodhwala 5.69M, outlier >100x, VPH 142 — the
+  highest VPH in Hindi Kahaniya's top 5) + gaon food/comedy (their latest upload "Gaon me Chinese Bhel" 46.05K in 1d19h). Winter → chai.
+  Not a copy: different profession, own plot, names and twist.
+- Original plot "लालची चायवाला": Chandanpur, deep winter. Kallu's tapri: ₹20 a cup, less milk, more water ("पानी डालो, पैसा कमाओ"),
+  turns away shivering old Ramdin kaka. Chintu + Mini take him to Sharda Dadi, whose ginger-tulsi chai is "pay if you can"; the village
+  moves to her aangan, Kallu is left with two flies. Sarpanch announces a chai contest at the mela (prize: silver kettle, "चाय का राजा").
+  Kallu spies on Dadi's recipe ("थोड़ा सा अदरक... और ढेर सारा प्यार") and thinks MORE masala = better: dumps a sack of ginger, fistfuls
+  of elaichi, black + red chilli, and extra water instead of love. Sarpanch sips: red face, smoke from ears, "आक्छीं!", a whole lota
+  of water (comic, nobody hurt). Chintu-Mini's chai (made with Dadi) wins. Chintu brings sad Kallu a kulhad anyway; Dadi: "असली मसाला
+  है ईमानदारी"; Mini: "ज़्यादा नहीं, सही डालो". New board: ₹10, free for elders; jaggery milk for kids; Dadi puts the silver kettle on
+  Kallu's tapri. 3 सीख + safety line (चूल्हा/गरम केतली बड़ों का काम).
+- Kids drink गुड़ वाला दूध (not chai) at the tapri; the kids "made chai with Dadi" — safety line covers the stove.
+- Viewer question ends "अपने मम्मी पापा को ज़रूर बताना" (comments are off on Made-for-kids).
+- Short = separate original story "बोलने वाली मछली" (जादुई): Chhotu catches a golden fish that offers 3 wishes; Munni whispers
+  "laddoo mountain! cycle!"; Chhotu wishes: 1) go home (releases it), 2) be happy always, 3) my friend stays with me. Fish leaps, splash
+  soaks Munni, both laugh, pond fills with lotuses. सीख "जो बिना लालच के दे, वही सबसे अमीर". Voice speed 1.18, 39.5 s (trimmed twice
+  from 45.6 s). Feet on GS, everything inside the Instagram square (checked stills with the 420..1500 box).
+- New in tools/cartoon.py: KALLU, RAMDIN, SHARDA, CHINTU, MINI; ketli (incl. silver), bhagona (normal/red-spicy), stove, bench, tapri +
+  tapri_front, makkhi, smoke_ears, red_face, sneeze_burst, adrak, mirchi, elaichi, tulsi, sack, masala_rain, dhol, chai_table, mud_wall,
+  dadi_aangan, gold_fish, lotus.
+- Voice hf_alpha, music errigal.mp3, 100% cartoon (no paintings/photos/maps). Film ~7:38.

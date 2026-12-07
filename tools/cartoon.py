@@ -1073,3 +1073,199 @@ def sky_over(c, t=0.0, below='fields', scroll=0.0):
         if below == 'fields': rect(c, x0, g + 40 + (k % 2) * 90, x0 + 240, g + 120 + (k % 2) * 90, ('#C8D85A', '#7EB84A', '#E8C25A')[k % 3], 3)
     if below == 'pond':
         px = 960 - scroll * .2; oval(c, px - 420, g + 60, px + 420, g + 260, '#4A9AC8', 4)
+
+
+# ---------------------------------------------------------------- लालची चायवाला (2026-12-08): chai tapri, kettles, masala, mela contest + golden fish (Short)
+KALLU = dict(skin=SKIN2, skin_d=SKIN2_D, **_c('#C8502A'), hair='slick', hair_col='#1E1610', moustache=True,
+             dhoti='#F2EEE2', sash='#F2C84A')
+RAMDIN = dict(OLD_MAN, **_c('#A89C88'), dhoti='#D8D0C0', patches=True, thin=True)
+SHARDA = dict(DADI, sash='#D94F4A')
+CHINTU = dict(BOY, **_c('#E8A020'))
+MINI = dict(GIRL, **_c('#3A8E6E'), jama='#5AB08E')
+CHAI_COL = '#C8915A'
+
+def ketli(c, x, y, s=1.0, t=0.0, silver=False, steam=True):
+    """tea kettle, x,y = bottom centre (about 190*s tall). silver=True: the shiny prize kettle"""
+    body, dark = ('#E6EAF0', '#B8C0CA') if silver else ('#8A8E96', '#5E626A')
+    c.save(); c.translate(x, y); c.scale(s, s)
+    if silver: c.drawCircle(0, -100, 170, fp('#FFFFFF', 70 + 40 * math.sin(t * 4), blur=36))
+    sp = skia.Path(); sp.moveTo(70, -70); sp.cubicTo(130, -80, 150, -130, 170, -170); sp.lineTo(150, -176); sp.cubicTo(130, -140, 110, -110, 62, -110); sp.close(); shape(c, sp, body, 4)
+    p = skia.Path(); p.moveTo(-100, 0); p.cubicTo(-120, -130, -60, -160, 0, -160); p.cubicTo(60, -160, 120, -130, 100, 0); p.close(); shape(c, p, body, 5)
+    oval(c, -50, -176, 50, -150, dark, 4); circ(c, 0, -184, 12, dark, 3)
+    hp = skia.Path(); hp.moveTo(-80, -130); hp.cubicTo(-80, -240, 80, -240, 80, -130); c.drawPath(hp, ink(9, INK)); c.drawPath(hp, ink(5, dark))
+    if silver:
+        for k in range(3): c.drawLine(-60 + k * 14, -120 + k * 8, -40 + k * 14, -40, ink(5, '#FFFFFF', 200))
+    c.restore()
+    if steam:
+        for k in range(2):
+            ph = (t * .7 + k * .5) % 1; sx = x + 165 * s
+            q = skia.Path(); q.moveTo(sx, y - 180 * s); q.cubicTo(sx - 20 * s, y - (210 + 50 * ph) * s, sx + 20 * s, y - (240 + 50 * ph) * s, sx, y - (270 + 70 * ph) * s)
+            c.drawPath(q, ink(6 * s, '#FFFFFF', 170 * (1 - ph)))
+
+def bhagona(c, x, y, s=1.0, t=0.0, col=CHAI_COL, boil=True, red=False):
+    """big open pan of chai, x,y = bottom centre (about 150*s tall); red=True: the too-spicy chai"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    rect(c, -140, -150, 140, 0, '#9AA2AA', 5, r=14); c.drawLine(-140, -120, 140, -120, ink(3, '#5A626A'))
+    oval(c, -140, -170, 140, -130, '#D94A2A' if red else col, 5)
+    for hx_ in (-1, 1): rect(c, hx_ * 140 - (30 if hx_ > 0 else 0) + (0 if hx_ > 0 else -0), -110, hx_ * 140 + (30 if hx_ > 0 else 0), -94, '#5A626A', 3, r=6) if False else rect(c, min(hx_ * 140, hx_ * 172), -112, max(hx_ * 140, hx_ * 172), -96, '#5A626A', 3, r=6)
+    if boil:
+        for k in range(4):
+            ph = (t * 1.3 + k * .27) % 1; bx = -90 + k * 60
+            circ(c, bx, -150 - 8 * ph, 8 + 6 * ph, '#E8B888' if not red else '#F27A4A', 2)
+    c.restore()
+    for k in range(3):
+        ph = (t * .6 + k * .33) % 1; sx = x - 60 * s + k * 60 * s
+        q = skia.Path(); q.moveTo(sx, y - 175 * s); q.cubicTo(sx - 24 * s, y - (220 + 60 * ph) * s, sx + 24 * s, y - (250 + 60 * ph) * s, sx, y - (300 + 80 * ph) * s)
+        c.drawPath(q, ink(7 * s, '#FFFFFF' if not red else '#FFC8B0', 170 * (1 - ph)))
+
+def stove(c, x, y, s=1.0, t=0.0):
+    """small clay chulha without a tawa, top at y - 150*s (put a ketli/bhagona on it at y - 150*s)"""
+    chulha(c, x, y, s, t, tawa=False)
+
+def bench(c, x, y, s=1.0):
+    c.save(); c.translate(x, y); c.scale(s, s)
+    rect(c, -200, -110, 200, -84, '#9A6A3A', 4, r=4)
+    for lx in (-170, 150): rect(c, lx, -84, lx + 20, 0, '#7A4A22', 3)
+    c.restore()
+
+def tapri(c, t=0.0, rate=None, empty=False):
+    """Kallu's chai tapri on the village chauraha (stall at right, bench at left). Kallu stands at ~x 1500 behind
+    the counter: draw him, then tapri_front(c, t) so the counter hides his legs."""
+    village(c, t)
+    rect(c, 1080, 360, 1880, 770, '#D8B07A', 5)
+    p = skia.Path(); p.moveTo(1040, 370); p.lineTo(1920, 370); p.lineTo(1880, 290); p.lineTo(1080, 290); p.close(); shape(c, p, '#3A8E6E', 5)
+    for k in range(8): rect(c, 1090 + k * 100, 290, 1140 + k * 100, 370, '#F7F2E6', 0.1)
+    rect(c, 1120, 420, 1360, 600, '#7A4A22', 4)
+    for k in range(3):
+        for j in range(2): kulhad(c, 1160 + k * 80, 500 + j * 90, .7, steam=False)
+    from doc import text as dtext, SERIF
+    rect(c, 1420, 310, 1820, 360, '#F2C84A', 3, r=6); dtext(c, 'कल्लू की चाय', 1620, 349, 42, SERIF, '#7A1E12', 'center', 255, wght=700)
+    if rate: sign_board(c, 1640, 470, rate, s=.75)
+    bench(c, 560, 1000, 1.0)
+
+def tapri_front(c, t=0.0):
+    rect(c, 1180, 760, 1880, 960, '#8A5A30', 5, r=8); rect(c, 1160, 740, 1900, 776, '#C9A227', 4, r=6)
+    stove(c, 1260, 740, .55, t); ketli(c, 1260, 740 - 82, .55, t)
+    for k in range(3): kulhad(c, 1680 + k * 70, 740, .7, t, steam=(k % 2 == 0))
+
+def makkhi(c, x, y, t, k=0):
+    """a buzzing fly (empty shop joke)"""
+    fx, fy = x + 60 * math.sin(t * 3.1 + k), y + 30 * math.sin(t * 4.7 + k * 2)
+    for d in (-1, 1): oval(c, fx + d * 4 - 10, fy - 22 + 4 * math.sin(t * 40), fx + d * 4 + 10, fy - 4, '#E8F4FA', 2)
+    circ(c, fx, fy, 8, '#2A2A30', 2)
+
+def smoke_ears(c, x, y, s, t, face=0.0):
+    """comic steam puffs from both ears of an actor standing at x,y"""
+    hx_, hy_ = x + face * 30 * s, y - 419 * s
+    for d in (-1, 1):
+        for k in range(3):
+            ph = (t * 1.4 + k * .33) % 1
+            c.drawCircle(hx_ + d * (110 + 90 * ph) * s, hy_ - (10 + 80 * ph) * s, (16 + 26 * ph) * s, fp('#F4F4F4', 230 * (1 - ph)))
+            c.drawCircle(hx_ + d * (110 + 90 * ph) * s, hy_ - (10 + 80 * ph) * s, (16 + 26 * ph) * s, ink(3 * s, '#9A9A9A', 200 * (1 - ph)))
+
+def red_face(c, x, y, s, a=1.0, face=0.0):
+    c.drawCircle(x + face * 30 * s, y - 419 * s, 100 * s, fp('#FF3A2A', 90 * a))
+
+def sneeze_burst(c, x, y, s, t, t0):
+    """'aak-chheen!' burst lines around the head, for ~0.8 s after t0"""
+    k = (t - t0) / .8
+    if not 0 <= k <= 1: return
+    hx_, hy_ = x, y - 419 * s
+    for i in range(12):
+        a = i * math.pi / 6; r0, r1 = (130 + 60 * k) * s, (190 + 120 * k) * s
+        c.drawLine(hx_ + r0 * math.cos(a), hy_ + r0 * math.sin(a), hx_ + r1 * math.cos(a), hy_ + r1 * math.sin(a), ink(7 * s, '#F2C84A', 255 * (1 - k)))
+
+def adrak(c, x, y, s=1.0):
+    c.save(); c.translate(x, y); c.scale(s, s)
+    for (ax, ay, w) in ((-20, 0, 40), (16, -10, 30), (34, 10, 26)): oval(c, ax - w, ay - 16, ax + w, ay + 16, '#D8B06A', 3)
+    c.restore()
+
+def mirchi(c, x, y, s=1.0, col='#D93A2A', rot=0.0):
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
+    p = skia.Path(); p.moveTo(-40, -8); p.cubicTo(0, -16, 30, -6, 50, 14); p.cubicTo(20, 8, -10, 10, -40, 8); p.close(); shape(c, p, col, 3)
+    rect(c, -52, -6, -38, 6, '#3A8E3A', 2, r=3); c.restore()
+
+def elaichi(c, x, y, s=1.0): c.save(); c.translate(x, y); c.scale(s, s); oval(c, -14, -8, 14, 8, '#8EB45A', 2.5); c.restore()
+
+def tulsi(c, x, y, s=1.0):
+    c.save(); c.translate(x, y); c.scale(s, s)
+    p = skia.Path(); p.moveTo(-20, 0); p.cubicTo(-10, -18, 10, -18, 20, 0); p.cubicTo(10, 14, -10, 14, -20, 0); p.close(); shape(c, p, '#4AA04A', 2.5); c.restore()
+
+def sack(c, x, y, s=1.0, label='अदरक'):
+    from doc import text as dtext, SERIF
+    c.save(); c.translate(x, y); c.scale(s, s)
+    p = skia.Path(); p.moveTo(-90, 0); p.cubicTo(-110, -120, -70, -190, -40, -200); p.lineTo(40, -200); p.cubicTo(70, -190, 110, -120, 90, 0); p.close(); shape(c, p, '#C8A870', 5)
+    c.drawLine(-44, -190, 44, -190, ink(6, '#8A6A3A')); dtext(c, label, 0, -70, 40, SERIF, '#5A3A1A', 'center', 255, wght=700)
+    c.restore()
+
+def masala_rain(c, x, y, t, t0, kind='adrak', n=7, dur=1.4):
+    """masala falling into a pot at (x, y) between t0 and t0+dur"""
+    if t < t0: return
+    r = random.Random(hash(kind) % 97)
+    for i in range(n):
+        k = (t - t0 - i * dur / n / 2) / (dur / 2)
+        if not 0 <= k <= 1: continue
+        px, py = x + r.uniform(-60, 60), lerp(y - 360, y, k * k)
+        if kind == 'adrak': adrak(c, px, py, .7)
+        elif kind == 'elaichi': elaichi(c, px, py, 1.1)
+        elif kind == 'tulsi': tulsi(c, px, py, 1.0)
+        elif kind == 'kali': circ(c, px, py, 7, '#2A2018', 1.5)
+        elif kind == 'lal': mirchi(c, px, py, .8, rot=r.uniform(-60, 60))
+        elif kind == 'paani':
+            c.drawCircle(px, py, 12, fp('#8ED0F4')); c.drawCircle(px, py, 12, ink(2, '#4A90C8'))
+
+def dhol(c, x, y, s=1.0, t=0.0, beat=True):
+    """dhol drum hanging at waist height, x,y = drum centre"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    rect(c, -90, -60, 90, 60, '#D94F4A', 5, r=30)
+    for k in range(5): c.drawLine(-80 + k * 40, -56, -60 + k * 40, 56, ink(3, '#F2C84A'))
+    oval(c, -110, -62, -70, 62, '#F2E6CC', 4); oval(c, 70, -62, 110, 62, '#F2E6CC', 4)
+    if beat and int(t * 4) % 2:
+        for k in range(3): c.drawLine(130, -40 + k * 40, 170, -50 + k * 50, ink(5, '#F2C84A'))
+    c.restore()
+
+def chai_table(c, x, y, s=1.0, label=None, col='#F2C84A'):
+    """contest table with a cloth; y = ground, top at y - 260*s"""
+    from doc import text as dtext, SERIF
+    c.save(); c.translate(x, y); c.scale(s, s)
+    for lx in (-200, 180): rect(c, lx, -260, lx + 20, 0, '#7A4A22', 3)
+    rect(c, -240, -280, 240, -150, col, 5, r=6)
+    for k in range(8): poly(c, [(-240 + k * 60, -150), (-210 + k * 60, -120), (-180 + k * 60, -150)], col, 3)
+    if label: dtext(c, label, 0, -195, 44, SERIF, '#5A1A0A', 'center', 255, wght=700)
+    c.restore()
+
+def mud_wall(c, x0, x1, y, h=330):
+    rect(c, x0, y - h, x1, y, '#C08A5A', 5)
+    for k in range(int((x1 - x0) / 90)):
+        for j in range(int(h / 60)):
+            rect(c, x0 + 10 + k * 90 + (j % 2) * 40, y - h + 12 + j * 60, x0 + 70 + k * 90 + (j % 2) * 40, y - h + 50 + j * 60, '#B07A4A', 0.1)
+    rect(c, x0 - 10, y - h - 16, x1 + 10, y - h + 6, '#9A6A3A', 4, r=6)
+
+def dadi_aangan(c, t=0.0, night=False):
+    """Sharda Dadi's courtyard: the hut, a clay chulha with the big kettle at right"""
+    hut_yard(c, t, night=night, hay=False, peg=False)
+    stove(c, 1450, 1000, .9, t); ketli(c, 1450, 1000 - 135, .9, t)
+
+def gold_fish(c, x, y, s=1.0, t=0.0, talk=False, rot=0.0):
+    """a big friendly golden fish with a face (Short), x,y = centre"""
+    c.save(); c.translate(x, y); c.rotate(rot + 6 * math.sin(t * 5)); c.scale(s, s)
+    c.drawCircle(0, 0, 130, fp('#FFE08A', 70, blur=30))
+    tl = skia.Path(); tl.moveTo(60, 0); tl.lineTo(140, -60 + 10 * math.sin(t * 9)); tl.lineTo(120, 0); tl.lineTo(140, 60 + 10 * math.sin(t * 9)); tl.close(); shape(c, tl, '#F2A020', 4)
+    oval(c, -100, -60, 80, 60, '#F2B830', 5)
+    poly(c, [(-20, -56), (10, -96), (40, -54)], '#F2A020', 3)
+    for k in range(3): c.drawArc(skia.Rect(-10 + k * 26, -30, 30 + k * 26, 30), -60, 120, False, ink(3, '#D88A10'))
+    circ(c, -55, -14, 14, '#FFFFFF', 3); circ(c, -52, -14, 6, INK, 0.1)
+    m = skia.Path()
+    if talk and int(t * 9) % 2: m.addOval(skia.Rect(-96, 8, -76, 26))
+    else: m.moveTo(-98, 12); m.quadTo(-86, 24, -74, 14)
+    c.drawPath(m, ink(4))
+    c.restore()
+
+def lotus(c, x, y, s=1.0, t=0.0):
+    c.save(); c.translate(x, y); c.scale(s, s)
+    oval(c, -60, -10, 60, 14, '#4A9A4A', 3)
+    for k, a in enumerate((-50, -25, 0, 25, 50)):
+        c.save(); c.rotate(a)
+        p = skia.Path(); p.moveTo(0, 0); p.cubicTo(-22, -30, -14, -70, 0, -84); p.cubicTo(14, -70, 22, -30, 0, 0); p.close(); shape(c, p, '#F7A8C8' if k % 2 else '#FBC8DC', 2.5)
+        c.restore()
+    c.restore()
