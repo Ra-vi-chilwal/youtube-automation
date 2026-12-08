@@ -1,0 +1,23 @@
+2026-12-09 (Wed) — unattended run decisions
+- CURRENT MODE (owner 2026-12-03): cartoon kahani for kids + Short. queue/ has only the done Shivaji folder (skipped).
+- Demand: vidIQ pages fetched today (see sources.md). Hottest fresh number: Hindi Kahaniya's "Gaon me Momos" (Dec 7) 251.72K views in
+  its first 19 hours, VPH 3.6K, outlier 2.34x. Type today = गाँव food comedy + गरीब vs अमीर (4 Garib Betiya 8.35M).
+  Not a copy: different food (burger), own plot, names and twist; villain is घमंडी (not लालची) to vary from Dec 4-8.
+- Original plot "गाँव में बर्गर": Sundarpur. Seth Chamanlal returns from the city (blue coat, red tie, black shades, shiny car), opens
+  "चमन बर्गर पैलेस" (₹100/burger) and calls Champa Amma's makki roti/saag/tikki "गँवार खाना". Amma: "खाना बस अच्छा या बुरा होता है".
+  Tinku + Rani and Amma invent the ₹10 desi burger (makki roti + aloo tikki + pyaz-tamatar + hari chutney); the village queues there,
+  Seth sits alone with a sleeping cat. Sarpanch announces his grandson's 1st birthday feast; Seth boasts he'll make 100 burgers with city
+  buns. Fog: the bun van is stuck. Seth rushes his own buns (no kneading, no rising) -> small, black, hard as stones; one bounces out,
+  Tinku catches it "आउट!", Rani: "ये बन है या गेंद?". Seth's pride gone; Amma helps anyway ("खाना पेट भरने के लिए होता है"); all four make
+  100 desi burgers; Sarpanch: "शहर में भी नहीं मिलता!". Seth apologises in front of everyone; new board "चमन-चंपा देसी बर्गर ₹20, बच्चों के
+  जन्मदिन पर एक मुफ़्त"; Seth now wears a kurta; kids play cricket with the stone buns. 3 सीख + safety line (चूल्हा/भट्ठी बड़ों का काम).
+- Kids only assemble (onion/tomato/chutney) — Amma/Seth do the tawa and bhatti; safety line covers it. No fire touches a character.
+- Viewer question ends "अपने मम्मी पापा को ज़रूर बताना" (comments are off on Made-for-kids).
+- Short = separate original story "कंजूस गोलू के लड्डू": Nani gives Golu 5 laddoos; Pinki asks for one, "नहीं! पाँचों मेरे!"; he hides
+  behind the tree; a fat cat leaps on the plate, the laddoos roll to Pinki's feet; she gives all 5 back; Golu, shy, shares "दो तुम्हारे,
+  दो मेरे, और एक नानी का!". सीख "बाँटने से मिठास दुगनी". Voice speed 1.14, VO 38.8 s (+1 s tail). Feet on GS, all inside the
+  Instagram square (checked stills with the 420..1500 box). Note: the Golu/Pinki cast specs were used in the Dec 5 film; new plot.
+- New in tools/cartoon.py: CHAMAN (+ _NOSHADES/_SHIRT/_KURTA), CHAMPA, TINKU, RANI, NANI, `shades` headgear key; burger (city / desi
+  with layers / stone bun), bun_tray, car, phone, thela, burger_shop, shop_front, chaupal_day, bhatti, seth_kitchen, aata_parat,
+  work_table, kohra, truck_fog, pandal, party_table, bat, zzz, golu_tree (Short).
+- Voice hf_alpha, music errigal.mp3, 100% cartoon (no paintings/photos/maps). Film ~7:48 (~950 spoken words; low end of the range).

@@ -88,6 +88,11 @@ def _headgear(c, x, y, s, spec, face=0.0, bob=0.0):
     if spec.get('topi'):        # white Gandhi-style cap (halwai, sarpanch)
         tp = skia.Path(); tp.moveTo(-R + 4, -34); tp.lineTo(-R + 14, -R - 22); tp.quadTo(0, -R - 6, R - 14, -R - 22); tp.lineTo(R - 4, -34)
         tp.quadTo(0, -54, -R + 4, -34); tp.close(); shape(c, tp, spec['topi'], 4.2); c.drawLine(-R + 12, -44, R - 12, -44, ink(3, INK, 120))
+    if spec.get('shades'):      # black sunglasses (the city seth)
+        for ex in (-30, 30):
+            g = skia.Path(); g.addRRect(skia.RRect.MakeRectXY(skia.Rect(face * 28 + ex - 27, -30, face * 28 + ex + 27, 14), 14, 14)); shape(c, g, '#1A1A22', 4)
+            c.drawLine(face * 28 + ex - 14, -20, face * 28 + ex - 2, -24, ink(4, '#8A8AA0', 200))
+        c.drawLine(face * 28 - 4, -14, face * 28 + 4, -14, ink(5))
     if spec.get('tilak'): c.drawLine(face * 34, -64, face * 34, -40, ink(6, '#C8202A', 255))
     if spec.get('bindi'): circ(c, face * 34, -58, 8, '#C8202A', 0.1)
     if spec.get('beard') or spec.get('beard_white'):
@@ -1269,3 +1274,224 @@ def lotus(c, x, y, s=1.0, t=0.0):
         p = skia.Path(); p.moveTo(0, 0); p.cubicTo(-22, -30, -14, -70, 0, -84); p.cubicTo(14, -70, 22, -30, 0, 0); p.close(); shape(c, p, '#F7A8C8' if k % 2 else '#FBC8DC', 2.5)
         c.restore()
     c.restore()
+
+
+# ---------------------------------------------------------------- गाँव में बर्गर (2026-12-09): city seth, burger shop, Amma's thela, desi burger, stone buns, fog, party + Golu's laddoos (Short)
+CHAMAN = dict(skin='#E0A878', skin_d='#C08858', suit='#2A4A8A', suit_d='#1A3266', shirt='#FFFFFF', tie='#D94F4A', hair='slick',
+              hair_col='#1E1610', moustache=True, shades=True)
+CHAMAN_NOSHADES = dict(CHAMAN, shades=False)
+CHAMAN_SHIRT = dict(CHAMAN, suit='#FFFFFF', suit_d='#DCDCE4', shades=False)
+CHAMAN_KURTA = dict(CHAMAN, **_c('#F2E6CC'), shades=False, jama='#F7EED8', sash='#E8B04A')
+CHAMPA = dict(AMMA, sash='#E8602A', hat_col='#F2C89A')
+TINKU = dict(BOY, **_c('#D94F4A'))
+RANI = dict(GIRL, **_c('#F2B23A'), jama='#F7CC6A')
+NANI = dict(DADI, sash='#9A5AC8')
+
+def burger(c, x, y, s=1.0, desi=False, stone=False, rot=0.0, upto=9):
+    """a burger, x,y = bottom centre (about 120*s tall). desi=True: makki roti + aloo tikki + green chutney;
+    stone=True: a small, dark, hard 'bun' only (the failed one that bounces)"""
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
+    if stone:
+        p = skia.Path(); p.moveTo(-60, 0); p.cubicTo(-64, -70, 64, -70, 60, 0); p.close(); shape(c, p, '#5A3418', 5)
+        for (bx, by) in ((-24, -30), (10, -40), (30, -18)): c.drawLine(bx, by, bx + 10, by + 6, ink(3, '#2A1408'))
+        c.restore(); return
+    if desi:
+        oval(c, -95, -26, 95, 4, '#F0C05A', 4)                                  # bottom makki roti
+        if upto >= 2:
+            oval(c, -88, -52, 88, -18, '#B8743A', 4)                             # aloo tikki
+            for k in range(6): circ(c, -60 + k * 24, -46 + 6 * (k % 2), 6, '#8A4A1A', 0.1)
+        if upto >= 4:
+            p = skia.Path(); p.moveTo(-92, -54)
+            for k in range(9): p.quadTo(-82 + k * 21, -40, -72 + k * 21, -56)
+            p.lineTo(92, -60); p.lineTo(-92, -60); p.close(); shape(c, p, '#4AAE4A', 3)  # hari chutney
+        if upto >= 3:
+            circ(c, -36, -64, 14, '#D94F4A', 3); circ(c, 30, -64, 14, '#D94F4A', 3)   # tamatar
+            oval(c, -10, -72, 22, -60, '#E8D0F0', 2.5)                            # pyaaz
+        if upto >= 5:
+            oval(c, -95, -98, 95, -66, '#F0C05A', 4)                              # top makki roti
+            for (bx, by) in ((-50, -84), (0, -90), (46, -82), (-20, -76)): circ(c, bx, by, 6, '#C8902A', 0.1)
+    else:
+        p = skia.Path(); p.moveTo(-90, 0); p.lineTo(90, 0); p.quadTo(96, -28, 80, -30); p.lineTo(-80, -30); p.quadTo(-96, -28, -90, 0); p.close(); shape(c, p, '#E0A050', 4)
+        rect(c, -96, -50, 96, -30, '#6A3A1E', 4, r=8)                             # patty
+        p = skia.Path(); p.moveTo(-100, -52)
+        for k in range(10): p.quadTo(-90 + k * 20, -36, -80 + k * 20, -54)
+        p.lineTo(100, -56); p.close(); shape(c, p, '#7AC24A', 3)                  # lettuce
+        poly(c, [(-90, -58), (90, -58), (70, -50), (-70, -50)], '#F2C84A', 3)    # cheese
+        p = skia.Path(); p.moveTo(-90, -58); p.cubicTo(-90, -150, 90, -150, 90, -58); p.close(); shape(c, p, '#E0A050', 4)
+        for (bx, by) in ((-40, -100), (0, -116), (40, -98), (-14, -88), (24, -84)): oval(c, bx - 6, by - 3, bx + 6, by + 3, '#FFF6DE', 0.1)
+    c.restore()
+
+def bun_tray(c, x, y, s=1.0, n=5):
+    c.save(); c.translate(x, y); c.scale(s, s); rect(c, -190, -16, 190, 0, '#9AA2AA', 4, r=4); c.restore()
+    for k in range(n): burger(c, x + (-150 + k * 300 / max(1, n - 1)) * s, y - 14 * s, .55 * s, stone=True)
+
+def car(c, x, y, s=1.0, t=0.0, moving=False):
+    """the seth's shiny car, x,y = bottom centre (wheels on y)"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    p = skia.Path(); p.moveTo(-300, -50); p.lineTo(-300, -150); p.quadTo(-290, -170, -250, -175); p.lineTo(-150, -180)
+    p.lineTo(-90, -280); p.lineTo(130, -280); p.lineTo(200, -180); p.lineTo(280, -170); p.quadTo(310, -160, 310, -120); p.lineTo(310, -50); p.close()
+    shape(c, p, '#D94F4A', 6)
+    poly(c, [(-70, -260), (10, -260), (10, -185), (-125, -185)], '#BEE4F4', 4); poly(c, [(30, -260), (120, -260), (175, -185), (30, -185)], '#BEE4F4', 4)
+    c.drawLine(-160, -100, 260, -100, ink(3, '#A02A2A')); rect(c, 270, -150, 306, -126, '#FFF4B8', 3, r=6)
+    for wx in (-180, 190):
+        circ(c, wx, -40, 52, '#2A2A30', 5); circ(c, wx, -40, 22, '#C8CED6', 3)
+        a = t * 14 if moving else 0; c.drawLine(wx + 20 * math.cos(a), -40 + 20 * math.sin(a), wx - 20 * math.cos(a), -40 - 20 * math.sin(a), ink(4))
+    for k in range(3): c.drawLine(-120 + k * 120, -250 - 10 * k % 2, -100 + k * 120, -230, ink(4, '#FFFFFF', 200))   # shine
+    c.restore()
+    if moving:
+        for k in range(5):
+            ph = (t * 1.3 + k * .2) % 1; c.drawCircle(x + (330 + 160 * ph) * s, y - (30 + 50 * ph) * s, (30 + 40 * ph) * s, fp('#D8C8A8', 150 * (1 - ph), blur=8))
+
+def phone(c, x, y, s=1.0, ring=False, t=0.0):
+    """mobile phone held at x,y (centre)"""
+    c.save(); c.translate(x, y); c.scale(s, s); c.rotate(8 * math.sin(t * 40) if ring else 0)
+    rect(c, -26, -48, 26, 48, '#1E1E26', 4, r=10); rect(c, -20, -38, 20, 34, '#7AC8F0', 0.1)
+    c.restore()
+    if ring and int(t * 6) % 2:
+        for k in range(3):
+            q = skia.Path(); q.addArc(skia.Rect(x - (50 + k * 22) * s, y - (50 + k * 22) * s, x + (50 + k * 22) * s, y + (50 + k * 22) * s), -60, 40); c.drawPath(q, ink(5, '#F2C84A'))
+
+def thela(c, x, y, s=1.0, t=0.0, sign=None, tikki=True):
+    """Champa Amma's food cart (drawn IN FRONT of Amma standing behind it at the same x; counter top at y - 240*s). y = ground"""
+    from doc import text as dtext, SERIF
+    c.save(); c.translate(x, y); c.scale(s, s)
+    rect(c, -280, -230, 280, -90, '#3A8E6E', 5, r=10)
+    rect(c, -300, -250, 300, -226, '#8A5A30', 4, r=6)
+    for wx in (-180, 180): circ(c, wx, -56, 56, '#6A4220', 5); circ(c, wx, -56, 14, '#C8A86A', 3); c.drawLine(wx, -112, wx, 0, ink(3)); c.drawLine(wx - 56, -56, wx + 56, -56, ink(3))
+    c.restore()
+    oval(c, x + 100 * s, y - 272 * s, x + 270 * s, y - 244 * s, '#3A3A40', 4)      # tawa on a low burner
+    for k in range(4): roti(c, x - 190 * s, y - (262 + k * 12) * s, .6 * s)
+    if tikki:
+        for k in range(3): oval(c, x + (120 + k * 44) * s, y - 286 * s, x + (156 + k * 44) * s, y - 266 * s, '#B8743A', 3)
+    if sign:
+        fs = int(48 * s); dtext(c, sign, x, y - 140 * s, fs, SERIF, '#FFF3C4', 'center', 255, wght=700)
+
+def burger_shop(c, t=0.0, board=True, rate='एक बर्गर ₹100', name='चमन बर्गर पैलेस'):
+    """the seth's shiny shop at the right of the chaupal (the seth stands at ~x 1500 behind; then shop_front(c, t))"""
+    from doc import text as dtext, SERIF
+    rect(c, 1080, 360, 1880, 770, '#F2F0F4', 5)
+    for k in range(9): rect(c, 1080 + k * 90, 360, 1125 + k * 90, 400, '#D94F4A', 0.1)
+    rect(c, 1120, 430, 1360, 620, '#BEE4F4', 4); c.drawLine(1240, 430, 1240, 620, ink(4)); c.drawLine(1150, 460, 1200, 430, ink(4, '#FFFFFF', 200))
+    if board:
+        rect(c, 1240, 250, 1860, 345, '#F2C84A', 5, r=14); dtext(c, name, 1550, 318, 58, SERIF, '#B3262A', 'center', 255, wght=700)
+        for k in range(10): circ(c, 1262 + k * 66, 262, 7, '#FFFFFF' if int(t * 3 + k) % 2 else '#FFB0B0', 2)
+    if rate: sign_board(c, 1640, 480, rate, s=.7, col='#FFFFFF')
+    burger(c, 1240, 600, .7)
+
+def shop_front(c, t=0.0, tray=False):
+    rect(c, 1180, 760, 1880, 960, '#B8C0CA', 5, r=8); rect(c, 1160, 740, 1900, 776, '#D94F4A', 4, r=6)
+    if tray: bun_tray(c, 1530, 740, 1.0)
+    else:
+        for k in range(3): burger(c, 1380 + k * 160, 740, .55)
+
+def chaupal_day(c, t=0.0, rate='एक बर्गर ₹100', name='चमन बर्गर पैलेस', board=True):
+    """village chaupal by day: peepal at left-centre, the burger shop at right"""
+    village(c, t)
+    peepal(c, 760, 770, .75)
+    burger_shop(c, t, board=board, rate=rate, name=name)
+
+def bhatti(c, x, y, s=1.0, t=0.0, fire=True):
+    """brick baking oven (भट्ठी), x,y = bottom centre"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    p = skia.Path(); p.moveTo(-220, 0); p.lineTo(-220, -200); p.cubicTo(-220, -360, 220, -360, 220, -200); p.lineTo(220, 0); p.close(); shape(c, p, '#B8603A', 6)
+    for j in range(5):
+        for k in range(5): rect(c, -200 + k * 84 + (j % 2) * 40, -40 - j * 50, -140 + k * 84 + (j % 2) * 40, -14 - j * 50, '#A04E2E', 0.1)
+    _arch(c, 0, -30, 180, 150, '#2A1408', INK)
+    if fire:
+        for k in range(4):
+            ph = t * 7 + k * 1.3; hh = 40 + 16 * math.sin(ph)
+            poly(c, [(-60 + k * 34, -30), (-48 + k * 34, -30 - hh), (-36 + k * 34, -30)], '#F2A33A' if k % 2 else '#E8602A', 2)
+        c.drawCircle(0, -80, 80, fp('#FFB44A', 50, blur=26))
+    rect(c, -40, -400, 40, -320, '#8A4A2A', 5)
+    for k in range(2):
+        ph = (t * .5 + k * .5) % 1; c.drawCircle(10 * math.sin(ph * 6), -420 - 140 * ph, 26 + 30 * ph, fp('#C8C8C8', 120 * (1 - ph), blur=10))
+    c.restore()
+
+def seth_kitchen(c, t=0.0):
+    """inside the burger shop: tiled wall, shelf, the bhatti at right, a table at left"""
+    _grad(c, '#F4F0EA', '#E4DED4', 0, 770)
+    for j in range(9):
+        for k in range(22): c.drawRect(skia.Rect(k * 90, 60 + j * 78, k * 90 + 88, 60 + j * 78 + 76), ink(1.5, '#C8C2B8', 160))
+    rect(c, 200, 330, 700, 350, '#8A5A30', 4)
+    for k in range(4): rect(c, 230 + k * 120, 250, 310 + k * 120, 330, ('#F2C84A', '#D94F4A', '#FFFFFF', '#5AA84A')[k], 3, r=6)
+    rect(c, 0, 770, 1920, 1080, '#C8B8A0', 0)
+    bhatti(c, 1500, 900, 1.0, t)
+
+def aata_parat(c, x, y, s=1.0, lump=True):
+    rect(c, x - 200 * s, y - 50 * s, x + 200 * s, y, '#B8B8C0', 5, r=14)
+    if lump:
+        p = skia.Path(); p.moveTo(x - 130 * s, y - 46 * s); p.cubicTo(x - 120 * s, y - 130 * s, x + 120 * s, y - 130 * s, x + 130 * s, y - 46 * s); p.close(); shape(c, p, '#EADBB8', 4)
+
+def work_table(c, x, y, s=1.0):
+    c.save(); c.translate(x, y); c.scale(s, s)
+    for lx in (-260, 240): rect(c, lx, -280, lx + 20, 0, '#7A4A22', 3)
+    rect(c, -300, -300, 300, -270, '#9A6A3A', 5, r=4)
+    c.restore()
+
+def kohra(c, t=0.0, a=200):
+    """thick winter fog over the whole frame"""
+    for k in range(14):
+        c.drawCircle((k * 190 + t * 30) % 2400 - 240, 300 + 420 * ((k * 37) % 10) / 10, 300, fp('#E8EEF4', a * .55, blur=60))
+    c.drawRect(skia.Rect(0, 0, 1920, 1080), fp('#EEF2F6', a * .55))
+
+def truck_fog(c, t=0.0):
+    """a bread van stuck in fog on a far road"""
+    _grad(c, '#C8D2DC', '#E6EAEE', 0, 770); rect(c, 0, 700, 1920, 1080, '#9AA2A0', 0)
+    c.drawLine(0, 860, 1920, 860, ink(8, '#F2F0E8'))
+    c.save(); c.translate(960, 860)
+    rect(c, -340, -300, 140, -40, '#F2C84A', 6, r=10); rect(c, 140, -230, 330, -40, '#3A7EC8', 6, r=14); rect(c, 180, -210, 300, -130, '#BEE4F4', 4)
+    from doc import text as dtext, SERIF
+    dtext(c, 'बन', -100, -140, 110, SERIF, '#B3262A', 'center', 255, wght=700)
+    for wx in (-220, 220): circ(c, wx, -30, 52, '#2A2A30', 5); circ(c, wx, -30, 20, '#C8CED6', 3)
+    c.restore()
+    kohra(c, t, 170)
+
+def pandal(c, t=0.0):
+    """birthday party tent (दावत): striped canopy, marigold garlands, balloons, long table"""
+    _grad(c, '#F6D8A0', '#F4E6C8', 0, 770)
+    for k in range(12): rect(c, k * 160, 0, k * 160 + 80, 260, '#E8602A', 0.1)
+    for k in range(12): rect(c, k * 160 + 80, 0, k * 160 + 160, 260, '#F2C84A', 0.1)
+    for k in range(13):
+        p = skia.Path(); p.moveTo(k * 160 - 80, 260); p.quadTo(k * 160, 330, k * 160 + 80, 260); c.drawPath(p, ink(5, INK)); shape(c, p, '#F2C84A', 0.1)
+    for g in range(3):
+        for k in range(30):
+            x = k * 66; y = 300 + g * 40 + 40 * math.sin(k * .5)
+            if g == 0: circ(c, x, y, 13, '#F29A1E' if k % 2 else '#F2C84A', 2)
+    for k, (bx, col) in enumerate(((180, '#D94F4A'), (300, '#3A7EC8'), (1620, '#5AA84A'), (1760, '#E05A8E'))):
+        by = 420 + 10 * math.sin(t * 2 + k); c.drawLine(bx, by + 60, bx + 10, by + 220, ink(2)); oval(c, bx - 46, by - 60, bx + 46, by + 60, col, 4)
+    for x in (60, 1860): rect(c, x - 14, 260, x + 14, 770, '#8A5A30', 4)
+    rect(c, 0, 760, 1920, 1080, '#D8B47E', 0)
+    from doc import text as dtext, SERIF
+    rect(c, 660, 400, 1260, 500, '#FFFDF6', 5, r=16); dtext(c, 'जन्मदिन मुबारक!', 960, 470, 62, SERIF, '#B3262A', 'center', 255, wght=700)
+
+def party_table(c, x0=260, x1=1660, y=1000, n=7, desi=True):
+    rect(c, x0, y - 230, x1, y - 200, '#F7F2E6', 4)
+    for k in range(int((x1 - x0) / 60)): poly(c, [(x0 + k * 60, y - 200), (x0 + 30 + k * 60, y - 170), (x0 + 60 + k * 60, y - 200)], '#F7F2E6', 2.5)
+    for k in range(n): burger(c, x0 + 100 + k * (x1 - x0 - 200) / max(1, n - 1), y - 230, .5, desi=desi)
+
+def bounce_y(t, t0, y0, h=360, period=.6, n=4):
+    """y of something bouncing: starts falling at t0 from y0-h, bounces n times with decaying height"""
+    k = t - t0
+    if k < 0: return y0 - h
+    for i in range(n):
+        p = period * (.8 ** i); hh = h * (.6 ** i)
+        if k < p: u = k / p; return y0 - hh * (1 - (2 * u - 1) ** 2) if i else y0 - h * (1 - u * u) if u < 1 else y0
+        k -= p
+    return y0
+
+def golu_tree(c, t=0.0):
+    """Short: nani's courtyard with a neem tree; the tree trunk hides Golu (x ~1180..1260)"""
+    _grad(c, '#A8D8EA', '#F6EBD0', 0, 640)
+    rect(c, 420, 420, 900, 640, '#C89A64', 5); poly(c, [(380, 440), (660, 300), (940, 440)], '#B8863E', 5); rect(c, 620, 520, 700, 640, '#5A3A1E', 4)
+    rect(c, 0, 620, 1920, 1080, '#C8A86A', 0)
+    circ(c, 1220, 330, 170, '#5E8B3D', 5); circ(c, 1100, 400, 120, '#6E9B4A', 5); circ(c, 1340, 400, 120, '#6E9B4A', 5)
+
+def bat(c, x, y, s=1.0, rot=-30):
+    """a cricket bat held at hand position x,y"""
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
+    rect(c, -8, -60, 8, 0, '#6A4220', 3); rect(c, -20, -230, 20, -60, '#E8C27A', 4, r=8); c.restore()
+
+def zzz(c, x, y, t):
+    from doc import text as dtext, SERIF
+    for k in range(3):
+        ph = (t * .5 + k / 3) % 1; dtext(c, 'z', x + 40 * ph + k * 6, y - 90 * ph, int(30 + 20 * ph), SERIF, '#5A5A70', 'center', 255 * (1 - ph), wght=700)
