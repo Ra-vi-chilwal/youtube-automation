@@ -1495,3 +1495,212 @@ def zzz(c, x, y, t):
     from doc import text as dtext, SERIF
     for k in range(3):
         ph = (t * .5 + k / 3) % 1; dtext(c, 'z', x + 40 * ph + k * 6, y - 90 * ph, int(30 + 20 * ph), SERIF, '#5A5A70', 'center', 255 * (1 - ph), wght=700)
+
+
+# ---------------------------------------------------------------- जादुई कढ़ाई (2026-12-10): Bittu + Maa's pakoda thela, Sethani Dhanwanti's sweet shop,
+# the magic kadhai, hopping pakodas, dona, tokra, rich kitchen with window  +  Short "दूध किसने पिया?" (Monu, milk glass, milk moustache)
+BITTU = dict(BOY, **_c('#2E9A6A'), patches=True)
+BITTU_MAA = dict(WOMAN, **_c('#C87A3A'), jama='#D89A5A', hat_col='#E8C07A')
+DHANWANTI = dict(SETHANI, **_c('#9A3AA8'), jama='#C46AD0', hat_col='#F2C84A', fat=True)
+JADU_BABA = dict(BABA, **_c('#D8D0C0'), dhoti='#ECE4D4', patches=True)
+JADU_BABA_SHAWL = dict(JADU_BABA, **_c('#C87A3A'))
+MONU = dict(BOY, **_c('#3A7EC8'), dhoti=None, pants='#2A4A7A')
+MONU_MAA = dict(WOMAN, **_c('#D94F70'), jama='#E8708E', hat_col='#F2A0B8')
+
+def pakoda(c, x, y, s=1.0, rot=0.0, face=False, t=0.0):
+    """one crispy pakoda (knobbly golden blob); face=True gives it tiny cheeky eyes (the runaway pakodas). x,y = centre"""
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
+    p = skia.Path(); r = random.Random(int(abs(x * 7 + y * 3)) % 97)
+    n = 9
+    for k in range(n + 1):
+        a = k / n * math.pi * 2; rr = 30 + (8 if k % 2 else 0) + r.uniform(-3, 3)
+        (p.moveTo if k == 0 else p.lineTo)(rr * math.cos(a), rr * .72 * math.sin(a))
+    p.close(); shape(c, p, '#D89A3A', 3.5)
+    for (bx, by) in ((-12, -6), (10, -10), (4, 8)): circ(c, bx, by, 4, '#B8742A', 0.1)
+    c.drawCircle(-8, -10, 6, fp('#FFE8A8', 160))
+    if face:
+        for ex in (-9, 9): circ(c, ex, -2, 6, '#FFFFFF', 2); circ(c, ex + 1.5, -1, 2.6, INK, 0.1)
+        m = skia.Path(); m.moveTo(-7, 10); m.quadTo(0, 16, 7, 10); c.drawPath(m, ink(2.5))
+    c.restore()
+
+def kadhai(c, x, y, s=1.0, t=0.0, n=6, glow=False, oil=True, hop=0.0):
+    """the black iron kadhai with two ring handles; x,y = bottom centre (about 120*s tall incl. pakodas).
+    n pakodas sizzling on top; glow=True: magic golden sparkle; hop>0 makes the pakodas jiggle (about to jump)"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    if glow:
+        c.drawCircle(0, -60, 190 + 10 * math.sin(t * 4), fp('#FFE08A', 90, blur=40))
+    for sx in (-1, 1): circ(c, sx * 158, -78, 20, '#2A2A30', 5); circ(c, sx * 158, -78, 8, '#E8E0D0', 0.1)
+    p = skia.Path(); p.moveTo(-150, -86); p.cubicTo(-140, 6, 140, 6, 150, -86); p.close(); shape(c, p, '#2E2E34', 5)
+    c.drawLine(-110, -50, -60, -20, ink(5, '#5A5A66', 200))
+    oval(c, -150, -100, 150, -72, '#C8902A' if oil else '#3A3A40', 4)
+    r = random.Random(3)
+    for k in range(min(n, 9)):
+        px = -100 + (k % 5) * 50 + (25 if k >= 5 else 0); py = -96 - (18 if k >= 5 else 0)
+        jig = hop * 10 * abs(math.sin(t * 9 + k * 1.7))
+        pakoda(c, px, py - jig, .85, rot=r.uniform(-20, 20), face=hop > 0)
+    for k in range(3):   # sizzle bubbles
+        ph = (t * 1.3 + k * .33) % 1; c.drawCircle(-80 + k * 80, -96 - 50 * ph, 6 + 4 * ph, fp('#FFF6D8', 170 * (1 - ph)))
+    if glow:
+        for k in range(6):
+            a = t * 1.5 + k * 1.05; sx_, sy_ = 170 * math.cos(a), -110 + 70 * math.sin(a * 1.3)
+            c.drawLine(sx_ - 10, sy_, sx_ + 10, sy_, ink(3, '#FFF2A0')); c.drawLine(sx_, sy_ - 10, sx_, sy_ + 10, ink(3, '#FFF2A0'))
+    c.restore()
+
+def dona(c, x, y, s=1.0, n=3):
+    """leaf bowl (दोना) with n pakodas; x,y = bottom centre"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    p = skia.Path(); p.moveTo(-70, -40); p.lineTo(70, -40); p.lineTo(46, 0); p.lineTo(-46, 0); p.close(); shape(c, p, '#6EA84A', 4)
+    for k in range(3): c.drawLine(-50 + k * 50, -38, -34 + k * 34, -2, ink(2, '#3E7A2A', 150))
+    for k in range(min(n, 4)): pakoda(c, -36 + k * 24, -48 - (12 if k % 2 else 0), .6, rot=k * 30)
+    c.restore()
+
+def tokra(c, x, y, s=1.0, n=0, t=0.0, hop=0.0):
+    """big woven basket (टोकरा); n = how many pakodas heaped in it; x,y = bottom centre"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    r = random.Random(4)
+    for k in range(min(n, 14)):
+        jig = hop * 12 * abs(math.sin(t * 9 + k * 1.3))
+        pakoda(c, -100 + (k % 5) * 50, -130 - (k // 5) * 26 - jig, .8, rot=r.uniform(-30, 30), face=hop > 0)
+    p = skia.Path(); p.moveTo(-150, -140); p.lineTo(150, -140); p.lineTo(110, 0); p.lineTo(-110, 0); p.close(); shape(c, p, '#C8963E', 5)
+    for k in range(5): c.drawLine(-140 + k * 8, -110 + k * 26, 140 - k * 8, -110 + k * 26, ink(3, '#8A6420', 160))
+    for k in range(7): c.drawLine(-120 + k * 40, -140, -90 + k * 30, 0, ink(2.5, '#8A6420', 120))
+    rect(c, -160, -150, 160, -130, '#B8862E', 4, r=8)
+    c.restore()
+
+def hopping_pakoda(c, x0, x1, ground, t, t0, dur=2.0, h=160, n_hops=3, s=1.0, k=0):
+    """a pakoda with a face hopping from x0 to x1 along the ground in n_hops arcs, starting at t0"""
+    u = (t - t0) / dur
+    if u < 0: return
+    u = min(1, u); x = lerp(x0, x1, u); ph = (u * n_hops) % 1 if u < 1 else 0
+    pakoda(c, x, ground - 30 * s - h * s * math.sin(math.pi * ph), s, rot=(t * 300 + k * 50) % 360 if u < 1 else 0, face=True)
+
+def pakoda_thela(c, x, y, s=1.0, t=0.0, sign='पकौड़े ₹5', magic=False, n=6, hop=0.0, donas=True):
+    """Bittu + Maa's small wooden cart; draw it IN FRONT of Maa standing at x. kadhai on a little steel stove at the right
+    side (flame hidden), donas at left. counter top at y - 240*s"""
+    from doc import text as dtext, SERIF
+    c.save(); c.translate(x, y); c.scale(s, s)
+    rect(c, -280, -230, 280, -90, '#B8763E', 5, r=10)
+    for k in range(4): c.drawLine(-270, -200 + k * 30, 270, -200 + k * 30, ink(2, '#8A5A2A', 110))
+    rect(c, -300, -250, 300, -226, '#7A4A22', 4, r=6)
+    for wx in (-180, 180): circ(c, wx, -56, 56, '#5A3A1E', 5); circ(c, wx, -56, 14, '#C8A86A', 3); c.drawLine(wx, -112, wx, 0, ink(3)); c.drawLine(wx - 56, -56, wx + 56, -56, ink(3))
+    rect(c, 90, -300, 270, -250, '#9AA2AA', 4, r=6)       # little steel stove, flame hidden inside
+    c.drawCircle(180, -290, 50, fp('#FFB44A', 60, blur=20))
+    c.restore()
+    kadhai(c, x + 190 * s, y - 300 * s, .62 * s, t, n=n, glow=magic, hop=hop)
+    if donas:
+        for k in range(3): dona(c, x + (-220 + k * 70) * s, y - 250 * s, .55 * s, n=2 if k != 1 else 3)
+    if sign:
+        dtext(c, sign, x, y - 140 * s, int(46 * s), SERIF, '#FFF3C4', 'center', 255, wght=700)
+
+def mithai_bhandar(c, t=0.0, name='धनवंती मिठाई भंडार', rate='पकौड़े ₹50 प्लेट', board=None, empty=False):
+    """Sethani Dhanwanti's shiny sweet shop at the right of the chaupal (she stands ~x 1500 behind the counter, then
+    mithai_counter(c, t))"""
+    from doc import text as dtext, SERIF
+    rect(c, 1080, 380, 1880, 770, '#FBE8F0', 5)
+    for k in range(9): rect(c, 1080 + k * 90, 380, 1125 + k * 90, 420, '#9A3AA8', 0.1)
+    rect(c, 1240, 270, 1860, 360, '#F2C84A', 5, r=14); dtext(c, name, 1550, 334, 54, SERIF, '#7A2A88', 'center', 255, wght=700)
+    for k in range(10): circ(c, 1262 + k * 66, 280, 7, '#FFFFFF' if int(t * 3 + k) % 2 else '#F2A0D8', 2)
+    rect(c, 1110, 450, 1330, 640, '#BEE4F4', 4); c.drawLine(1220, 450, 1220, 640, ink(4))
+    if rate: sign_board(c, 1640, 500, rate, s=.62, col='#FFFFFF')
+    if board: sign_board(c, 1640, 500, board, s=.6, col='#9FD88A')
+
+def mithai_counter(c, t=0.0, empty=False):
+    rect(c, 1180, 760, 1880, 960, '#E8D0E8', 5, r=8); rect(c, 1160, 740, 1900, 776, '#9A3AA8', 4, r=6)
+    jalebi_tray(c, 1330, 740, .8)
+    for k in range(3): poly(c, [(1470 + k * 60, 740), (1500 + k * 60, 690), (1530 + k * 60, 740)], '#F2C84A', 3)
+    if not empty: kadhai(c, 1740, 744, .5, t, n=5)
+
+def chandanpur(c, t=0.0, rate='पकौड़े ₹50 प्लेट', board=None, name='धनवंती मिठाई भंडार'):
+    """Chandanpur chaupal by day: houses, a peepal at left-centre, Sethani's sweet shop at right"""
+    village(c, t)
+    peepal(c, 760, 770, .75)
+    mithai_bhandar(c, t, name=name, rate=rate, board=board)
+
+def chandanpur_eve(c, t=0.0):
+    """same chaupal on a cold December evening (dusky sky + a little mist)"""
+    chandanpur(c, t)
+    c.drawRect(skia.Rect(0, 0, 1920, 1080), fp('#2A2A5A', 80))
+    _mist(c, t, 760, 34)
+
+def sethani_rasoi(c, t=0.0, open_window=True):
+    """Sethani's big kitchen: tiled wall, shelf of brass pots, a window at the right (pakodas escape through it)"""
+    _grad(c, '#F8E8D0', '#EED8B8', 0, 770)
+    for j in range(8):
+        for k in range(22): c.drawRect(skia.Rect(k * 90, 80 + j * 78, k * 90 + 88, 80 + j * 78 + 76), ink(1.5, '#D8C0A0', 140))
+    rect(c, 160, 300, 720, 320, '#8A5A30', 4)
+    for k in range(4): circ(c, 230 + k * 130, 262, 40, '#D8A030', 4)
+    rect(c, 1380, 220, 1780, 600, '#9FD3E6' if open_window else '#5A3A1E', 6, r=12)
+    if open_window:
+        rect(c, 1380, 220, 1440, 600, '#8A5A30', 4); rect(c, 1720, 220, 1780, 600, '#8A5A30', 4)
+        circ(c, 1620, 520, 70, '#5E8B3D', 4)
+    rect(c, 0, 770, 1920, 1080, '#C8A88A', 0)
+
+def sethani_stove(c, x=860, y=1010, s=1.0, t=0.0, n=6, hop=0.0, glow=True):
+    """kitchen table with a steel stove (flame hidden) + the magic kadhai on it; x,y = table feet"""
+    work_table(c, x, y, s)
+    rect(c, x - 110 * s, y - 330 * s, x + 110 * s, y - 280 * s, '#9AA2AA', 4, r=6)
+    c.drawCircle(x, y - 320 * s, 60 * s, fp('#FFB44A', 60, blur=20))
+    kadhai(c, x, y - 330 * s, .8 * s, t, n=n, glow=glow, hop=hop)
+
+def bhusa_heap(c, x, y, s=1.0, puff=0.0):
+    """haystack in the lane; puff 0..1 sends straw flying (someone fell in)"""
+    haystack(c, x, y, s)
+    if puff > 0:
+        r = random.Random(11)
+        for k in range(22):
+            a = r.uniform(math.pi * 1.1, math.pi * 1.9); d = 120 + 260 * puff * r.uniform(.5, 1)
+            bx, by = x + d * math.cos(a) * s, y - 140 * s + d * math.sin(a) * s
+            c.drawLine(bx, by, bx + 26 * s, by - 8 * s, ink(5 * s, '#E8C25A', 255 * (1 - puff * .6)))
+
+def legs_out(c, x, y, s=1.0, t=0.0, col='#C46AD0'):
+    """Sethani stuck head-first in the haystack: only two kicking legs + skirt show; x,y = haystack bottom centre"""
+    c.save(); c.translate(x, y - 190 * s); c.scale(s, s)
+    p = skia.Path(); p.moveTo(-70, 10); p.quadTo(0, -60, 70, 10); p.close(); shape(c, p, col, 4)
+    for d in (-1, 1):
+        a = d * (.4 + .25 * math.sin(t * 10 + d)); c.drawLine(d * 20, -20, d * 20 + 120 * math.sin(a), -20 - 120 * math.cos(a), ink(7))
+    c.restore()
+
+# --- Short: दूध किसने पिया?
+def ghar_kamra(c, t=0.0):
+    """Monu's simple home room: pale wall, window, calendar, a small table at centre-left"""
+    _grad(c, '#F4E2C0', '#E8CFA0', 0, 760)
+    rect(c, 1180, 300, 1480, 520, '#9CC9DE', 5); c.drawLine(1330, 300, 1330, 520, ink(5)); c.drawLine(1180, 410, 1480, 410, ink(5))
+    rect(c, 560, 300, 720, 460, '#FFFFFF', 4); rect(c, 560, 300, 720, 340, '#D94F4A', 3)
+    for j in range(3):
+        for k in range(4): circ(c, 590 + k * 36, 370 + j * 30, 5, '#8A8A90', 0.1)
+    rect(c, 0, 760, 1920, 1080, '#C89A64', 0)
+
+def milk_glass(c, x, y, s=1.0, full=1.0):
+    """a glass of milk; x,y = bottom centre; full 0..1"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    poly(c, [(-46, -140), (46, -140), (32, 0), (-32, 0)], '#CFE6F2', 0.1)
+    if full > 0:
+        h = 128 * full; w = 32 + 12 * full; poly(c, [(-w, -h), (w, -h), (32, 0), (-32, 0)], '#FFFFFF', 0.1)
+        oval(c, -w, -h - 8, w, -h + 8, '#F7F7EE', 2)
+    p = skia.Path(); p.moveTo(-46, -140); p.lineTo(-32, 0); p.lineTo(32, 0); p.lineTo(46, -140); c.drawPath(p, ink(4))
+    oval(c, -46, -148, 46, -132, '#E8F4FA', 3)
+    c.drawPath(_glass_shine(), ink(4, '#FFFFFF', 200))
+    c.restore()
+
+def _glass_shine():
+    p = skia.Path(); p.moveTo(-30, -126); p.lineTo(-22, -20); return p
+
+def small_table(c, x, y, s=1.0):
+    """low wooden table; top at y - 200*s"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    rect(c, -170, -210, 170, -186, '#8A5A30', 4, r=6)
+    for lx in (-140, 140): rect(c, lx - 12, -186, lx + 12, 0, '#7A4A22', 4)
+    c.restore()
+
+def milk_moustache(c, x, y, s, face=0.0, a=1.0):
+    """white milk moustache on the actor standing at x,y (feet)"""
+    hx_, hy_ = x + face * 34 * s, y + (HEAD_CY + 44) * s; s = s * 1.35
+    p = skia.Path(); p.moveTo(hx_ - 46 * s, hy_ + 4 * s); p.cubicTo(hx_ - 30 * s, hy_ - 16 * s, hx_ - 8 * s, hy_ - 12 * s, hx_, hy_ - 4 * s)
+    p.cubicTo(hx_ + 8 * s, hy_ - 12 * s, hx_ + 30 * s, hy_ - 16 * s, hx_ + 46 * s, hy_ + 4 * s); p.cubicTo(hx_ + 20 * s, hy_ + 10 * s, hx_ - 20 * s, hy_ + 10 * s, hx_ - 46 * s, hy_ + 4 * s); p.close()
+    c.drawPath(p, fp('#FFFFFF', 255 * a)); c.drawPath(p, ink(2.5 * s, '#C8C8C0', 200 * a))
+    for k in range(3): c.drawCircle(hx_ + (-30 + 30 * k) * s, hy_ + 12 * s, 5 * s, fp('#FFFFFF', 230 * a))
+
+def milk_bowl(c, x, y, s=1.0):
+    c.save(); c.translate(x, y); c.scale(s, s)
+    p = skia.Path(); p.moveTo(-60, -40); p.lineTo(60, -40); p.quadTo(50, 0, 0, 0); p.quadTo(-50, 0, -60, -40); p.close(); shape(c, p, '#E05A5A', 4)
+    oval(c, -58, -48, 58, -32, '#FBFBF4', 3); c.restore()

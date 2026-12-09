@@ -1,0 +1,23 @@
+2026-12-10 (Thu) — unattended run decisions
+- CURRENT MODE (owner 2026-12-03): cartoon kahani for kids + Short. queue/ has only the done Shivaji folder (skipped).
+- Demand: vidIQ pages fetched today (see sources.md). Type today = जादुई + गरीब vs अमीर (Jadui Baas Ka Ghar 16.34M; 4 Garib Betiya 8.35M;
+  "तीन बहु के बाल का जादू" 20.7M on Fantastic Hindi Kahaniya) with a winter pakoda/village-food hook (Gaon me Momos 274.51K in <2 days).
+  The first vidIQ fetch was refused (permission/provenance); after a web search surfaced the same URLs the fetch worked.
+- Original plot "जादुई कढ़ाई": Chandanpur chaupal. Bittu (boy) + his Maa sell ₹5 pakodas from a small cart; Sethani Dhanwanti's big
+  "धनवंती मिठाई भंडार" opposite sells ₹50 plates and mocks "फटा ठेला, ठंडे पकौड़े". Cold December evening: Sethani turns a hungry Baba away;
+  Bittu gives him their last 4 pakodas (their own dinner), Maa gives her shawl. Baba gives an old kadhai: what you cook with love and share never
+  ends, "पर ये कढ़ाई लालच नहीं सहती", and vanishes in the fog. The kadhai refills; poor kids eat free; Maa: don't raise the price, free for the
+  hungry. Sethani lies ("घर में पूजा है") to borrow it, plans ₹100 plates at the mela; while she hoards ("किसी को एक भी नहीं"), the pakodas get
+  faces, jump out of the window and hop down the lane; she chases, falls head-first into a haystack (धड़ाम!); the pakodas hop back into Bittu's
+  donas. Sethani (straw in her hair) confesses; Bittu gives her a hot pakoda; Maa: "पकौड़ा गरम हो या ठंडा, दिल गरम होना चाहिए". Sethani changes:
+  free jalebi for kids every Sunday; Baba smiles by the peepal. 3 सीख + safety line (चूल्हा और गरम तेल बड़ों का काम).
+- Kids never fry: Maa/Sethani cook; the stoves are closed steel stoves (no open flame on screen near anyone). No fire touches a character.
+- Viewer question ends "अपने मम्मी पापा को ज़रूर बताना" (comments are off on Made-for-kids).
+- Short = separate original story "दूध किसने पिया?": Maa leaves a glass of milk, Monu gulps it, blames the cat ("बिल्ली ने, माँ!"),
+  cat "म्याऊँ?", Maa laughs: then how is the cat's moustache on your mouth? — a white milk moustache. Monu says sorry; Maa hugs him,
+  "सच बोलने के लिए शाबाश". सीख "झूठ की मूँछ कभी नहीं छुपती". First draft was 45 s → cut to 96 words, speed 1.16 → 39.5 s. Feet on GS,
+  everything inside the Instagram square (checked stills with the 420..1500 box). Bubbles moved off the faces (the moustache is the joke).
+- New in tools/cartoon.py: BITTU, BITTU_MAA, DHANWANTI, JADU_BABA (+_SHAWL), MONU, MONU_MAA; pakoda (with face), kadhai (glow/hop),
+  dona, tokra, hopping_pakoda, pakoda_thela, mithai_bhandar, mithai_counter, chandanpur(+_eve), sethani_rasoi, sethani_stove, bhusa_heap,
+  legs_out, ghar_kamra, milk_glass, small_table, milk_moustache, milk_bowl.
+- Voice hf_alpha, music errigal.mp3, 100% cartoon (no paintings/photos/maps). Film ~7:53 + 12 s end (950 spoken words; low end of range).
