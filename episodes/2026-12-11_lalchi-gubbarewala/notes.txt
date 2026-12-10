@@ -1,0 +1,24 @@
+2026-12-11 (Fri) — unattended run decisions
+- CURRENT MODE (owner 2026-12-03): cartoon kahani for kids + Short. queue/ has only the done Shivaji folder (skipped).
+- Demand: vidIQ overview pages fetched today (see sources.md). Type today = लालची ___ वाला ("लालची दूधवाला" 5.7M, VPH 147.4, outlier >100x;
+  newest upload "Gaon me Pasta Wala" 29.45K views / 741.7 VPH in 19 h), with a winter-mela setting and a गरीब brother-sister.
+  The vidIQ /videos/ list pages were refused to the fetcher (permission), so recent-upload lists beyond the "latest" video were not checked.
+- Original plot "लालची गुब्बारेवाला": Sundarpur winter mela. Lalchand sells ₹10 balloons but gives kids small half-filled ones ("छोटे पैसे, छोटा
+  गुब्बारा"). Poor Miku (9) breaks his gullak (₹10) for little sister Gudiya's birthday; Lalchand says ₹20 and gives a leaky balloon — फुस्स; "बिका माल
+  वापस नहीं". Miku ties the hole, blows it up and draws a smiley with charcoal. A city seth orders 100 balloons at ₹50; Lalchand blows 100 big ones overnight,
+  refuses the kids ("एक भी नहीं!"), ties all strings to his waist; a cold gust lifts him: over the giant wheel, the jalebi stall, the pond (fish peek),
+  stuck by the tallest peepal. Ladder too short, rope too short. Miku's idea: give the balloons to the kids one by one, fewer balloons → you come down.
+  Each balloon floats to a child; he sinks and starts to enjoy giving; lands धप्प on the quilt-seller's razai pile; everyone laughs (he too).
+  He apologises, gives Gudiya the last biggest red balloon ("जन्मदिन मुबारक"), returns Miku's ₹10; new board "बच्चों के लिए ₹5, हर रविवार एक मुफ़्त".
+  3 सीख + safety line (never tie balloons to fly or climb tall trees). No violence, nothing scary (flight is comic; he's never in real danger on screen).
+- Viewer question ends "अपने मम्मी पापा को ज़रूर बताना" (comments are off on Made-for-kids).
+- Script 1,156 words → film 9:52 (a bit above the 7–9 min CURRENT MODE target; kept it because the story is complete and every scene is acted out).
+- Short = separate original story "दादी का चश्मा कहाँ गया?": Dadi blames Chintu for hiding her specs; he searches under the khaat, in the cat's basket
+  (म्याऊँ!), by the tulsi; then laughs: they're on her head. Dadi laughs, says sorry, gives a laddoo. सीख "किसी पर शक करने से पहले, ठीक से देख लो".
+  First draft 112 words / 44 s → cut to 96 words at speed 1.17 → 39.6 s. Feet on GS, all faces/props/subtitles inside the Instagram square (stills checked
+  with the 420..1500 box). Speech bubbles dropped in the Short (they collided with the burned-in subtitles); subtitles carry the dialogue.
+- Thumbnails: thumbnail.jpg (1280x720) = Lalchand flying away under the balloons, Miku + Gudiya with the smiley balloon, "लालची गुब्बारेवाला!".
+  short_thumbnail.jpg (1080x1920) = Dadi with the specs on her head (glow + arrow), Chintu laughing, "दादी का चश्मा कहाँ गया?" inside the square.
+- New in tools/cartoon.py: LALCHAND, MIKU, GUDDI; balloon (with smiley), balloon_bunch, balloon_pole, tall_peepal (with branch), ladder, wind,
+  mela_eve, hut_room_night, soft_landing, specs_on_head, khaat, tulsi_chaura.
+- Voice hf_alpha, music errigal.mp3, 100% cartoon (no paintings/photos/maps).

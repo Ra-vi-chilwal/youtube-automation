@@ -1704,3 +1704,115 @@ def milk_bowl(c, x, y, s=1.0):
     c.save(); c.translate(x, y); c.scale(s, s)
     p = skia.Path(); p.moveTo(-60, -40); p.lineTo(60, -40); p.quadTo(50, 0, 0, 0); p.quadTo(-50, 0, -60, -40); p.close(); shape(c, p, '#E05A5A', 4)
     oval(c, -58, -48, 58, -32, '#FBFBF4', 3); c.restore()
+
+
+# ---------------------------------------------------------------- लालची गुब्बारेवाला (2026-12-11): balloons, balloon pole, tall peepal, ladder, wind, dadi's specs (Short)
+LALCHAND = dict(skin=SKIN2, skin_d=SKIN2_D, **_c('#3A7EC8'), hair='slick', hair_col='#1E1610', moustache=True,
+                pagdi='#D93A2A', pagdi_band='#F2C84A', dhoti='#F2EEE6', sash='#F2C84A')
+MIKU = dict(BOY, **_c('#C8503A'), patches=True)
+GUDDI = dict(GIRL, **_c('#9A5AC8'), jama='#C08AE0')
+BALLOON_COLS = ('#E8343A', '#F2C84A', '#4CB050', '#3A7EC8', '#E05A8E', '#F28A2A', '#9A5AC8', '#2AA8A0')
+
+def balloon(c, x, y, r=40, col='#E8343A', t=0.0, face=False, to=None, wob=6.0, squash=0.0, a=255):
+    """one balloon, centre x,y, radius r; to=(hx,hy): its string down to a hand. face=True: a drawn smiley."""
+    bx = x + wob * math.sin(t * 2.0 + x * .013); by = y + wob * .5 * math.cos(t * 1.7 + x * .02)
+    rx, ry = r * (1 + .25 * squash), r * 1.18 * (1 - .3 * squash)
+    if to:
+        p = skia.Path(); p.moveTo(bx, by + ry + 8); p.quadTo((bx + to[0]) / 2 + 14 * math.sin(t * 2 + x), (by + to[1]) / 2, to[0], to[1])
+        c.drawPath(p, ink(max(1.6, r / 22), '#5A4A3A', a))
+    p = skia.Path(); p.addOval(skia.Rect(bx - rx, by - ry, bx + rx, by + ry))
+    c.drawPath(p, fp(col, a)); c.drawPath(p, ink(max(2.5, r / 12), INK, a))
+    poly(c, [(bx - r * .16, by + ry + r * .2), (bx, by + ry - 2), (bx + r * .16, by + ry + r * .2)], col, max(2, r / 16))
+    c.drawOval(skia.Rect(bx - rx * .55, by - ry * .62, bx - rx * .2, by - ry * .2), fp('#FFFFFF', .8 * a))
+    if face:
+        for ex in (-.32, .32): circ(c, bx + ex * rx, by - ry * .12, r * .1, INK, 0.1)
+        m = skia.Path(); m.moveTo(bx - rx * .4, by + ry * .22); m.quadTo(bx, by + ry * .62, bx + rx * .4, by + ry * .22); c.drawPath(m, ink(max(2.5, r / 12)))
+
+def balloon_bunch(c, hx, hy, t=0.0, n=12, r=38, up=170, spread=1.0, seed=3, cols=None, wob=8.0):
+    """a cluster of n balloons above a hand at hx,hy (strings meet at the hand)"""
+    rr = random.Random(seed); cols = cols or BALLOON_COLS; pts = []
+    for k in range(n):
+        ring = int(math.sqrt(k)); ang = rr.uniform(-1, 1)
+        x = hx + spread * (ring * 1.5 * r * ang + rr.uniform(-r, r) * .6)
+        y = hy - up - ring * r * 1.3 - rr.uniform(0, r * .8)
+        pts.append((y, x, cols[k % len(cols)], r * rr.uniform(.85, 1.1)))
+    for (y, x, col, r_) in sorted(pts, reverse=False): balloon(c, x, y, r_, col, t, to=(hx, hy), wob=wob)
+
+def balloon_pole(c, x, y, s=1.0, t=0.0, n=14, small=False):
+    """the balloon-seller's bamboo pole (bottom at x,y) with balloons tied around its top"""
+    top = y - 760 * s
+    c.drawLine(x, y, x, top, ink(14 * s, '#B8863E')); c.drawLine(x, y, x, top, ink(4 * s, '#7A5A2A'))
+    rr = random.Random(5)
+    for k in range(n):
+        a = -math.pi / 2 + (k - n / 2) * .36
+        d = (90 + 48 * (k % 3)) * s
+        bx, by = x + d * math.cos(a) * 1.15, top + d * math.sin(a) * .9
+        balloon(c, bx, by, (26 if small else 44) * s * rr.uniform(.85, 1.1), BALLOON_COLS[k % 8], t, to=(x, top + 30 * s), wob=5)
+
+def tall_peepal(c, x, y, s=1.0, branch=True):
+    """a very tall peepal: trunk to -820, canopy above; a long branch to the right ending at (x+300s, y-780s)"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    poly(c, [(-60, 0), (-38, -840), (38, -840), (60, 0)], '#6A4A2A', 5)
+    if branch:
+        p = skia.Path(); p.moveTo(20, -700); p.quadTo(180, -760, 330, -790); p.lineTo(330, -770); p.quadTo(180, -735, 20, -660); p.close(); shape(c, p, '#6A4A2A', 4)
+    for (cx, cy, r) in ((-220, -900, 200), (220, -910, 200), (0, -1080, 240), (-90, -820, 150), (120, -830, 150), (360, -860, 120)):
+        circ(c, cx, cy, r, '#4E8E44', 5)
+    for k in range(14): r_ = random.Random(k + 7); circ(c, r_.uniform(-330, 400), r_.uniform(-1200, -760), 18, '#6EB25A', 2.5)
+    c.restore()
+
+def ladder(c, x, y, h, s=1.0, lean=0.0):
+    c.save(); c.translate(x, y); c.rotate(lean); c.scale(s, s)
+    c.drawLine(-40, 0, -40, -h, ink(10, '#8A5A30')); c.drawLine(40, 0, 40, -h, ink(10, '#8A5A30'))
+    for k in range(int(h / 60)): c.drawLine(-40, -30 - k * 60, 40, -30 - k * 60, ink(7, '#8A5A30'))
+    c.restore()
+
+def wind(c, t, a=1.0, y0=120, y1=900, n=10, seed=2):
+    """cold gusts: white streaks racing left to right"""
+    rr = random.Random(seed)
+    for k in range(n):
+        y = rr.uniform(y0, y1); sp = rr.uniform(900, 1500); x = (t * sp + rr.uniform(0, 2400)) % 2600 - 400
+        p = skia.Path(); p.moveTo(x, y); p.quadTo(x + 120, y - 18, x + 260, y); p.quadTo(x + 300, y + 10, x + 280, y + 30)
+        c.drawPath(p, ink(5, '#FFFFFF', 200 * a))
+
+def mela_eve(c, t=0.0):
+    mela(c, t); c.drawRect(skia.Rect(0, 0, 1920, 1080), fp('#3A2A5A', 70))
+
+def hut_room_night(c, t=0.0):
+    """Lalchand's room at night: lamp-lit wall, window with stars"""
+    _grad(c, '#5A3E2E', '#7A5A3E', 0, 760)
+    rect(c, 1240, 260, 1520, 480, '#1A2448', 5)
+    for k in range(6): r_ = random.Random(k); circ(c, 1260 + r_.uniform(0, 240), 280 + r_.uniform(0, 180), 3, '#FFF6C8', 0.1)
+    c.drawLine(1380, 260, 1380, 480, ink(5)); c.drawLine(1240, 370, 1520, 370, ink(5))
+    c.drawCircle(420, 420, 220, fp('#FFD27A', 70, blur=60))
+    rect(c, 0, 760, 1920, 1080, '#8A6440', 0)
+
+def soft_landing(c, x, y, s=1.0, t=0.0, puff=0.0):
+    razai_stack(c, x, y, s, n=6)
+    if puff > 0:
+        for k in range(8):
+            a = k * math.pi / 4; d = 140 * s * puff
+            circ(c, x + d * math.cos(a), y - 360 * s + d * .5 * math.sin(a), 22 * s * (1 - puff * .6), '#FFFFFF', 2)
+
+def specs_on_head(c, x, y, s, face=0.0):
+    """Dadi's glasses pushed up onto her hair (x,y = feet)"""
+    chashma(c, x + face * 20 * s, y - (HEAD_CY * -1 + 92) * s, .95 * s)
+
+def khaat(c, x, y, s=1.0):
+    """a village charpai (cot)"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    for lx in (-200, 200): c.drawLine(lx, 0, lx, -110, ink(14, '#7A4A22'))
+    rect(c, -230, -130, 230, -100, '#9A6A3A', 4, r=6)
+    for k in range(9): c.drawLine(-210 + k * 52, -128, -190 + k * 52, -102, ink(3, '#E8D8A8'))
+    c.restore()
+
+def tulsi_chaura(c, x, y, s=1.0):
+    """tulsi plant on its little square clay pedestal (x,y = bottom centre)"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    rect(c, -80, -150, 80, 0, '#D8A070', 4); rect(c, -95, -170, 95, -145, '#C08050', 4, r=4)
+    for k in range(3): rect(c, -50 + k * 38, -110, -30 + k * 38, -50, '#B87A4A', 0.1)
+    c.drawLine(0, -170, 0, -300, ink(5, '#5A7A2A'))
+    for k in range(9):
+        a = -math.pi / 2 + (k - 4) * .35; r = 40 + 50 * (k % 3)
+        c.save(); c.translate(r * math.cos(a) * .7, -190 + r * math.sin(a) * .9 - 30); c.rotate(math.degrees(a) + 90)
+        tulsi(c, 0, 0, 1.3); c.restore()
+    c.restore()
