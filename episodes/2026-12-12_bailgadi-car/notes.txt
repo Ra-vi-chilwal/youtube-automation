@@ -1,0 +1,26 @@
+2026-12-12 (Sat) — unattended run decisions
+- CURRENT MODE (owner 2026-12-03): cartoon kahani for kids + Short. queue/ has only the done Shivaji folder (skipped).
+- Demand: vidIQ overview page of Hindi Kahaniya (11.4M) fetched today (see sources.md). Type today = गरीब vs अमीर ("4 Garib Betiya ... Garib Vs Amir"
+  8.35M, VPH 44.6; "गरीब कामवाली बनी बहुरानी" 5.31M). Two other channel pages gave only stale/no data; not used. First fetch attempt failed (permission
+  timeout) and worked after a web search surfaced the same URLs.
+- Rotation: yesterday लालची ___ वाला, Dec 10 जादुई, Dec 9 गाँव food → today pure गरीब vs अमीर with a घमंडी सेठ. Avoided the Dec 6 quilt/alav plot.
+- Original plot "गरीब की बैलगाड़ी, अमीर की कार": Dhanpur. Seth Dhanpat's new red car, honks "पीं पीं, हटो हटो", mocks farmer Kisan's bullock cart
+  (bulls Heera & Moti). Kisan's daughter Chanda and the seth's daughter Pari (kind; likes Chanda) both picked to sing in the town school contest, Sunday 10 AM.
+  Rain at night; Kisan asks a lift for Chanda; seth refuses ("मिट्टी वाले जूते? सीट गंदी हो जाएगी!") and splashes them with mud. Seth drives into a huge
+  puddle ("ये गाड़ी है, बैलगाड़ी नहीं, उड़ के निकल जाएगी"), gets stuck, mud on his face, slips धड़ाम, no network, 9 o'clock, Pari crying.
+  Kisan + Chanda arrive (टन टन); Chanda: we must help. Rope + "हीरा, मोती, ज़ोर लगाओ! हइशा!" — car out with फच्च; road ahead all mud → everyone rides
+  the cart, seth in silk on the hay; the girls practise together; reach at exactly 10; they sing together and win first prize as a pair. Seth apologises
+  ("तुम्हारा दिल मेरी कार से बहुत बड़ा है"); new bells + garlands for the bulls; car gives village kids free school rides in the rain; seth rides the cart
+  on Sundays; girls best friends. 3 सीख. No violence, nothing scary; the girls are never mean to each other.
+- Viewer question ends "अपने मम्मी पापा को ज़रूर बताना" (comments are off on Made-for-kids).
+- Script 1,205 words → film 9:03 (incl. 12 s end-screen tail), at the top of the 7–9 min target.
+- Short = separate original story "गुल्लक में सिक्का कौन डालता था?": every morning Golu's gullak has one more coin — "magic!"; he pretends to sleep;
+  at midnight a shadow comes in... Dadaji, dropping a coin; "पकड़ लिया!"; Dadaji: you gave Dadi water today — one coin for every good deed; hug.
+  सीख "अच्छे काम करते रहो, अच्छाई ख़ुद लौटकर आती है". First draft 96 words / 41 s → cut 5 words, speed 1.16 → 39.1 s. Feet on GS, faces/props/
+  subtitles inside the Instagram square (stills checked with the 420..1500 box); pop-words moved above the heads.
+- Thumbnails: thumbnail.jpg (1280x720) = muddy shocked Seth by his car stuck in the kichad, Kisan + Chanda smiling on the bullock cart, "घमंडी सेठ / कीचड़ में!".
+  short_thumbnail.jpg (1080x1920) = Dadaji caught with the glowing coin, Golu jumping, gullak on the table, "गुल्लक में सिक्का / कौन डालता था?" inside the square.
+- New in tools/cartoon.py: DHANPAT, PARI, KISAN, CHANDA, bull, bailgadi (layered back/front), cart_riders, kachi_sadak, kichad, kichad_front, sunk_car,
+  rain, haveli_day, harmonium, singing_notes (drawn notes; the ♪ glyph isn't in the font), stage, audience_front, rassi, ghadi, coin.
+- The title card is drawn in episode.py (two lines) because the engine's title_card is one 240 px line and the title is long.
+- Voice hf_alpha, music errigal.mp3, 100% cartoon (no paintings/photos/maps).

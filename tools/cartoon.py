@@ -1816,3 +1816,188 @@ def tulsi_chaura(c, x, y, s=1.0):
         c.save(); c.translate(r * math.cos(a) * .7, -190 + r * math.sin(a) * .9 - 30); c.rotate(math.degrees(a) + 90)
         tulsi(c, 0, 0, 1.3); c.restore()
     c.restore()
+
+
+# ---------------------------------------------------------------- गरीब की बैलगाड़ी, अमीर की कार (2026-12-12): Seth Dhanpat's car, Kisan's bullock cart (Heera-Moti),
+# muddy kachchi road, rain, school singing stage, harmonium  +  Short "गुल्लक में सिक्का कौन डालता था?" (Golu, Dadaji, night room)
+DHANPAT = dict(SETH, **_c('#F2C84A'), pagdi='#3A7EC8', pagdi_band='#F2C84A', jama='#FFF6D8', sash='#3A7EC8', fat=True)
+PARI = dict(GIRL, **_c('#C84AA8'), jama='#E88AD0')
+KISAN = dict(FARMER, **_c('#E8E2D0'), pagdi='#E8A020', dhoti='#F4F0E4')
+CHANDA = dict(GIRL, **_c('#E8783A'), jama='#F2A45A', patches=True)
+BULL_COLS = ('#F2EEE4', '#C8A27A')
+
+def bull(c, x, y, s=1.0, t=0.0, col='#F2EEE4', walk=False, bell=True, garland=False, nod=0.0, pull=0.0):
+    """a bull (बैल) facing right, x,y = feet centre; walk swings the legs; nod 0..1 bobs the head (ताल); pull leans forward"""
+    c.save(); c.translate(x, y); c.scale(s, s); c.rotate(-4 * pull)
+    for i, lx in enumerate((-95, -55, 55, 95)):
+        sw = 18 * math.sin(t * 9 + i * math.pi / 2) if walk else 0
+        c.drawLine(lx, -70, lx + sw, 0, ink(13, '#5A4A3A' if i % 2 else INK))
+    oval(c, -150, -215, 145, -60, col, 5)
+    hump = skia.Path(); hump.moveTo(40, -200); hump.quadTo(70, -270, 115, -200); hump.close(); shape(c, hump, col, 4.5)
+    c.drawLine(-150, -160, -185, -80 + 10 * math.sin(t * 3), ink(6)); circ(c, -187, -76 + 10 * math.sin(t * 3), 9, INK, .1)
+    hb = 8 * math.sin(t * 2) + nod * 22 * abs(math.sin(t * 5))
+    p = skia.Path(); p.moveTo(110, -190); p.lineTo(170, -250 + hb); p.lineTo(215, -150 + hb); p.lineTo(130, -110); p.close(); shape(c, p, col, 4.5)
+    oval(c, 150, -275 + hb, 255, -170 + hb, col, 5); oval(c, 215, -215 + hb, 268, -172 + hb, '#E8B0A0', 4)
+    circ(c, 185, -240 + hb, 8, INK, .1)
+    for hx_, d in ((170, -1), (205, 1)):
+        q = skia.Path(); q.moveTo(hx_, -268 + hb); q.quadTo(hx_ + d * 10, -320 + hb, hx_ + d * 32, -322 + hb); c.drawPath(q, ink(9, '#8A6A3A'))
+    oval(c, 150, -258 + hb, 178, -238 + hb, col, 3)                 # ear
+    if garland:
+        for k in range(9):
+            a = math.pi * (.1 + .8 * k / 8); circ(c, 160 + 34 * math.cos(a), -150 + hb * .5 + 30 * math.sin(a), 11, '#F29A1E' if k % 2 else '#F2C84A', 2)
+    if bell:
+        sw = 6 * math.sin(t * 8) if walk else 0
+        c.drawLine(155, -140 + hb * .5, 160 + sw, -112 + hb * .5, ink(3)); poly(c, [(146 + sw, -86 + hb * .5), (160 + sw, -116 + hb * .5), (174 + sw, -86 + hb * .5)], '#E8C030', 3)
+    c.restore()
+
+def _wheel(c, x, y, r, t, spin=0.0):
+    circ(c, x, y, r, '#9A6A3A', 7); circ(c, x, y, r - 16, '#C8A070', 0.1); c.drawCircle(x, y, r - 16, ink(4))
+    for k in range(8):
+        a = spin + k * math.pi / 4; c.drawLine(x, y, x + (r - 14) * math.cos(a), y + (r - 14) * math.sin(a), ink(6, '#7A4A22'))
+    circ(c, x, y, 18, '#7A4A22', 4)
+
+def bailgadi(c, x, y, s=1.0, t=0.0, moving=False, layer='all', hay=True, garland=False, bulls=True, nod=0.0, pull=0.0):
+    """bullock cart with two bulls in front (to the right). x,y = cart wheel bottom centre.
+    layer='back' (bulls, back rail, hay) → draw riders (feet at y - 215*s) → layer='front' (side panel + wheel). 'all' = both."""
+    def back():
+        if bulls:
+            bull(c, x + 540 * s, y - 30 * s, 1.2 * s, t + .9, BULL_COLS[1], walk=moving, garland=garland, nod=nod, pull=pull)
+        c.save(); c.translate(x, y); c.scale(s, s)
+        c.drawLine(150, -215, 640, -300, ink(14, '#7A4A22'))               # shaft to the yoke
+        c.restore()
+        if bulls:
+            bull(c, x + 420 * s, y + 14 * s, 1.3 * s, t + .4, BULL_COLS[0], walk=moving, garland=garland, nod=nod, pull=pull)
+            c.save(); c.translate(x, y); c.scale(s, s); rect(c, 560, -300, 760, -278, '#7A4A22', 3, r=6); c.restore()     # yoke
+        c.save(); c.translate(x, y); c.scale(s, s)
+        rect(c, -300, -230, 190, -205, '#9A6A3A', 4, r=4)                  # floor
+        for k in range(6): c.drawLine(-290 + k * 94, -205, -290 + k * 94, -360, ink(7, '#7A4A22'))
+        c.drawLine(-300, -360, 190, -360, ink(8, '#7A4A22'))
+        if hay:
+            p = skia.Path(); p.moveTo(-290, -228); p.cubicTo(-260, -300, 160, -300, 185, -228); p.close(); shape(c, p, '#E8C25A', 3)
+        c.restore()
+    def front():
+        c.save(); c.translate(x, y); c.scale(s, s)
+        rect(c, -310, -330, 200, -200, '#B8864A', 5, r=8)
+        for k in range(1, 5): c.drawLine(-310 + k * 102, -326, -310 + k * 102, -204, ink(3, INK, 120))
+        c.restore()
+        _wheel(c, x - 40 * s, y - 120 * s, 120 * s, t, spin=(t * 3 if moving else 0))
+    if layer in ('back', 'all'): back()
+    if layer in ('front', 'all'): front()
+
+def cart_riders(c, x, y, s, t, riders, moving=False, **kw):
+    """bullock cart with riders: riders = [(spec, dx, scale_rel, actor_kw), ...]; dx from cart centre"""
+    bailgadi(c, x, y, s, t, moving, layer='back', **kw)
+    for spec, dx, sr, akw in riders:
+        bob = 6 * abs(math.sin(t * 7 + dx)) if moving else 0
+        actor(c, x + dx * s, y - 205 * s - bob, s * sr, spec, t, **akw)
+    bailgadi(c, x, y, s, t, moving, layer='front', **kw)
+
+def kachi_sadak(c, t=0.0, puddle=True, cloudy=True, px=960):
+    """after-rain muddy village road through green fields; big mud puddle centred at px"""
+    _grad(c, '#B8C8D4' if cloudy else '#A8D8EA', '#E8EEE6', 0, 700)
+    if cloudy:
+        for k in range(5): cloud(c, (k * 470 + t * 12) % 2300 - 200, 120 + (k % 2) * 90, .8, col='#D8DEE6', a=240)
+    poly(c, [(0, 640), (1920, 600), (1920, 1080), (0, 1080)], '#7EB84A', 0)
+    for k in range(9): rect(c, k * 230 - 40, 660 + (k % 2) * 20, k * 230 + 150, 700 + (k % 2) * 20, ('#9CCC5A', '#6EA83E')[k % 2], 2)
+    for x_ in (220, 1700): peepal(c, x_, 700, .7)
+    poly(c, [(0, 760), (1920, 740), (1920, 1080), (0, 1080)], '#9A7650', 0)
+    for k in range(14): oval(c, (k * 160 + 40) % 1920, 800 + (k * 37) % 220, (k * 160 + 140) % 1920 + 0, 820 + (k * 37) % 220, '#7A5A3A', 0.1) if (k * 160 + 140) % 1920 > (k * 160 + 40) % 1920 else None
+    if puddle: kichad(c, px, 930, 1.0, t)
+
+def kichad(c, x, y, s=1.0, t=0.0):
+    """big brown mud puddle, x,y = centre"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    oval(c, -460, -90, 460, 90, '#5A3E26', 5); oval(c, -400, -60, 380, 60, '#6A4A2E', 0.1)
+    for k in range(4):
+        ph = (t * .7 + k * .25) % 1; c.drawOval(skia.Rect(-300 + k * 180 - 40 * ph, -20 - 12 * ph, -300 + k * 180 + 40 * ph, -20 + 12 * ph), ink(2.5, '#8A6A4A', 200 * (1 - ph)))
+    c.restore()
+
+def kichad_front(c, x, y, s=1.0, w=440):
+    """the front lip of the mud: draw AFTER a sunk car/actor to hide wheels/feet; y = surface"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    p = skia.Path(); p.moveTo(-w, 0); p.cubicTo(-w * .6, -30, -w * .2, 20, 0, -12); p.cubicTo(w * .3, -40, w * .7, 10, w, 0)
+    p.lineTo(w, 140); p.lineTo(-w, 140); p.close(); shape(c, p, '#5A3E26', 4)
+    for k in range(5): circ(c, -w * .8 + k * w * .4, 30 + (k % 2) * 30, 18, '#6A4A2E', 0.1)
+    c.restore()
+
+def sunk_car(c, x, y, t=0.0, s=1.0, sink=1.0, spin=False, mud_spray=0.0):
+    """the red car stuck in the mud (sink 0..1), wheels spinning; x,y = mud surface"""
+    car(c, x + (4 * math.sin(t * 40) if spin else 0), y + 70 * sink * s, s, t, moving=spin)
+    kichad_front(c, x, y, s, 460)
+    if mud_spray > 0:
+        r = random.Random(int(t * 12))
+        for k in range(14):
+            ph = (t * 2 + k / 14) % 1
+            circ(c, x - 200 * s - 300 * ph * s - r.uniform(0, 40), y - 20 * s - 260 * math.sin(math.pi * ph) * s, (14 + 10 * (1 - ph)) * s, '#6A4A2E', 0.1)
+
+def rain(c, t=0.0, a=150, n=90):
+    r = random.Random(4)
+    for k in range(n):
+        x0, sp = r.uniform(-100, 2000), r.uniform(900, 1300); y0 = (r.uniform(0, 1200) + t * sp) % 1200 - 100
+        c.drawLine(x0, y0, x0 - 14, y0 + 46, ink(3, '#C8D8EA', a))
+
+def haveli_day(c, t=0.0): haveli_front(c, t, night=False)
+
+def harmonium(c, x, y, s=1.0, t=0.0):
+    """small harmonium on the floor/table, x,y = bottom centre"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    rect(c, -130, -90, 130, 0, '#8A3A22', 5, r=6); rect(c, -120, -120, 120, -90, '#F2EEE4', 4)
+    for k in range(12): c.drawLine(-110 + k * 20, -120, -110 + k * 20, -90, ink(2))
+    for k in range(5): rect(c, -95 + k * 40, -118, -83 + k * 40, -102, INK, 0.1)
+    c.restore()
+
+def _note(c, x, y, sz, col, a=255, double=False):
+    c.drawOval(skia.Rect(x - sz * .5, y - sz * .32, x + sz * .5, y + sz * .32), fp(col, a))
+    c.drawLine(x + sz * .45, y, x + sz * .45, y - sz * 1.6, ink(sz * .14, col, a))
+    if double:
+        c.drawOval(skia.Rect(x + sz * .9, y - sz * .62, x + sz * 1.9, y + .02 * sz), fp(col, a))
+        c.drawLine(x + sz * 1.85, y - sz * .3, x + sz * 1.85, y - sz * 1.9, ink(sz * .14, col, a))
+        c.drawLine(x + sz * .45, y - sz * 1.6, x + sz * 1.85, y - sz * 1.9, ink(sz * .3, col, a))
+    else:
+        c.drawLine(x + sz * .45, y - sz * 1.6, x + sz * 1.0, y - sz * 1.1, ink(sz * .14, col, a))
+
+def singing_notes(c, t, x, y, n=3, col='#3A7EC8'):
+    for k in range(n):
+        ph = (t * .5 + k / n) % 1
+        _note(c, x + 60 * math.sin(ph * 6 + k) + k * 40, y - 160 * ph, 34, col, 255 * (1 - ph), double=bool(k % 2))
+
+def stage(c, t=0.0, banner='गायन प्रतियोगिता', sub='शहर का बड़ा स्कूल'):
+    """school hall stage: red curtains, banner, audience heads at the bottom (draw with audience_front)"""
+    from doc import text as dtext, SERIF
+    _grad(c, '#4A2A3A', '#6A3A4A', 0, 760)
+    rect(c, 0, 0, 1920, 120, '#9A1E2A', 0)
+    for k in range(13): c.drawLine(k * 160, 0, k * 160 + 30, 120, ink(3, '#6A0E1A', 180))
+    for side in (-1, 1):
+        x0 = 0 if side < 0 else 1920
+        p = skia.Path(); p.moveTo(x0, 0); p.lineTo(x0 - side * 330, 0); p.quadTo(x0 - side * 180, 400, x0 - side * 260, 780); p.lineTo(x0, 780); p.close(); shape(c, p, '#B3262A', 5)
+        for k in range(4): c.drawLine(x0 - side * (60 + k * 60), 20, x0 - side * (40 + k * 50), 760, ink(3, '#7A0E1A', 160))
+    c.drawCircle(960, 600, 520, fp('#FFE6A0', 60, blur=60))
+    rect(c, 560, 150, 1360, 290, '#FFF6D8', 5, r=16)
+    dtext(c, banner, 960, 225, 66, SERIF, '#B3262A', 'center', 255, wght=700); dtext(c, sub, 960, 272, 36, SERIF, '#2A1D12', 'center', 255, wght=700)
+    rect(c, 0, 760, 1920, 1080, '#8A5A30', 0); c.drawLine(0, 760, 1920, 760, ink(6))
+
+def audience_front(c, t=0.0, clap=0.0):
+    cols = ('#2A1D12', '#3A2A1A', '#1E1610')
+    for k in range(13):
+        x = 70 + k * 150 + (40 if k % 2 else 0); y = 1060 + (k % 3) * 10 + (10 * abs(math.sin(t * 10 + k)) if clap else 0)
+        circ(c, x, y, 70, cols[k % 3], 3)
+
+def rassi(c, x0, y0, x1, y1, tight=1.0):
+    """a thick rope between two points, sagging unless tight"""
+    p = skia.Path(); p.moveTo(x0, y0); p.quadTo((x0 + x1) / 2, (y0 + y1) / 2 + 90 * (1 - tight), x1, y1); c.drawPath(p, ink(9, '#C8A060'))
+    c.drawPath(p, ink(3, '#8A6A30'))
+
+def ghadi(c, x, y, s=1.0, h=9.0):
+    """a round wall clock showing hour h"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    circ(c, 0, 0, 90, '#FFFDF6', 6)
+    for k in range(12): a = k * math.pi / 6; c.drawLine(74 * math.sin(a), -74 * math.cos(a), 84 * math.sin(a), -84 * math.cos(a), ink(4))
+    a = (h % 12) * math.pi / 6; c.drawLine(0, 0, 44 * math.sin(a), -44 * math.cos(a), ink(8))
+    m = (h % 1) * 2 * math.pi; c.drawLine(0, 0, 66 * math.sin(m), -66 * math.cos(m), ink(5)); circ(c, 0, 0, 8, INK, .1)
+    c.restore()
+
+def coin(c, x, y, s=1.0, t=0.0):
+    c.save(); c.translate(x, y); c.scale(s, s); c.drawCircle(0, 0, 60, fp('#FFF2A0', 80, blur=16))
+    circ(c, 0, 0, 34, '#F2C84A', 4); circ(c, 0, 0, 22, '#F8DA70', 2)
+    from doc import text as dtext, SERIF
+    dtext(c, '₹', 0, 14, 36, SERIF, '#9A6A10', 'center', 255, wght=700); c.restore()
