@@ -1,0 +1,27 @@
+2026-12-13 (Sun) — unattended run decisions
+- CURRENT MODE (owner 2026-12-03): cartoon kahani for kids + Short. queue/ has only the done Shivaji folder (skipped).
+- Demand (vidIQ, fetched today, see sources.md): Hindi Kahaniya (11.4M) top videos are जादुई ("Jadui Baas Ka Ghar" 16.35M, "सोने का जादुई पेड़" 9.17M);
+  Fantastic Hindi Kahaniya (217K) has one hit, "तीन बहु के बाल का जादू" 20.7M, outlier >100x. Cartoon Tv page was stale (Nov 2024) -> not used.
+- Rotation: Dec 10 जादुई, Dec 11 लालची ___ वाला, Dec 12 गरीब vs अमीर -> today जादुई + a लालची villain, winter setting.
+- Original plot "जादुई ऊन का गोला": Sitapur village, bitter cold. Poor Sarla Dadi (great knitter) and grandson Rinku (torn sweater); only one small red
+  ball of wool left, meant for Rinku's socks. Sethani Kanchan's shop "कंचन ऊनी भंडार" sells sweaters at ₹500 ("ठंड बढ़ेगी, तो दाम भी डबल!").
+  Rinku finds a frozen sparrow under the neem; Dadi knits it a cap + muffler from her last wool; the sparrow glows gold: वन देवी की सुनहरी चिड़िया;
+  gives an endless golden wool ball that "only works for those who want to give warmth". Needles knit by themselves; sweaters for Rinku and every
+  child in the village, free; shawl for an old baba, cap for the chowkidar. Kanchan's shop empty; she peeks, swaps the ball at night for a plain one
+  ("हीहीही, अब ये जादू मेरा है!"). At the haveli she knits "हज़ार स्वेटर, हर स्वेटर के पाँच सौ" -> needles run backwards, the wool wraps her into a
+  golden bundle (only eyes/nose), she hops about "बचाओ!" (cold open). Thread runs out of the window; Dadi + Rinku follow it; Kanchan says sorry;
+  Dadi: "ये गोला गर्मी बाँटने के लिए है, पैसे कमाने के लिए नहीं"; the sparrow whistles, the wool unwinds back into the ball; new board
+  "गरीब बच्चों के लिए स्वेटर मुफ़्त!"; Dadi and Kanchan knit together; nobody shivers that winter. 3 सीख. No violence, nothing scary; the wrapping is
+  played as comedy (she is never hurt), no fire near any character.
+- Viewer question ends "अपने मम्मी पापा को ज़रूर बताना" (comments are off on Made-for-kids).
+- Script 1,155 words (incl. chapter lines) -> voice 8:45 + 12 s end-screen tail ≈ 8:57, inside the 7–9 min target. 7 chapters.
+- Short = separate original story "जादुई जूते?": Monu always comes last in races; Nani gives red "magic" shoes ("हवा से तेज़!"); he wins first prize;
+  twist: they were plain market shoes — "जादू जूतों में नहीं, तुम्हारे भरोसे में था". सीख "ख़ुद पर भरोसा रखो, तुम सब कर सकते हो".
+  96 words at speed 1.14 -> 37.5 s. Feet on GS, everything within cx ± 280; stills checked with the 420..1500 box; pop-words moved above heads.
+- Thumbnails: thumbnail.jpg (1280x720) = Kanchan wrapped in golden wool (eyes only) + Dadi laughing with the glowing golden ball + golden sparrow,
+  words "जादुई ऊन / लालची सेठानी फँसी!". short_thumbnail.jpg (1080x1920) = Monu + big glowing red shoes on the race field, "जादुई जूते? / नानी का राज़!"
+  inside the square.
+- New in tools/cartoon.py: SARLA, RINKU, RINKU_SW, KANCHAN, WOOL_COLS/GOLD_WOOL, knit_on (sweater look on any actor), oon_gola, salaiyan/knitting,
+  chidiya (sparrow; gold/cap/fly/shiver), sweater, sweater_pile, golden_thread, wool_swirl, tangled (actor wrapped in wool, amt 0..1),
+  oon_bhandar (wool shop set, free= board), jhopdi (Dadi's hut inside, day/night).
+- Voice hf_alpha, music errigal.mp3, 100% cartoon (no paintings/photos/maps).

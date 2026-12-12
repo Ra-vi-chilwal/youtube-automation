@@ -2001,3 +2001,165 @@ def coin(c, x, y, s=1.0, t=0.0):
     circ(c, 0, 0, 34, '#F2C84A', 4); circ(c, 0, 0, 22, '#F8DA70', 2)
     from doc import text as dtext, SERIF
     dtext(c, '₹', 0, 14, 36, SERIF, '#9A6A10', 'center', 255, wght=700); c.restore()
+
+# ================================================================ 2026-12-13: जादुई ऊन का गोला (magic wool ball)
+SARLA = dict(DADI, **_c('#E8E2D6'), jama='#ECE6DA', sash='#C8503A', patches=True)
+RINKU = dict(BOY, **_c('#8A7A6A'), patches=True)                 # old torn sweater
+RINKU_SW = dict(BOY, **_c('#3A7EC8'))                            # new blue sweater from the magic ball
+KANCHAN = dict(SETHANI, **_c('#2A8A5A'), jama='#4CB07A', hat_col='#F2C84A', fat=True)
+WOOL_COLS = ('#D94F4A', '#F2C84A', '#4CB050', '#E05A8E', '#3A7EC8', '#F28A2A', '#9A5AC8', '#2AA8A0')
+GOLD_WOOL = '#F2B82A'
+
+def knit_on(c, x, y, s, col=None, girl=False):
+    """knitted zig-zag rows over an actor's body (a sweater look). x,y = feet like actor()"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    body = skia.Path(); body.addRRect(skia.RRect.MakeRectXY(skia.Rect(-84, BODY_TOP, 84, BODY_BOT + (60 if girl else 0)), 66, 72))
+    c.clipPath(body, doAntiAlias=True)
+    for j in range(7):
+        yy = BODY_TOP + 30 + j * 34; p = skia.Path(); p.moveTo(-90, yy)
+        for k in range(10): p.lineTo(-90 + k * 20 + 10, yy + (8 if k % 2 == 0 else -8))
+        c.drawPath(p, ink(3, col or '#FFFFFF', 150))
+    c.drawRect(skia.Rect(-90, BODY_BOT - 26, 90, BODY_BOT - 6), fp('#FFFFFF', 60))
+    c.restore()
+
+def oon_gola(c, x, y, r=40, col='#D94F4A', t=0.0, glow=False, tail=True, rot=0.0):
+    """a ball of wool, x,y = centre"""
+    if glow:
+        c.drawCircle(x, y, r * 2.4, fp('#FFE08A', 90 + 30 * math.sin(t * 4), blur=r * .8))
+    circ(c, x, y, r, col, 4)
+    c.save(); c.translate(x, y); c.rotate(rot + (t * 40 if glow else 0)); c.clipRect(skia.Rect(-r, -r, r, r))
+    d = '#' + ''.join(f'{max(0, int(col[i:i + 2], 16) - 50):02x}' for i in (1, 3, 5))
+    for k in range(5):
+        c.drawArc(skia.Rect(-r * 1.6 + k * r * .35, -r * 1.1, r * .2 + k * r * .35, r * 1.1), -70, 140, False, ink(2.5, d, 200))
+    for k in range(3):
+        c.drawArc(skia.Rect(-r * .9, -r * 1.5 + k * r * .5, r * .9, r * .1 + k * r * .5), 200, 140, False, ink(2.5, d, 170))
+    c.restore()
+    if tail:
+        p = skia.Path(); p.moveTo(x + r * .7, y + r * .7); p.cubicTo(x + r * 1.4, y + r * 1.2, x + r * 1.6, y + r * .4, x + r * 2.2, y + r * 1.0)
+        c.drawPath(p, ink(3, col))
+    if glow:
+        for k in range(4):
+            a = t * 2 + k * 1.57; sx_, sy_ = x + r * 1.6 * math.cos(a), y + r * 1.2 * math.sin(a)
+            c.drawLine(sx_ - 8, sy_, sx_ + 8, sy_, ink(3, '#FFF6C8')); c.drawLine(sx_, sy_ - 8, sx_, sy_ + 8, ink(3, '#FFF6C8'))
+
+def salaiyan(c, x, y, s=1.0, t=0.0, col='#D94F4A', fast=0.0, piece=1.0):
+    """two knitting needles with a small knitted piece hanging from them; x,y = where the needles cross (between the hands)"""
+    w = 8 * math.sin(t * (6 + 20 * fast))
+    c.save(); c.translate(x, y); c.scale(s, s)
+    if piece > 0:
+        h = 30 + 70 * piece
+        rect(c, -50, 0, 50, h, col, 3, r=6)
+        for j in range(int(h // 16)):
+            p = skia.Path(); p.moveTo(-46, 8 + j * 16)
+            for k in range(9): p.lineTo(-46 + k * 11 + 5, 8 + j * 16 + (5 if k % 2 == 0 else -5))
+            c.drawPath(p, ink(2, '#FFFFFF', 120))
+    for sg in (-1, 1):
+        c.save(); c.rotate(sg * (28 + w)); c.drawLine(-sg * 90, 6, sg * 90, -6, ink(6, '#C8A060')); circ(c, -sg * 90, 6, 7, '#8A5A2A', 2); c.restore()
+    c.restore()
+
+def knitting(c, x, y, s, t, col='#D94F4A', fast=0.0, piece=1.0):
+    """needles in front of an actor drawn with arms=('hold','hold'); x,y = actor feet"""
+    salaiyan(c, x, y - 220 * s, s * .9, t, col, fast, piece)
+
+def chidiya(c, x, y, s=1.0, t=0.0, gold=False, cap=False, shiver=False, fly=False, face=1, talk=False, glow=False):
+    """a little round sparrow; x,y = feet. face=1 looks right, -1 left. cap = red knitted cap + muffler"""
+    if shiver: x += 2.5 * math.sin(t * 50)
+    if fly: y -= 10 * math.sin(t * 8)
+    if glow or gold: c.drawCircle(x, y - 45 * s, 90 * s, fp('#FFE08A', 120 if glow else 60, blur=30 * s))
+    c.save(); c.translate(x, y); c.scale(s * face, s)
+    body = '#F2C84A' if gold else '#A8784A'; belly = '#FFF0B0' if gold else '#E8D4B0'; wing = '#E0A020' if gold else '#7A5432'
+    c.drawLine(-10, -8, -14, 0, ink(4, '#D98A2A')); c.drawLine(10, -8, 12, 0, ink(4, '#D98A2A'))
+    tl = skia.Path(); tl.moveTo(-40, -40); tl.lineTo(-78, -58); tl.lineTo(-72, -32); tl.close(); shape(c, tl, wing, 3)
+    oval(c, -46, -85, 46, -5, body, 4)
+    circ(c, 6, -38, 24, belly, 0.1)
+    wa = 20 * math.sin(t * 30) if fly else 0
+    c.save(); c.translate(-8, -50); c.rotate(-wa); wg = skia.Path(); wg.moveTo(0, 0); wg.cubicTo(-30, -6, -40, 20, -6, 22); wg.close(); shape(c, wg, wing, 3); c.restore()
+    circ(c, 22, -70, 24, body, 3)
+    circ(c, 28, -76, 6, '#1E1610', 0.1); circ(c, 30, -78, 2, '#FFFFFF', 0.1)
+    bk = skia.Path(); bk.moveTo(42, -74); bk.lineTo(58 + (4 if talk and int(t * 9) % 2 else 0), -68); bk.lineTo(42, -62); bk.close(); shape(c, bk, '#E8A02A', 2)
+    if cap:
+        p = skia.Path(); p.moveTo(2, -82); p.cubicTo(6, -112, 40, -112, 44, -84); p.close(); shape(c, p, '#D94F4A', 3)
+        circ(c, 22, -106, 7, '#FFFFFF', 2)
+        rect(c, 2, -56, 44, -46, '#D94F4A', 2, r=4); rect(c, 4, -50, 16, -26, '#D94F4A', 2, r=3)
+    c.restore()
+    if gold:
+        for k in range(4):
+            a = t * 2.4 + k * 1.57; sx_, sy_ = x + 70 * s * math.cos(a), y - 50 * s + 50 * s * math.sin(a)
+            c.drawLine(sx_ - 7, sy_, sx_ + 7, sy_, ink(3, '#FFF6C8')); c.drawLine(sx_, sy_ - 7, sx_, sy_ + 7, ink(3, '#FFF6C8'))
+
+def sweater(c, x, y, s=1.0, col='#D94F4A', rot=0.0):
+    """a sweater laid flat / hanging; x,y = neck (top centre)"""
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
+    p = skia.Path(); p.moveTo(-30, 0); p.lineTo(-70, 10); p.lineTo(-120, 90); p.lineTo(-95, 110); p.lineTo(-60, 70); p.lineTo(-60, 170)
+    p.lineTo(60, 170); p.lineTo(60, 70); p.lineTo(95, 110); p.lineTo(120, 90); p.lineTo(70, 10); p.lineTo(30, 0); p.quadTo(0, 24, -30, 0); p.close()
+    shape(c, p, col, 4)
+    for j in range(4):
+        yy = 50 + j * 28; q = skia.Path(); q.moveTo(-58, yy)
+        for k in range(12): q.lineTo(-58 + k * 10 + 5, yy + (6 if k % 2 == 0 else -6))
+        c.drawPath(q, ink(2.5, '#FFFFFF', 140))
+    rect(c, -60, 150, 60, 170, '#FFFFFF', 3); c.restore()
+
+def sweater_pile(c, x, y, s=1.0, n=8):
+    """a heap of folded sweaters; x,y = bottom centre"""
+    for k in range(n):
+        row = k // 3; col = k % 3
+        if row * 3 + col >= n: break
+        xx = x + (col - 1) * 120 * s + row * 30 * s; yy = y - row * 46 * s
+        rect(c, xx - 60 * s, yy - 50 * s, xx + 60 * s, yy, WOOL_COLS[k % 8], 4, r=10 * s)
+        c.drawLine(xx - 50 * s, yy - 30 * s, xx + 50 * s, yy - 30 * s, ink(2.5, '#FFFFFF', 140))
+
+def golden_thread(c, x0, y0, x1, y1, t=0.0, wav=18):
+    p = skia.Path(); p.moveTo(x0, y0)
+    for k in range(1, 41):
+        u = k / 40; p.lineTo(lerp(x0, x1, u), lerp(y0, y1, u) + wav * math.sin(u * 18 + t * 2))
+    c.drawPath(p, ink(10, '#FFE08A', 90)); c.drawPath(p, ink(5, GOLD_WOOL))
+
+def wool_swirl(c, x, y, t, a=1.0, r=260, n=6):
+    """a whirlwind of golden thread around x,y"""
+    for k in range(n):
+        ph = t * 3 + k * 1.05; rr = r * (0.5 + 0.5 * ((k * 37) % 10) / 10)
+        c.drawArc(skia.Rect(x - rr, y - rr * .55, x + rr, y + rr * .55), math.degrees(ph) % 360, 200, False, ink(6, GOLD_WOOL, int(230 * a)))
+
+def tangled(c, x, y, s, spec, t, amt=1.0, **kw):
+    """an actor being wrapped in golden wool from the feet up; amt 1 = a golden bundle with only eyes and nose showing"""
+    actor(c, x, y, s, spec, t, **kw)
+    if amt <= 0: return
+    top = lerp(0, HEAD_CY - HEAD_R - 10, amt)
+    c.save(); c.translate(x, y); c.scale(s, s)
+    w = 120 + 30 * amt
+    bundle = skia.Path(); bundle.addRRect(skia.RRect.MakeRectXY(skia.Rect(-w, top, w, 6), 90, 90))
+    if amt > .85:
+        gap = skia.Path(); gap.addRRect(skia.RRect.MakeRectXY(skia.Rect(-72, HEAD_CY - 46, 72, HEAD_CY + 28), 30, 30))
+        bundle = skia.Op(bundle, gap, skia.PathOp.kDifference_PathOp)
+    c.drawPath(bundle, fp('#F2C84A')); c.drawPath(bundle, ink(5))
+    c.save(); c.clipPath(bundle, doAntiAlias=True)
+    for k in range(int(30 * amt) + 4):
+        yy = top + (6 - top) * k / (int(30 * amt) + 4); tl = 10 * math.sin(k * 1.7 + t * 2)
+        c.drawLine(-w, yy + tl, w, yy - tl + 14, ink(3, '#C88A1A', 200))
+    c.restore()
+    c.restore()
+
+def oon_bhandar(c, t=0.0, empty=False, free=False):
+    """village + Kanchan's woollen shop (कंचन ऊनी भंडार) with sweaters hanging; free=True adds the new 'मुफ़्त' board"""
+    village(c, t)
+    rect(c, 1060, 380, 1880, 800, '#F6E6D0', 6, r=10)
+    for k in range(9): rect(c, 1060 + k * 91, 360, 1060 + (k + 1) * 91, 410, '#2A8A5A' if k % 2 else '#F2F0E8', 3)
+    rect(c, 1100, 470, 1840, 790, '#E8D2B4', 4)
+    c.drawLine(1110, 500, 1830, 500, ink(5, '#8A5A2A'))
+    if not empty:
+        for k in range(5): sweater(c, 1180 + k * 150, 505, .55, WOOL_COLS[(k * 3) % 8])
+    rect(c, 1100, 700, 1840, 800, '#B8864E', 5)
+    sign_board(c, 1460, 300, 'कंचन ऊनी भंडार', s=.85, col='#F2C84A')
+    if free: sign_board(c, 1460, 740, 'गरीब बच्चों के लिए स्वेटर मुफ़्त!', s=.62, col='#8EE08A')
+    else: sign_board(c, 1460, 740, 'एक स्वेटर ₹500', s=.62, col='#FFFFFF')
+
+def jhopdi(c, t=0.0, night=False):
+    """Sarla Dadi's small hut inside: mud wall, a little window, a shelf"""
+    if night:
+        hut_room_night(c, t); c.drawRect(skia.Rect(0, 0, 1920, 1080), fp('#0A1030', 50))
+    else:
+        _grad(c, '#C8A070', '#D8B484', 0, 760)
+        rect(c, 1240, 260, 1520, 480, '#BFE3F2', 5); c.drawLine(1380, 260, 1380, 480, ink(5)); c.drawLine(1240, 370, 1520, 370, ink(5))
+        rect(c, 0, 760, 1920, 1080, '#9A7650', 0)
+    rect(c, 300, 360, 640, 380, '#8A5A2A', 3)
+    for k, cc in enumerate(('#C8683A', '#D8B060', '#8A9A6A')): rect(c, 330 + k * 100, 300, 400 + k * 100, 360, cc, 3, r=8)
