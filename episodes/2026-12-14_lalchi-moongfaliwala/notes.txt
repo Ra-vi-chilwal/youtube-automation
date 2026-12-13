@@ -1,0 +1,20 @@
+2026-12-14 (Mon) — unattended run decisions
+- CURRENT MODE (owner 2026-12-03): cartoon kahani for kids + Short. queue/ has only the done Shivaji folder (skipped).
+- First vidIQ fetch failed (permission timeout); re-fetched the same pages via web-search links: OK. Numbers in sources.md.
+- Demand: Hindi Kahaniya (11.4M) "लालची दूधवाला" 5.71M views, VPH 136.8, outlier >100x (its newest upload "गांव में डोसा" has VPH 118.7).
+- Rotation: Dec 11 लालची वाला, Dec 12 गरीब vs अमीर, Dec 13 जादुई -> today लालची ___ वाला (winter peanuts).
+- Original plot "लालची मूँगफलीवाला": Meethapur village, winter. Mangalu's hot-peanut cart is famous, but at night he mixes brown pebbles
+  into the sack ("वज़न डबल, कमाई डबल!"). He pays farmer Hariya Kaka only ₹50 for a whole sack. Dadaji bites a pebble, his false teeth pop out
+  (comedy). Mini finds pebbles in the cone; Mangalu shoos her away. Sarpanch: school winter fair will buy 50 kg; the heaviest sack gets 10x price.
+  Mangalu fills a sack mostly with pebbles (50 kg), Hariya brings honest 20 kg. Mini's "पानी वाली जाँच": peanuts float, pebbles sink. Hariya's all float;
+  Mangalu's mostly sink. Mangalu backs away, slips on pebbles, lands head-first in a haystack (cold open; nobody hurt). He says sorry, pays Hariya,
+  they work together; new board "पूरा तोल, सच्चा मोल". 3 सीख. Roasting kadhai is on the cart only, no flame near any character.
+- Script ~1,000 words, 7 chapters -> voice 8:02 + 12 s end-screen tail ≈ 8:14 (target 7–9 min). Viewer question ends "अपने मम्मी पापा को ज़रूर बताना".
+- Short = separate original story "गरम आइसक्रीम?": Golu wants ice cream in December cold, sneezes, sulks; Dadi brings a cone filled with hot gajar halwa:
+  "दादी की गरम आइसक्रीम!". सीख "बड़ों की ना में भी प्यार छुपा होता है". 105 words at speed 1.14 -> 39.5 s.
+  Feet on GS, everything within cx ± 280; stills checked with the 420..1500 box; pop-words placed under the subtitles, above heads.
+- Thumbnails: thumbnail.jpg (1280x720) = shocked Mangalu + tub with sinking pebbles + Mini with a peanut; "लालची मूँगफलीवाला / कंकड़ पकड़े गए!".
+  short_thumbnail.jpg (1080x1920) = Golu + Dadi + steaming orange cone, "गरम आइसक्रीम? / दादी का जादू!" inside the square.
+- New in tools/cartoon.py: MANGALU, HARIYA, moongfali, kankad, peanut_heap, pudiya, sand_kadhai, moongfali_thela (board=), bori (bulge/open_top/pebbles),
+  kaanta (platform scale with dial + reading label), tub (floats/sinks/splash), pour_sack, pebbles_spill, nakli_daant, pebble_basket, chaupal_peepal.
+- Voice hf_alpha, music errigal.mp3, 100% cartoon (no paintings/photos/maps).

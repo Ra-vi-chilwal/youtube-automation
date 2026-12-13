@@ -2163,3 +2163,173 @@ def jhopdi(c, t=0.0, night=False):
         rect(c, 0, 760, 1920, 1080, '#9A7650', 0)
     rect(c, 300, 360, 640, 380, '#8A5A2A', 3)
     for k, cc in enumerate(('#C8683A', '#D8B060', '#8A9A6A')): rect(c, 330 + k * 100, 300, 400 + k * 100, 360, cc, 3, r=8)
+
+
+# ---------------------------------------------------------------- लालची मूँगफलीवाला (2026-12-14): peanuts, pebbles, paper cones, peanut cart, sack scale, water tub, false tooth
+MANGALU = dict(skin='#D89A6A', skin_d='#B87A4A', **_c('#8A4FB0'), hair='slick', hair_col='#1E1610', moustache=True,
+               pagdi='#2E9A4A', pagdi_band='#F2C84A', dhoti='#F2EEE6', sash='#E8A020')
+HARIYA = dict(KISAN, pagdi='#D94F4A')
+PEANUT = '#C89858'; PEBBLE = '#8A8478'
+
+def moongfali(c, x, y, s=1.0, rot=0.0, roasted=True):
+    """one peanut in its shell (two lobes), x,y = centre"""
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
+    col = PEANUT if roasted else '#E2C08A'
+    p = skia.Path(); p.addOval(skia.Rect(-26, -14, 2, 14)); p.addOval(skia.Rect(-4, -13, 26, 13)); shape(c, p, col, 2.5)
+    for k in range(3): c.drawLine(-18 + k * 14, -6, -14 + k * 14, 6, ink(1.5, '#8A6230', 160))
+    c.restore()
+
+def kankad(c, x, y, s=1.0, k=0):
+    """one small brown-grey pebble (कंकड़)"""
+    r = random.Random(k * 7 + 1)
+    c.save(); c.translate(x, y); c.scale(s, s)
+    pts = [(math.cos(a) * r.uniform(13, 18), math.sin(a) * r.uniform(10, 14)) for a in [i * math.pi / 4 for i in range(8)]]
+    poly(c, pts, (PEBBLE, '#9A8A70', '#7A746A')[k % 3], 2.5); c.drawCircle(-4, -4, 3, fp('#FFFFFF', 110))
+    c.restore()
+
+def peanut_heap(c, x, y, s=1.0, n=26, pebbles=0, seed=2):
+    """a heap of peanuts (and some pebbles mixed in); x,y = bottom centre, ~110*s wide"""
+    r = random.Random(seed); items = []
+    for i in range(n + pebbles):
+        row = int((math.sqrt(1 + 8 * i) - 1) / 2) if False else None
+        a = r.uniform(-1, 1); h = r.uniform(0, 1)
+        px = a * 110 * (1 - .55 * h); py = -10 - h * 80
+        items.append((py, px, i < pebbles))
+    r.shuffle(items); items.sort(reverse=True)
+    for k, (py, px, peb) in enumerate(items):
+        if peb: kankad(c, x + px * s, y + py * s, .9 * s, k)
+        else: moongfali(c, x + px * s, y + py * s, .9 * s, rot=(k * 47) % 180 - 90)
+
+def pudiya(c, x, y, s=1.0, pebbles=False, torn=False):
+    """newspaper cone of peanuts (पुड़िया), x,y = tip of the cone (bottom), mouth up"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    p = skia.Path(); p.moveTo(0, 0); p.lineTo(-48, -120); p.lineTo(48, -120); p.close(); shape(c, p, '#EDE6D2', 3)
+    for k in range(4): c.drawLine(-30 + k * 6, -100 + k * 18, 30 - k * 6, -100 + k * 18, ink(2, '#9A9486', 150))
+    c.restore()
+    for k in range(5):
+        kx, ky = x + (-30 + k * 15) * s, y - (124 + (k % 2) * 10) * s
+        if pebbles and k in (1, 3): kankad(c, kx, ky, .8 * s, k)
+        else: moongfali(c, kx, ky, .8 * s, rot=k * 40 - 60)
+    if torn:
+        for k in range(4): kankad(c, x + (20 + k * 30) * s, y + (10 + 8 * (k % 2)) * s, .9 * s, k)
+
+def sand_kadhai(c, x, y, s=1.0, t=0.0, n=8):
+    """black kadhai of hot sand with peanuts roasting in it (no flame shown); x,y = bottom centre"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    for sx in (-1, 1): circ(c, sx * 158, -78, 20, '#2A2A30', 5)
+    p = skia.Path(); p.moveTo(-150, -86); p.cubicTo(-140, 6, 140, 6, 150, -86); p.close(); shape(c, p, '#2E2E34', 5)
+    oval(c, -150, -100, 150, -72, '#D8B880', 4)
+    for k in range(n): moongfali(c, -100 + (k % 5) * 50 + (25 if k >= 5 else 0), -88 - (14 if k >= 5 else 0) - 4 * abs(math.sin(t * 5 + k)), .8, rot=k * 35)
+    for k in range(3):
+        ph = (t * .8 + k * .33) % 1
+        c.drawCircle(-60 + k * 60 + 10 * math.sin(ph * 6), -110 - 120 * ph, 14 + 10 * ph, fp('#FFFFFF', 120 * (1 - ph), blur=6))
+    c.restore()
+
+def moongfali_thela(c, x, y, s=1.0, t=0.0, sign='गरम मूँगफली', board=None):
+    """Mangalu's peanut cart, drawn IN FRONT of the vendor standing behind it at the same x; counter top at y - 250*s"""
+    from doc import text as dtext, SERIF
+    c.save(); c.translate(x, y); c.scale(s, s)
+    rect(c, -290, -230, 290, -90, '#C8503A', 5, r=10)
+    rect(c, -310, -252, 310, -226, '#8A5A30', 4, r=6)
+    for wx in (-190, 190): circ(c, wx, -56, 56, '#6A4220', 5); circ(c, wx, -56, 14, '#C8A86A', 3); c.drawLine(wx, -112, wx, 0, ink(3)); c.drawLine(wx - 56, -56, wx + 56, -56, ink(3))
+    c.restore()
+    sand_kadhai(c, x + 150 * s, y - 250 * s, .62 * s, t)
+    peanut_heap(c, x - 150 * s, y - 252 * s, .9 * s, 22)
+    if sign: dtext(c, sign, x, y - 140 * s, int(46 * s), SERIF, '#FFF3C4', 'center', 255, wght=700)
+    if board:
+        rect(c, x - 230 * s, y - 520 * s, x + 230 * s, y - 440 * s, '#F2C84A', 4, r=10)
+        c.drawLine(x - 200 * s, y - 440 * s, x - 200 * s, y - 252 * s, ink(6 * s, '#6A4220')); c.drawLine(x + 200 * s, y - 440 * s, x + 200 * s, y - 252 * s, ink(6 * s, '#6A4220'))
+        dtext(c, board, x, y - 466 * s, int(44 * s), SERIF, '#B3262A', 'center', 255, wght=700)
+
+def bori(c, x, y, s=1.0, label='मूँगफली', bulge=0.0, open_top=False, pebbles=False):
+    """jute sack; bulge 0..1 makes it fatter (heavy); open_top shows peanuts (and pebbles) at the mouth"""
+    from doc import text as dtext, SERIF
+    w = 90 + 40 * bulge
+    c.save(); c.translate(x, y); c.scale(s, s)
+    p = skia.Path(); p.moveTo(-w, 0); p.cubicTo(-w - 20, -120, -70, -190, -40, -200); p.lineTo(40, -200); p.cubicTo(70, -190, w + 20, -120, w, 0); p.close(); shape(c, p, '#C8A870', 5)
+    for k in range(5): c.drawLine(-w + 30 + k * (2 * w - 60) / 4, -20, -w + 40 + k * (2 * w - 60) / 4, -170, ink(1.5, '#9A7A48', 120))
+    if label: dtext(c, label, 0, -70, 36, SERIF, '#5A3A1A', 'center', 255, wght=700)
+    c.restore()
+    if open_top:
+        for k in range(5):
+            kx, ky = x + (-36 + k * 18) * s, y - (204 + (k % 2) * 8) * s
+            if pebbles and k % 2: kankad(c, kx, ky, .9 * s, k)
+            else: moongfali(c, kx, ky, .9 * s, rot=k * 50)
+    else: c.drawLine(x - 44 * s, y - 190 * s, x + 44 * s, y - 190 * s, ink(6 * s, '#8A6A3A'))
+
+def kaanta(c, x, y, s=1.0, t=0.0, reading='', tilt=0.0):
+    """platform weighing scale with a round dial on a post; x,y = bottom centre of the platform; sack goes on top at y - 70*s.
+    tilt 0..1 swings the needle; reading = text under the dial"""
+    from doc import text as dtext, SERIF
+    c.save(); c.translate(x, y); c.scale(s, s)
+    rect(c, -170, -70, 170, -30, '#4A6A8A', 5, r=8); rect(c, -150, -30, 150, 0, '#3A4A5A', 4)
+    rect(c, 150, -420, 180, -70, '#4A6A8A', 4)
+    circ(c, 165, -470, 80, '#FBF8EE', 6)
+    for k in range(9):
+        a = -math.pi * .9 + k * math.pi * .8 / 8 + math.pi * .05
+        c.drawLine(165 + 64 * math.cos(a), -470 + 64 * math.sin(a), 165 + 74 * math.cos(a), -470 + 74 * math.sin(a), ink(3))
+    a = -math.pi * .85 + tilt * math.pi * .7 + .03 * math.sin(t * 20) * (0 < tilt < 1)
+    c.drawLine(165, -470, 165 + 60 * math.cos(a), -470 + 60 * math.sin(a), ink(6, '#D94F4A')); circ(c, 165, -470, 9, INK, 0.1)
+    c.restore()
+    if reading:
+        rect(c, x + 250 * s, y - 520 * s, x + 470 * s, y - 430 * s, '#FFFDF6', 4, r=12)
+        dtext(c, reading, x + 360 * s, y - 455 * s, int(52 * s), SERIF, '#B3262A', 'center', 255, wght=700)
+
+def tub(c, x, y, s=1.0, t=0.0, floats=0, sinks=0, splash_k=0.0, layer='all'):
+    """big round tin tub of water seen a little from above; floats = peanuts bobbing on top, sinks = pebbles visible at the bottom.
+    x,y = bottom centre (~520*s wide, 230*s tall). layer 'back' draws only the rim/back; 'front' the front wall."""
+    r = random.Random(6)
+    if layer in ('all', 'back'):
+        oval(c, x - 260 * s, y - 250 * s, x + 260 * s, y - 170 * s, '#8A9AA8', 5)
+        oval(c, x - 240 * s, y - 242 * s, x + 240 * s, y - 178 * s, '#6EB8E0', 3)
+        for i in range(sinks):     # pebbles seen through the water
+            kankad(c, x + r.uniform(-190, 190) * s, y + r.uniform(-225, -195) * s, .8 * s, i)
+        c.drawRect(skia.Rect(x - 230 * s, y - 240 * s, x + 230 * s, y - 180 * s), fp('#6EB8E0', 110))
+        for i in range(floats):
+            px = x + r.uniform(-200, 200) * s; py = y + r.uniform(-232, -192) * s + 4 * math.sin(t * 3 + i)
+            moongfali(c, px, py, .8 * s, rot=r.uniform(-90, 90))
+    if layer in ('all', 'front'):
+        p = skia.Path(); p.moveTo(x - 260 * s, y - 210 * s); p.lineTo(x - 230 * s, y); p.lineTo(x + 230 * s, y); p.lineTo(x + 260 * s, y - 210 * s)
+        p.arcTo(skia.Rect(x - 260 * s, y - 250 * s, x + 260 * s, y - 170 * s), 0, 180, False); p.close(); shape(c, p, '#A8B4C0', 5)
+        for k in (1, 2): c.drawLine(x - (245 - k * 6) * s, y - (210 - k * 60) * s, x + (245 - k * 6) * s, y - (210 - k * 60) * s, ink(3, '#7A8A98'))
+    if splash_k > 0:
+        for i in range(8):
+            a = math.pi * (.15 + .7 * i / 7); d = 160 * splash_k * s
+            circ(c, x + math.cos(a) * d * 1.6, y - 230 * s - math.sin(a) * d * (1 - splash_k * .5) * 1.4, 12 * s * (1 - splash_k * .6), '#AEE0F8', 2)
+
+def pour_sack(c, x, y, s, t, t0, dur=1.6, pebbles=True):
+    """sack tipped over a tub at (x,y = tub bottom centre): peanuts and pebbles fall in between t0 and t0+dur"""
+    if t < t0 - .4: return
+    k = min(1.0, max(0.0, (t - t0 + .4) / .4))
+    c.save(); c.translate(x + 60 * s, y - 420 * s); c.rotate(-120 * k); bori(c, 0, 100, .8 * s, label=None); c.restore()
+    r = random.Random(8)
+    for i in range(14):
+        u = (t - t0 - i * dur / 20) / .6
+        if not 0 <= u <= 1: continue
+        px, py = x + r.uniform(-70, 70) * s, lerp(y - 420 * s, y - 215 * s, u * u)
+        if pebbles and i % 3: kankad(c, px, py, .9 * s, i)
+        else: moongfali(c, px, py, .9 * s, rot=i * 40)
+
+def pebbles_spill(c, x, y, s=1.0, n=12, spread=320, seed=4):
+    r = random.Random(seed)
+    for i in range(n): kankad(c, x + r.uniform(-spread, spread) * s, y - r.uniform(0, 30) * s, s, i)
+
+def nakli_daant(c, x, y, s=1.0, rot=0.0):
+    """flying false teeth (comedy): pink gum with white teeth"""
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
+    p = skia.Path(); p.moveTo(-40, -6); p.quadTo(0, -34, 40, -6); p.quadTo(0, 6, -40, -6); p.close(); shape(c, p, '#F08AA0', 3)
+    for k in range(6): rect(c, -32 + k * 11, -8, -24 + k * 11, 6, '#FFFFFF', 2, r=2)
+    c.restore()
+
+def pebble_basket(c, x, y, s=1.0):
+    """a टोकरी heaped with pebbles"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    p = skia.Path(); p.moveTo(-120, -110); p.lineTo(120, -110); p.lineTo(90, 0); p.lineTo(-90, 0); p.close(); shape(c, p, '#B8863E', 5)
+    for k in range(5): c.drawLine(-110 + k * 55, -104, -84 + k * 42, -4, ink(2, '#7A5A2A', 160))
+    c.restore()
+    for i in range(16): kankad(c, x + (-100 + (i % 8) * 28 + (14 if i >= 8 else 0)) * s, y - (118 + (16 if i >= 8 else 0)) * s, s, i)
+
+def chaupal_peepal(c, t=0.0):
+    """village chaupal: houses, a big peepal at left, a raised platform"""
+    village(c, t); peepal(c, 330, 770, .85)
+    rect(c, 120, 740, 560, 790, '#C8B08A', 4, r=6)
