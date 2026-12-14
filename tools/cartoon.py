@@ -2333,3 +2333,153 @@ def chaupal_peepal(c, t=0.0):
     """village chaupal: houses, a big peepal at left, a raised platform"""
     village(c, t); peepal(c, 330, 770, .85)
     rect(c, 120, 740, 560, 790, '#C8B08A', 4, r=6)
+
+
+# ---------------------------------------------------------------- गाँव में मोमो (2026-12-15): momos, steamer, giant pot + flying lid, momo cart, Tondumal's sweet shop
+PAPPU = dict(BOY, **_c('#2AA8A0'), patches=True)
+MOMO_AMMA = dict(WOMAN, **_c('#C8683A'), jama='#D8844A', hat_col='#E8C890', patches=True)
+MAUSI = dict(WOMAN, **_c('#7A4AB0'), jama='#9A6AC8', hat_col='#F2C84A')
+TONDUMAL = dict(SETH, **_c('#E8602A'), pagdi='#F2C84A', pagdi_band='#D94F4A', jama='#FFE8C8', sash='#E8602A', fat=True)
+LALLU = dict(SERVANT, **_c('#3A7EC8'), pagdi='#F2F0E8', jama='#DCE8F4', thin=True)
+MOMO_COL, MOMO_HARD = '#FBF4E2', '#C8803A'
+
+def momo(c, x, y, s=1.0, rot=0.0, hard=False, steam=False, t=0.0):
+    """one dumpling, x,y = bottom centre (about 70*s wide, 56*s tall). hard=True: the fried rock-hard jumbo momo"""
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
+    col = MOMO_HARD if hard else MOMO_COL
+    p = skia.Path(); p.moveTo(-36, 0); p.cubicTo(-46, -30, -20, -54, 0, -58); p.cubicTo(20, -54, 46, -30, 36, 0); p.close(); shape(c, p, col, 3.5)
+    for k in range(4):
+        q = skia.Path(); q.moveTo(-4 + k * 3, -56); q.quadTo(-22 + k * 12, -34, -26 + k * 17, -8); c.drawPath(q, ink(2, '#8A6A3A' if hard else '#C8B48A', 200))
+    if hard:
+        c.drawLine(-20, -18, -6, -26, ink(2.5, '#7A4A1A')); c.drawLine(10, -14, 22, -24, ink(2.5, '#7A4A1A'))
+    if steam:
+        for k in range(2):
+            ph = (t * .7 + k * .5) % 1
+            c.drawCircle(-10 + k * 20 + 6 * math.sin(ph * 6), -70 - 70 * ph, 8 + 8 * ph, fp('#FFFFFF', 150 * (1 - ph), blur=4))
+    c.restore()
+
+def samosa(c, x, y, s=1.0):
+    c.save(); c.translate(x, y); c.scale(s, s)
+    poly(c, [(-40, 0), (0, -64), (40, 0)], '#D8963A', 3.5); c.drawLine(0, -60, -6, -4, ink(2, '#A86A1A', 150)); c.restore()
+
+def momo_plate(c, x, y, s=1.0, n=6, chutney=True, hard=False, t=0.0, steam=True):
+    """steel plate with momos and a small bowl of red chutney; x,y = plate centre bottom"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    oval(c, -130, -36, 130, 8, '#C8CED6', 4); oval(c, -104, -28, 104, 0, '#DCE0E6', 2)
+    c.restore()
+    pos = [(-70, -10), (-20, -6), (30, -10), (-45, -34), (5, -30), (55, -32), (-20, -52)]
+    for k in range(min(n, 7)):
+        momo(c, x + pos[k][0] * s, y + pos[k][1] * s, .62 * s, 0, hard=hard, steam=steam and k == 4, t=t)
+    if chutney:
+        oval(c, x + 70 * s, y - 34 * s, x + 128 * s, y - 2 * s, '#F2F0E8', 3); oval(c, x + 76 * s, y - 32 * s, x + 122 * s, y - 20 * s, '#D93A2A', 1.5)
+
+def steamer(c, x, y, s=1.0, t=0.0, tiers=3, open_top=False, n=5, glow=False):
+    """round bamboo steamer stack on a small steel pot; x,y = bottom centre (about (90 + 70*tiers)*s tall)"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    if glow: c.drawCircle(0, -160, 200, fp('#FFE08A', 90, blur=40))
+    rect(c, -110, -80, 110, 0, '#9AA2AA', 4, r=12)
+    top = -80
+    for k in range(tiers):
+        y0 = -80 - (k + 1) * 64
+        rect(c, -120, y0, 120, y0 + 64, '#D8B070', 4, r=10)
+        for j in range(5): c.drawLine(-110, y0 + 12 + j * 10, 110, y0 + 12 + j * 10, ink(1.5, '#A8804A', 120))
+        top = y0
+    if open_top:
+        oval(c, -116, top - 14, 116, top + 14, '#F2E2B8', 3)
+        for k in range(n):
+            momo(c, -76 + k * 38, top + 8 - (k % 2) * 10, .55, 0)
+    else:
+        p = skia.Path(); p.moveTo(-124, top + 4); p.cubicTo(-110, top - 90, 110, top - 90, 124, top + 4); p.close(); shape(c, p, '#C89A58', 4)
+        circ(c, 0, top - 66, 14, '#A8783A', 3)
+    c.restore()
+    for k in range(3):
+        ph = (t * .6 + k * .33) % 1; sx = x + (-60 + k * 60) * s; sy = y + (top - (60 if not open_top else 10)) * s
+        q = skia.Path(); q.moveTo(sx, sy); q.cubicTo(sx - 24 * s, sy - (50 + 60 * ph) * s, sx + 24 * s, sy - (80 + 60 * ph) * s, sx, sy - (130 + 80 * ph) * s)
+        c.drawPath(q, ink(8 * s, '#FFFFFF', 180 * (1 - ph)))
+
+def dhakkan(c, x, y, s=1.0, rot=0.0):
+    """the big pot's steel lid, x,y = centre"""
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
+    p = skia.Path(); p.moveTo(-190, 20); p.cubicTo(-170, -60, 170, -60, 190, 20); p.close(); shape(c, p, '#B8C0CA', 5)
+    rect(c, -30, -58, 30, -36, '#5A626A', 3, r=8); c.restore()
+
+def bada_bhagona(c, x, y, s=1.0, t=0.0, shake=0.0, lid=True, puff=0.0, full=True):
+    """Tondumal's giant steel pot (about 330*s tall). shake 0..1 = trembling; puff 0..1 = steam jets from the sides; lid=False: lid gone"""
+    jx = shake * 7 * math.sin(t * 53); jr = shake * .02 * math.sin(t * 41)
+    c.save(); c.translate(x + jx, y); c.rotate(jr); c.scale(s, s)
+    rect(c, -230, -300, 230, 0, '#B8C0CA', 6, r=24)
+    c.drawLine(-230, -250, 230, -250, ink(4, '#7A828A')); c.drawRect(skia.Rect(-200, -230, -150, -30), fp('#FFFFFF', 80))
+    for sx in (-1, 1): rect(c, min(sx * 230, sx * 280), -230, max(sx * 230, sx * 280), -206, '#5A626A', 4, r=8)
+    if lid:
+        dhakkan(c, 0, -300, 1.25)
+    elif full:
+        for k in range(6): momo(c, -150 + k * 60, -290 - (k % 2) * 16, .8)
+    c.restore()
+    if puff > 0:
+        for sx in (-1, 1):
+            for k in range(3):
+                ph = (t * 1.6 + k * .33) % 1
+                c.drawCircle(x + jx + sx * (270 + 120 * ph) * s, y - (330 + 30 * k) * s, (20 + 30 * ph) * s, fp('#FFFFFF', 200 * puff * (1 - ph), blur=6))
+
+def momo_rain(c, t, t0, x, y0=700, y1=1000, n=14, dur=1.8, spread=750, seed=3):
+    """momos flying up out of the pot (from x,y0) and landing all around on the ground y1"""
+    r = random.Random(seed)
+    for i in range(n):
+        dx = r.uniform(-spread, spread); h = r.uniform(500, 800); d0 = r.uniform(0, .5); land = y1 + r.uniform(-30, 40)
+        u = (t - t0 - d0) / dur
+        if u < 0: continue
+        u = min(u, 1.0)
+        momo(c, x + dx * u, lerp(y0, land, u) - h * 4 * u * (1 - u), 1.0, rot=0 if u >= 1 else u * 5 * (1 if dx > 0 else -1))
+
+def momo_on_head(c, x, y, s, face=0.0, t=0.0):
+    """a fat momo sitting on an actor's head like a cap (x,y = feet)"""
+    momo(c, x + face * 20 * s, y - (-HEAD_CY + 62) * s, 1.5 * s, 0, steam=True, t=t)
+
+def note100(c, x, y, s=1.0, rot=0.0):
+    from doc import text as dtext, SERIF
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
+    rect(c, -90, -44, 90, 44, '#B8A0D8', 4, r=6); circ(c, 40, 0, 24, '#D8C8F0', 2)
+    dtext(c, '₹100', -26, 14, 36, SERIF, '#4A2A7A', 'center', 255, wght=700); c.restore()
+
+def momo_thela(c, x, y, s=1.0, t=0.0, sign='गरम मोमो ₹10', n=5, plates=True, glow=False):
+    """Pappu + Amma's small cart (draw IN FRONT of Amma standing at x). bamboo steamer on a little steel stove at right, plates at left"""
+    from doc import text as dtext, SERIF
+    c.save(); c.translate(x, y); c.scale(s, s)
+    rect(c, -280, -230, 280, -90, '#2E8A9A', 5, r=10)
+    for k in range(4): c.drawLine(-270, -200 + k * 30, 270, -200 + k * 30, ink(2, '#1E6A7A', 110))
+    rect(c, -300, -250, 300, -226, '#7A4A22', 4, r=6)
+    for wx in (-180, 180): circ(c, wx, -56, 56, '#5A3A1E', 5); circ(c, wx, -56, 14, '#C8A86A', 3); c.drawLine(wx, -112, wx, 0, ink(3)); c.drawLine(wx - 56, -56, wx + 56, -56, ink(3))
+    c.restore()
+    steamer(c, x + 170 * s, y - 250 * s, .62 * s, t, tiers=2, glow=glow)
+    if plates:
+        momo_plate(c, x - 170 * s, y - 252 * s, .62 * s, n=n, t=t)
+    if sign:
+        dtext(c, sign, x, y - 140 * s, int(46 * s), SERIF, '#FFF3C4', 'center', 255, wght=700)
+
+def tondumal_shop(c, t=0.0, name='तोंदूमल स्वीट्स', rate='समोसे ₹50 प्लेट', board=None):
+    """Seth Tondumal's big sweet shop at the right of the chaupal (he stands ~x 1500 behind, then tondumal_counter)"""
+    from doc import text as dtext, SERIF
+    rect(c, 1080, 380, 1880, 770, '#FFF0D8', 5)
+    for k in range(9): rect(c, 1080 + k * 90, 380, 1125 + k * 90, 420, '#E8602A', 0.1)
+    rect(c, 1240, 270, 1860, 360, '#F2C84A', 5, r=14); dtext(c, name, 1550, 334, 58, SERIF, '#B3401A', 'center', 255, wght=700)
+    for k in range(10): circ(c, 1262 + k * 66, 280, 7, '#FFFFFF' if int(t * 3 + k) % 2 else '#FFB070', 2)
+    rect(c, 1110, 450, 1330, 640, '#BEE4F4', 4); c.drawLine(1220, 450, 1220, 640, ink(4))
+    if board: sign_board(c, 1640, 500, board, s=.62, col='#FFE08A')
+    elif rate: sign_board(c, 1640, 500, rate, s=.62, col='#FFFFFF')
+
+def tondumal_counter(c, t=0.0, jumbo=False, empty=False):
+    rect(c, 1180, 760, 1880, 960, '#F2D8B0', 5, r=8); rect(c, 1160, 740, 1900, 776, '#E8602A', 4, r=6)
+    if empty: return
+    if jumbo:
+        for k in range(4): momo(c, 1320 + k * 140, 744, 1.3, hard=True)
+    else:
+        jalebi_tray(c, 1330, 740, .8)
+        for k in range(5): samosa(c, 1500 + k * 70, 742, .9)
+
+def sundarpur(c, t=0.0, rate='समोसे ₹50 प्लेट', board=None, eve=False):
+    """Sundarpur chaupal: houses, peepal at left-centre, Tondumal Sweets at right"""
+    village(c, t)
+    peepal(c, 760, 770, .75)
+    tondumal_shop(c, t, rate=rate, board=board)
+    if eve:
+        c.drawRect(skia.Rect(0, 0, 1920, 1080), fp('#2A2A5A', 70)); _mist(c, t, 760, 34)

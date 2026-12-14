@@ -1,0 +1,21 @@
+2026-12-15 (Tue) — unattended run decisions
+- CURRENT MODE (owner 2026-12-03): cartoon kahani for kids + Short. queue/ has only the done Shivaji folder (skipped).
+- vidIQ channel-id URLs failed (permission timeout); the @handle pages found via web search worked. Numbers in sources.md.
+- Demand: Hindi Kahaniya (11.4M) newest "गांव में चाइनीज" (Dec 5, 2026) 44.38K views, VPH 463.9 (its >100x outlier "लालची दूधवाला" is at VPH 125.7).
+- Rotation: Dec 12 गरीब vs अमीर, Dec 13 जादुई, Dec 14 लालची वाला -> today गाँव food comedy (last Dec 9 burger) + गरीब vs अमीर.
+- Original plot "गाँव में मोमो": Sundarpur, winter. Pappu's mausi from the hills teaches Amma momos; their ₹10 cart becomes the village favourite
+  (Dadaji: "भाप वाला लड्डू?"). Seth Tondumal (Tondumal Sweets, samosas ₹50) mocks "ग़रीबों का खाना", sends servant Lallu to spy, then makes
+  ₹5 "जंबो मोमो" in a hurry (unkneaded dough, stale aloo, fried) — so hard the kids play football with one. Sarpanch announces a momo contest
+  (trophy + school function order). Tondumal offers Pappu ₹100 for the secret; Pappu: "राज़ बिकाऊ नहीं, पर मुफ़्त सिखा दूँ — प्यार और सब्र".
+  Contest: Tondumal crams 100 momos into a giant pot, locks the lid, ignores Lallu -> "फट्ट!" lid flies, momos rain, one lands on his head like a cap
+  (cold open; "किसी को चोट नहीं लगी"). Pappu & Amma win. Pappu offers Tondumal a plate; he apologises, learns from Amma; board "मिल कर बनाओ, मिल कर खाओ". 3 सीख.
+  Flames only inside the stove/oven, never near a character.
+- Script 1,001 words, 8 chapters -> voice 7:33 + 12 s end-screen tail ≈ 7:46 (target 7–9 min). Viewer question: मोमो या समोसे? + Tondumal's mistake.
+- Short = separate original story "रज़ाई में कौन?": Pinki's quilt wiggles by itself, "दादी, मेरी रज़ाई में कोई है!", "म्याऊँ!" — a shivering kitten;
+  warm milk + Pinki's old sweater; "म्याऊँ = थैंक यू". सीख: ठंड में बेज़ुबान जानवरों का भी ध्यान रखो. 100 words; at speed 1.14 it was 40.6 s, so speed 1.17 -> ~39.9 s.
+  Feet on GS, everything within cx ± 280; stills checked with the 420..1500 box (moved Dadi in and the kitten to the left end of the cot so nothing is hidden).
+- Thumbnails: thumbnail.jpg (1280x720) = shocked Tondumal with a momo cap, flying lid, giant pot, Pappu with a plate; "गाँव में / मोमो! / फट्ट!".
+  short_thumbnail.jpg (1080x1920) = wide-eyed Pinki, wiggling quilt with a kitten peeking out; "रज़ाई में कौन? / म्याऊँ!" inside the square.
+- New in tools/cartoon.py: PAPPU, MOMO_AMMA, MAUSI, TONDUMAL, LALLU, momo (hard=), samosa, momo_plate, steamer, dhakkan, bada_bhagona (shake/puff/lid),
+  momo_rain, momo_on_head, note100, momo_thela, tondumal_shop, tondumal_counter (jumbo=), sundarpur (eve=).
+- Voice hf_alpha, music errigal.mp3, 100% cartoon (no paintings/photos/maps).
