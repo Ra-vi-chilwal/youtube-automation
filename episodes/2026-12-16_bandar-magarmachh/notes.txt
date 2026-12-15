@@ -1,0 +1,20 @@
+2026-12-16 (Wed) — unattended run decisions
+- CURRENT MODE (owner 2026-12-15): classic tales only, rotating पंचतंत्र → अकबर-बीरबल → विक्रम-बेताल → राजा-महाराजा. Day 1 = पंचतंत्र: बंदर और मगरमच्छ (owner's pick).
+  queue/ only has the done Shivaji folder (skipped). Next run: अकबर-बीरबल (कौवों की गिनती).
+- Demand (vidIQ, as of 2026-12-15): Moral Stories in Hindi 3.06M subs; top videos are animal tales, "कुत्ता और खरगोश की दोस्ती" 45.6M, "मूर्ख लोमड़ी और ऊंट" 40.78M. Details in sources.md.
+- Plot told faithfully (Panchatantra Book 4 frame story): monkey on a jamun tree feeds a tired crocodile; friendship; the crocodile takes jamuns
+  to his wife; she wants the monkey's "sweet heart"; sulks until he agrees; crocodile invites the monkey for a feast, carries him on his back;
+  in mid-river confesses; monkey laughs: "we keep our hearts on the tree"; back at the bank the monkey leaps to the top and ends the friendship.
+  Names are ours (चंचल, मगरू, मगरी). Kid-friendly: no one is hurt, no eating shown; source line "पंचतंत्र... श्रेय विष्णु शर्मा". 3 सीख.
+- Script ~900 words, 7 chapters → voice 6:54 + 12 s end-screen tail ≈ 7:06 (at the low end of 7–9 min; the tale is short and I didn't pad it).
+- New in tools/cartoon.py (committed): monkey() (poses stand/sit/hang, arms incl. eat/fist/scratch/throw/wave, cap=), magar() crocodile
+  (talking jaw, wife=True with lashes + flower, water clip, rider=, sink=), jamun_tree, jamun, jamun_bundle, nadi() river set (day/eve/dawn/night),
+  mid_river, magar_ghar, leaf_plate, heart_icon, broken_heart, fish_jump, lotus_pad; for the Short: TOPIWALA, cap_icon, topi_tokri, bargad (banyan), jungle_path.
+- tools/shorts.py: added Short.endcard(thumbnail, 'पूरी कहानी') — last ~4 s show the long video's thumbnail inside the central square with a red
+  "पूरी कहानी ▶" button (the Short→video funnel rule). Reuse every day.
+- Short = separate classic folk tale "टोपीवाला और बंदर" (same jungle/monkey look as the video): hook question, sleeping cap-seller, monkeys
+  copy his fist and head-scratch, he throws his cap → they throw theirs, he leaves laughing. सीख: गुस्सा नहीं, दिमाग़ से काम लो.
+  Last line = "बंदर और मगरमच्छ की पूरी कहानी देखो, नीचे लिंक पर! किस्सा-कोठरी." over the end card. 97 words at speed 1.18 → ~39.6 s.
+- Instagram safe: Short characters' feet on GS (830), monkeys on branches inside cx ± 280, stills checked with the 420..1500 square.
+- Thumbnails: thumbnail.jpg (1280x720: grinning Chanchal on the shocked crocodile's back, heart on the tree, "दिल पेड़ पर?") and
+  short_thumbnail.jpg (1080x1920: four monkeys in caps, shocked cap-seller, "टोपी चोर बंदर!").

@@ -60,6 +60,31 @@ class Short:
 
     def scene(self, t0, draw, cx=960, zoom=(1.0, 1.06), cy=540): self.scenes.append((t0, draw, cx, zoom, cy)); self.scenes.sort(key=lambda s: s[0])
     def title(self, s, until=3.0, sub=None): self.titles.append((s, until, sub))
+    def endcard(self, image, label='पूरी कहानी', last=4.0):
+        """Short -> long video pull (owner 2026-12-15): for the last `last` seconds show the long video's thumbnail
+        small inside the Instagram-safe central square with a 'पूरी कहानी ▶' button under it."""
+        self._end = (skia.Image.open(image), label, last)
+
+    def _endcard(self, c, t):
+        if not getattr(self, '_end', None): return
+        img, label, last = self._end; t0 = self.end_time - last
+        if t < t0: return
+        a = ease(min(1, (t - t0) / .4)); sc = .8 + .2 * a
+        w = 800; h = w * img.height() / img.width(); cx, cy = SW / 2, 1010
+        c.save(); c.translate(cx, cy); c.scale(sc, sc)
+        c.drawRect(skia.Rect(-SW, -SH, SW, SH), fp('#120A04', 110 * a))
+        r = skia.Rect(-w / 2, -h / 2, w / 2, h / 2)
+        c.drawRRect(skia.RRect.MakeRectXY(r.makeOutset(14, 14), 26, 26), fp('#FFFFFF', 255 * a))
+        p = skia.Paint(AntiAlias=True); p.setAlphaf(a)
+        c.save(); c.clipRRect(skia.RRect.MakeRectXY(r, 16, 16), True); c.drawImageRect(img, r, skia.SamplingOptions(skia.FilterMode.kLinear), p); c.restore()
+        pulse = 1 + .05 * math.sin(t * 7)
+        c.save(); c.translate(0, h / 2 + 105); c.scale(pulse, pulse)
+        bw = tw(label, 70, SERIF) + 170
+        c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(-bw / 2, -62, bw / 2, 62), 62, 62), fp('#E8343A', 255 * a))
+        dtext(c, label, -38, 24, 70, SERIF, '#FFFFFF', 'center', 255 * a, wght=700)
+        tx = bw / 2 - 80; tri = skia.Path(); tri.moveTo(tx - 16, -26); tri.lineTo(tx + 26, 0); tri.lineTo(tx - 16, 26); tri.close()
+        c.drawPath(tri, fp('#FFFFFF', 255 * a))
+        c.restore(); c.restore()
 
     def _draw_scene(self, c, i, t):
         t0, draw, cx, zoom, cy = self.scenes[i]
@@ -100,6 +125,7 @@ class Short:
                 c.drawRect(skia.Rect(0, TITLE_Y, SW, TITLE_Y + 40 + size + (80 if sub else 30)), fp('#120A04', 150 * a))
                 dtext(c, s, SW / 2, TITLE_Y + 30 + size, size, SERIF, '#FFD600', 'center', 255 * a, wght=700)
                 if sub: dtext(c, sub, SW / 2, TITLE_Y + 120 + size, 54, SERIF, '#FFFFFF', 'center', 255 * a, wght=600)
+        self._endcard(c, t)
         self._subs(c, t)
 
     def still(self, t, out):
