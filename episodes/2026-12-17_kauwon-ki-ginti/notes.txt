@@ -1,0 +1,19 @@
+2026-12-17 (Thu) — unattended run decisions
+- CURRENT MODE rotation: last KAHANI = पंचतंत्र (2026-12-16) → today अकबर-बीरबल. Next किस्सा on the list after बीरबल की खिचड़ी: कौवों की गिनती.
+  queue/ has nothing new for today. Next run: विक्रम-बेताल, video 1 (frame story + tale 1).
+- Demand (sources.md): Qoruz "Akbar Birbal Series - Hindi" channel 660K subscribers (Dec 2026) — an entire channel only on Akbar-Birbal
+  cartoons; Hindi Kahaniya (vidIQ, Dec 7 2026) 11.4M subs, ~12.8M views in Nov 2026. No per-video count for "कौवों की गिनती" was readable, so none quoted.
+- Plot told faithfully: Akbar asks how many crows live in the city; Birbal takes a day, names an exact number (95,463);
+  "fewer? some went to visit relatives; more? relatives are visiting us". Our additions for length + comedy (said in the description):
+  a jealous courtier हुक्मचंद who suggests a "question nobody can answer", Birbal's servant भोला counting on the roof (a crow lands on Birbal's pagdi),
+  and हुक्मचंद trying to count himself and getting dizzy; ends friendly (Birbal: "अगली बार साथ गिनेंगे"). Nobody is hurt or humiliated harshly.
+  Source line in the video: "अकबर बीरबल के ये किस्से लोककथाएँ हैं, इतिहास नहीं".
+- Script ~1,000 words, 6 chapters → voice 6:58 + 12 s end-screen tail ≈ 7:10 (inside 7–9 min).
+- New in tools/cartoon.py (committed): kauwa() crow (perched / flying, talking beak, eyes), crow_flock(), bahi() ledger, gold_haar(),
+  chhat() Agra rooftop set (day/eve), takhti() board with two chalk lines (for लकीर छोटी करो), HUKUMCHAND (jealous courtier), BHOLA (servant).
+- Short = separate Akbar-Birbal tale "लकीर छोटी करो" (same court/cast as the video): hook question, Akbar draws a line + "don't touch it",
+  courtiers puzzled, Birbal draws a longer line below, Akbar laughs. सीख: दूसरों को छोटा मत करो, ख़ुद बड़ा काम करो.
+  Last line = "बीरबल और कौवों की पूरी कहानी देखो, नीचे लिंक पर! किस्सा-कोठरी." over the end card (thumbnail.jpg). 95 words at speed 1.17 → 39.1 s.
+- Instagram safe: Short characters' feet on GS (830) within cx ± 280; stills checked with the 420..1500 square.
+- Thumbnails: thumbnail.jpg (1280x720: shocked Akbar, smug Birbal with a crow on his pagdi + ledger, crows in the sky, "कितने कौवे?" / "अकबर-बीरबल");
+  short_thumbnail.jpg (1080x1920: Birbal + shocked Akbar at the board with two lines, "लकीर छोटी करो!" / "बिना छुए?!").

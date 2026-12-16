@@ -2824,3 +2824,110 @@ def jungle_path(c, t=0.0, mode='day'):
     pa = skia.Path(); pa.moveTo(0, 870); pa.quadTo(960, 760, 1920, 860); pa.lineTo(1920, 960); pa.quadTo(960, 860, 0, 980); pa.close(); shape(c, pa, '#D8B47E', 4)
     for bx in (120, 1800):
         for k in range(3): circ(c, bx - 60 + k * 60, 720 - (k % 2) * 30, 60, '#4E8E44', 4)
+
+
+# ---------------------------------------------------------------- अकबर-बीरबल: कौवों की गिनती (2026-12-17) + लकीर छोटी करो
+HUKUMCHAND = dict(skin=SKIN2, skin_d=SKIN2_D, **_c('#3A8E5A'), hair='slick', hair_col='#1E1610', moustache=True,
+                  pagdi='#2E7A4A', pagdi_band='#F2C84A', jama='#DDEFE0', sash='#D94F4A', fat=True)   # the jealous courtier
+BHOLA = dict(SERVANT, **_c('#3A7EC8'), pagdi='#F2F0E8', jama='#DCE8F4')                              # Birbal's servant
+
+def kauwa(c, x, y, s=1.0, t=0.0, face=1, talk=False, fly=False, eyes='dot', phase=0.0, hop=False):
+    """cartoon house crow (कौवा): black body, grey collar, big white eyes. x,y = feet (fly=True: x,y = body centre-ish).
+    face=1 looks right, -1 left. talk=True opens the beak (काँव!). eyes: dot / wide / closed / happy"""
+    if hop: y -= 14 * s * abs(math.sin(t * 7 + phase))
+    if fly: y -= 8 * s * math.sin(t * 9 + phase)
+    c.save(); c.translate(x, y); c.scale(s * (1 if face >= 0 else -1), s)
+    BODY, GREY, BEAK = '#2A2A33', '#6E6E7A', '#3A3A44'
+    if not fly:
+        c.drawLine(-10, -10, -16, 2, ink(5, '#3A3A44')); c.drawLine(12, -10, 14, 2, ink(5, '#3A3A44'))
+    tl = skia.Path(); tl.moveTo(-40, -46); tl.lineTo(-92, -40); tl.lineTo(-88, -22); tl.lineTo(-38, -30); tl.close(); shape(c, tl, BODY, 3.5)
+    oval(c, -50, -92, 46, -8, BODY, 4.5)
+    if fly:
+        wa = 40 * math.sin(t * 14 + phase)
+        for sgn in (-1, 1):
+            c.save(); c.translate(-6, -58); c.rotate(-60 - wa if sgn < 0 else -100 + wa)
+            wg = skia.Path(); wg.moveTo(0, 0); wg.cubicTo(20, -40, 70, -70, 110, -60); wg.lineTo(70, -20); wg.cubicTo(50, -6, 30, 10, 0, 12); wg.close()
+            shape(c, wg, '#1E1E26', 3.5); c.restore()
+    else:
+        wg = skia.Path(); wg.moveTo(-34, -70); wg.cubicTo(-10, -84, 30, -60, 14, -30); wg.cubicTo(-10, -24, -34, -40, -34, -70); wg.close(); shape(c, wg, '#1E1E26', 3)
+    oval(c, -6, -112, 50, -64, GREY, 3.5)                      # grey neck collar
+    circ(c, 24, -106, 34, BODY, 4.5)                           # head
+    ex, ey = 30, -114
+    if eyes == 'closed': c.drawLine(ex - 12, ey, ex + 12, ey, ink(4, '#FFFFFF'))
+    elif eyes == 'happy':
+        p = skia.Path(); p.moveTo(ex - 12, ey + 4); p.quadTo(ex, ey - 12, ex + 12, ey + 4); c.drawPath(p, ink(4, '#FFFFFF'))
+    else:
+        r = 15 if eyes == 'wide' else 12
+        circ(c, ex, ey, r, '#FFFFFF', 2.5); circ(c, ex + 4, ey + 1, 6 if eyes == 'wide' else 6.5, '#120E0A', .1); circ(c, ex + 6, ey - 2, 2, '#FFFFFF', .1)
+    op = 12 if (talk and int(t * 9) % 2 == 0) else 2
+    up = skia.Path(); up.moveTo(48, -110); up.lineTo(92, -100 - op * .3); up.lineTo(50, -94); up.close(); shape(c, up, BEAK, 3)
+    lo = skia.Path(); lo.moveTo(50, -94); lo.lineTo(86, -92 + op); lo.lineTo(48, -84); lo.close(); shape(c, lo, BEAK, 3)
+    if talk and int(t * 9) % 2 == 0: c.drawLine(56, -96, 76, -95 + op * .4, ink(2.5, '#D94F4A'))
+    c.restore()
+
+def crow_flock(c, t, n=9, y0=90, y1=420, seed=5, s=.45, speed=60.0, x0=-120, x1=2040):
+    """crows flapping across the sky (left -> right wraps around)"""
+    r = random.Random(seed)
+    for k in range(n):
+        bx = r.uniform(0, 1); by = r.uniform(y0, y1); sp = speed * r.uniform(.7, 1.3); d = 1 if r.random() > .3 else -1
+        w = x1 - x0; xx = x0 + ((bx * w + d * sp * t) % w)
+        kauwa(c, xx, by + 10 * math.sin(t * 1.3 + k), s * r.uniform(.8, 1.15), t, face=d, fly=True, phase=k * 1.7)
+
+def bahi(c, x, y, s=1.0, rot=0.0, marks=12, open_=True, col='#B3262A'):
+    """red cloth ledger (बही) with tally marks; x,y = centre"""
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
+    if open_:
+        rect(c, -150, -100, 150, 100, col, 5, r=10)
+        rect(c, -138, -90, -4, 90, '#FFF8E6', 3, r=4); rect(c, 4, -90, 138, 90, '#FFF8E6', 3, r=4)
+        for k in range(marks):
+            px = -122 + (k % 10) * 12 + (k // 10 % 2) * 136; py = -70 + (k // 20) * 46
+            c.drawLine(px, py, px, py + 30, ink(3, '#2A1D12'))
+        for k in range(4): c.drawLine(16, -60 + k * 34, 124, -60 + k * 34, ink(2.5, '#B8A888'))
+    else:
+        rect(c, -100, -130, 100, 130, col, 5, r=10); rect(c, -70, -40, 70, 40, '#F2C84A', 3, r=6)
+    c.restore()
+
+def gold_haar(c, x, y, s=1.0, t=0.0):
+    """gold necklace reward on a tray"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    oval(c, -130, -20, 130, 30, '#C9A227', 4)
+    for k in range(13):
+        a = math.pi * (.08 + .84 * k / 12); circ(c, 80 * math.cos(a), -40 + 60 * math.sin(a) - 30, 11, '#F2C84A', 2.5)
+    circ(c, 0, 26 - 30 + 4, 18, '#D94F4A', 3)
+    c.restore()
+    for k in range(3):
+        a = t * 2 + k * 2.1; sx_, sy_ = x + 120 * s * math.cos(a), y - 60 * s + 40 * s * math.sin(a)
+        c.drawLine(sx_ - 8, sy_, sx_ + 8, sy_, ink(3, '#FFF6C8')); c.drawLine(sx_, sy_ - 8, sx_, sy_ + 8, ink(3, '#FFF6C8'))
+
+def chhat(c, t=0.0, mode='day', crows=True, neem=True):
+    """a flat Agra rooftop (छत): sky, far domes and rooftops, a neem tree at right, parapet; floor from y=720"""
+    if mode == 'eve': _grad(c, '#F2A65A', '#FBE3B8', 0, 720)
+    else: _grad(c, '#8FD0EC', '#EAF6F8', 0, 720)
+    circ(c, 300, 150, 62, '#FFE08A' if mode == 'day' else '#FFB86A', 4)
+    if mode == 'day': cloud(c, 700 + (t * 6) % 400, 130, .8); cloud(c, 1500, 210, .6)
+    for i, x in enumerate((180, 520, 860, 1240, 1620)):        # far town
+        h = 150 + 50 * (i % 2)
+        rect(c, x - 140, 720 - h, x + 140, 640, '#E8C9A0' if i % 2 else '#DDB98A', 4)
+        if i in (1, 3):
+            p = skia.Path(); p.moveTo(x - 80, 720 - h); p.quadTo(x - 80, 720 - h - 120, x, 720 - h - 140); p.quadTo(x + 80, 720 - h - 120, x + 80, 720 - h); p.close()
+            shape(c, p, '#F4E6CE', 4); c.drawLine(x, 720 - h - 140, x, 720 - h - 175, ink(4))
+        for k in range(3): rect(c, x - 100 + k * 80, 720 - h + 30, x - 70 + k * 80, 720 - h + 70, '#8A5A3A', 3, r=12)
+    if crows: crow_flock(c, t, n=8, y0=60, y1=360, seed=11, s=.32)
+    rect(c, 0, 640, 1920, 720, '#E2B77E', 5)                   # parapet
+    for x in range(30, 1920, 110): rect(c, x, 655, x + 70, 705, '#C8955A', 3, r=6)
+    if neem:
+        rect(c, 1700, 300, 1750, 660, '#7A5A3A', 4)
+        for (cx, cy, r) in ((1640, 300, 130), (1800, 280, 140), (1720, 200, 140)): circ(c, cx, cy, r, '#5E8B3D', 5)
+    rect(c, 0, 715, 1920, 1080, '#D9B98A', 0)
+    c.drawLine(0, 718, 1920, 718, ink(4))
+    for k in range(6): c.drawLine(0, 790 + k * 55, 1920, 790 + k * 55, ink(2, '#B8925E', 90))
+
+def takhti(c, x, y, s=1.0, l1=1.0, l2=0.0, t=0.0):
+    """wooden board on a stand (for 'लकीर छोटी करो'): l1 = the emperor's line (0..1 drawn), l2 = Birbal's longer line below.
+    x,y = feet of the stand"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    for d in (-1, 1): c.drawLine(d * 150, 0, d * 110, -260, ink(12, '#6A4220'))
+    rect(c, -260, -520, 260, -230, '#7A5232', 6, r=14); rect(c, -238, -498, 238, -252, '#2E4A3A', 3, r=8)
+    if l1 > 0: c.drawLine(-110, -420, -110 + 220 * l1, -420, ink(10, '#F7F4EC'))
+    if l2 > 0: c.drawLine(-200, -320, -200 + 400 * l2, -320, ink(10, '#F2C84A'))
+    c.restore()
