@@ -5,15 +5,34 @@ You run unattended in a fresh cloud session every morning for Ravindar's **Hindi
 Time budget: about 2.5 hours in total. The render itself takes ~40 minutes for 10 minutes of film.
 
 ## ★ CURRENT MODE (owner's decision, 2026-12-15) — read this first, it overrides the rest
-**Every day: one fully-CARTOON Hindi CLASSIC kahani for kids (long video) + one YouTube Short. No history videos, and NO more self-invented
-"लालची ___ वाला / गाँव में ___ / जादुई ___" stories — the owner found them boring (2026-12-15: "ye bhut boring stories h").**
+**Every day: one fully-CARTOON Hindi kahani for kids (long video) + one YouTube Short. No history videos, and NO more
+"लालची ___ वाला / गाँव में ___" village-comedy stories — the owner found them boring (2026-12-15: "ye bhut boring stories h").
+The only invented stories allowed are the परी / जादुई fairy tales of series 5 (owner 2026-12-17: "Mujhe fairy tales typ ki story chahiye").**
 
-1. **Topic = a well-known classic Indian tale. Rotate the 4 series, one per day, in this order (continue from the last KAHANI line in done.txt):**
+1. **Topic: rotate the 5 series, one per day, in this order (continue from the last KAHANI line in done.txt):**
+   **पंचतंत्र → अकबर-बीरबल → परी / जादुई कहानी → विक्रम-बेताल → राजा-महाराजा → पंचतंत्र …**
+   (Owner 2026-12-17 added series 5 and the first fairy tale comes right after अकबर-बीरबल, i.e. on 2026-12-18. From then on just keep this order.)
    1. **पंचतंत्र / जंगल की कहानी (animals)** — बंदर और मगरमच्छ done 2026-12-16 (animals now in cartoon.py: `monkey()`, `magar()`, `nadi()`, `jamun_tree()`, `bargad()`; see that episode). Then: बातूनी कछुआ और दो हंस · खरगोश और शेर (कुएँ वाली) · नीला सियार ·
       बगुला और केकड़ा · बंदर और कील (लकड़ी का खूँटा) · प्यासा कौआ · हाथी और चूहे · शेर, ऊँट, सियार और कौआ · चतुर लोमड़ी / सियार · मूर्ख गधा · then other पंचतंत्र / हितोपदेश / जातक animal tales.
    2. **अकबर-बीरबल** — next किस्सा from the list in section 2b (बीरबल की खिचड़ी is done): कौवों की गिनती · हथेली पर बाल क्यों नहीं · बैंगन की तारीफ़ · लकीर छोटी करो · जादुई छड़ी · कुएँ का पानी किसका · …
    3. **विक्रम-बेताल** — बैताल पच्चीसी in order (video 1 = the frame story + tale 1), always ending on Betaal's question and Vikram's answer; tell old adult parts in a family-friendly way.
    4. **राजा-महाराजा** — तेनालीराम और राजा कृष्णदेवराय के किस्से · सिंहासन बत्तीसी (राजा भोज / विक्रमादित्य) · राजा और चतुर मंत्री · जातक/लोककथाओं के राजा वाले किस्से (e.g. राजा और बंदर, सोने का हंस).
+   5. **परी / जादुई कहानी (Hindi fairy tale, "Hindi Kahaniya" style)** — owner's choice 2026-12-17 ("Hindi kahaniyan typ"). A NEW invented magic tale each time, the kind
+      that tops the big Hindi story channels: vidIQ `@hindikahaniyan` (11.4M subs, 4.61B views, Dec 7 2026) top videos "Jadui Baas Ka Ghar" 16.34M,
+      "सोने का जादुई पेड़ | Magical Tree" 9.17M, "4 Garib Betiya | Garib Vs Amir Hindi Fairy Tales" 8.35M, "Jadui Do Raste" 5.43M.
+      - **It must feel like a pari-katha, not a village comedy:** a kind poor hero (often a girl/boy/old woman), a real fairy (परी) or magic being
+        (जादुई पेड़, बोलने वाला पंछी, जादुई घर/दरवाज़ा/रास्ता, चाँद की परी, बादलों का महल), a magic test of goodness, a wonder (a hut turns into a palace,
+        a golden tree, a flying carpet/chariot), a greedy or proud rival who copies the hero and gets a funny (never cruel) comeuppance, a big happy ending and a सीख.
+        Lots of colour, sparkle and wonder; dialogue; a little suspense. Not scary.
+      - Idea pool (pick a new one, never a theme already in done.txt — मटका, कढ़ाई, पतंग, ऊन, पेड़ of the 12-0x originals are used):
+        जादुई बाँस का घर · बादलों वाली परी · सोने के सेब का पेड़ · जादुई दो रास्ते · चाँद पर दादी की झोपड़ी · बोलने वाला तोता और परी रानी ·
+        जादुई दर्पण · परी का बटुआ · बर्फ़ की परी (winter) · तारों की सीढ़ी · जादुई जूतियाँ · सात रंग का पंछी · then your own in the same style.
+        You may also retell a classic fairy tale desi-style (सिंड्रेला → "गरीब की बेटी और परी", सोने का हंस, लालपरी, अलादीन) if it fits; then say so honestly.
+      - Look: new `pari()` fairy in `tools/cartoon.py` (wings, wand with sparkles, crown, glow, floating; `talk=`) plus sets like `pari_lok` (clouds, rainbow, palace)
+        and magic props (sparkle burst, transformation glow). Build them on the first fairy day and commit them. Reuse village/hut sets for the "before".
+      - Title style: "<कहानी का नाम> | Hindi Kahani | Jadui Kahaniya | Hindi Fairy Tales | Cartoon". Source line: "ये किस्सा-कोठरी की अपनी परी कथा है."
+      - Short on fairy days: its own quick परी/जादुई mini-tale (same fairy, a wish + twist + happy ending), ending with the pull line to the video.
+      - done.txt line: `YYYY-MM-DD | KAHANI | परी कथा: <कहानी> | type: fairy | <title> | SHORT: <short title>`.
    - Tell the classic story faithfully (its real plot and characters, told in your own words with lots of dialogue and comedy). Say its source honestly in 1 line
      ("ये कहानी पंचतंत्र से है…", "अकबर-बीरबल के किस्से लोककथाएँ हैं…"). Never copy another channel's script or title wording. Never repeat a tale in done.txt.
    - Still check demand on vidIQ (e.g. `@hindikahaniyan`, `@mahacartoontv`, Moral Stories in Hindi) for the series you're doing today, and write the real numbers in notes.txt and the delivery message. Never invent numbers.
