@@ -1,0 +1,29 @@
+2026-12-18 (Fri) — unattended run decisions
+- CURRENT MODE rotation: last KAHANI = अकबर-बीरबल (2026-12-17) → today परी / जादुई कहानी (first fairy-tale day, as DAILY_RUN.md says).
+  queue/ has nothing new (2026-12-02_shivaji-agra is already in done.txt). Next run: विक्रम-बेताल, video 1 (frame story + tale 1).
+- Story: "बर्फ़ की परी" — our own invented winter fairy tale from the idea pool (बर्फ़ की परी), new theme (no मटका/कढ़ाई/पतंग/ऊन/पेड़).
+  Poor girl मुनिया (lives with दादी) wraps a shivering white bird in her only red shawl and shares half her roti; at midnight the bird turns into
+  बर्फ़ की परी (the test of a warm heart); the hut becomes a sparkling ice palace that is warm inside; a flying snowflake-palki trip to परीलोक;
+  a glowing snowflake gift that shines when she helps someone. Proud रत्ना सेठानी (who refused wood) cages a white bird to demand a gold palace →
+  "जिसका दिल ठंडा, उसका घर भी ठंडा": her haveli freezes (gold necklace → ice beads, laddoos → snowballs, an icicle on her nose, a sneeze and a
+  thump on the ice) — funny, not cruel. She comes shivering to Muniya, who welcomes her with a quilt and kheer; she says sorry, the fairy melts the
+  haveli back, and she shares wood, blankets and kheer with the village. सीख: सच्ची गर्मी दयालु दिल में होती है; जो बाँटता है, जादू उसी के घर आता है.
+  Source line said honestly: "ये कहानी किस्सा-कोठरी की अपनी परी कथा है." Not a village-comedy (no "लालची ___ वाला / गाँव में ___").
+- Demand (sources.md): vidIQ Hindi Fairy Tales 12.3M subs, 5.36B views, +18.6M views in Nov 2026 (as of Dec 8, 2026); top fairy/princess videos
+  21.41M ("अमीर माँ और गरीब माँ"), 13.78M ("अमीर राजकुमारी और ग़रीब राजकुमारी"). vidIQ's @hindikahaniyan page could not be fetched today
+  (permission timeout), so its Dec 7 numbers in DAILY_RUN.md were not re-checked.
+- Script 1,037 words, 6 chapters → voice 7:38 + 12 s end-screen tail ≈ 7:50 (inside 7–9 min).
+- New in tools/cartoon.py (committed): pari() fairy (see-through flapping wings, snowflake tiara, wand with sparkling star, glow, floats; talk=),
+  PARI_BARF / PARI_PINK / PARI_GOLD, MUNIYA (+_NOSHAWL, _NEW), RATNA (+_KIND), SNOW_GOLU; sets barf_gaon (snowy mountain village, day/eve/night,
+  hut or ice palace, optional frozen haveli), jhopdi_andar, mahal_andar, pari_lok (rainbow, cloud palace, little fairies), haveli_andar(frozen=);
+  props/effects snow_hut, barf_mahal, udti_palki (flying snowflake sled, back/front layers), magic_burst, twinkle, sparkles_around, snowflake,
+  snowfall, pine, icicles, frozen_overlay, kheer_katora, jhula, rainbow, cloud_palace, tara_mithai, him_locket, pinjra (golden cage),
+  nose_icicle, barf_haar, barf_gola, snowman (melt/cry/alive/magic cap), drips, chhata (umbrella), sooraj (smiling sun);
+  chidiya() got white= and wrap= (bird wrapped in a shawl).
+- Short = separate fairy mini-tale "पिघलता स्नोमैन" with the same snow fairy: hook "स्नोमैन रो क्यों रहा था?", the sun melts Golu's snowman,
+  umbrella doesn't help, Golu calls the fairy, she offers one wish (toys, sweets…) and he asks only to save his friend → magic cap, the snowman
+  never melts. सीख: दोस्त के लिए माँगा वरदान सबसे बड़ा होता है. Last line "बर्फ़ की परी की पूरी कहानी देखो, नीचे लिंक पर! किस्सा-कोठरी."
+  over the end card (thumbnail.jpg). First draft was 41.1 s → cut 7 words → 37.6 s voice at speed 1.17.
+- Instagram safe: Short characters' feet on GS (830) within cx ± 280; pops moved below the subtitles; stills checked with the 420..1500 square.
+- Thumbnails: thumbnail.jpg (1280x720: amazed Muniya holding the white bird, the snow fairy with wand, ice palace at night, "बर्फ़ की परी" / "जादुई महल!");
+  short_thumbnail.jpg (1080x1920: crying melting snowman under a smiling sun + the fairy, "स्नोमैन रो रहा है!" / "परी बचाएगी?").

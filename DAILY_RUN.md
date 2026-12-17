@@ -28,6 +28,7 @@ The only invented stories allowed are the परी / जादुई fairy tale
         जादुई बाँस का घर · बादलों वाली परी · सोने के सेब का पेड़ · जादुई दो रास्ते · चाँद पर दादी की झोपड़ी · बोलने वाला तोता और परी रानी ·
         जादुई दर्पण · परी का बटुआ · बर्फ़ की परी (winter) · तारों की सीढ़ी · जादुई जूतियाँ · सात रंग का पंछी · then your own in the same style.
         You may also retell a classic fairy tale desi-style (सिंड्रेला → "गरीब की बेटी और परी", सोने का हंस, लालपरी, अलादीन) if it fits; then say so honestly.
+      - बर्फ़ की परी done 2026-12-18 (pari(), PARI_BARF/PINK/GOLD, barf_gaon, barf_mahal, pari_lok, udti_palki, magic_burst, snowman… now in cartoon.py; see that episode).
       - Look: new `pari()` fairy in `tools/cartoon.py` (wings, wand with sparkles, crown, glow, floating; `talk=`) plus sets like `pari_lok` (clouds, rainbow, palace)
         and magic props (sparkle burst, transformation glow). Build them on the first fairy day and commit them. Reuse village/hut sets for the "before".
       - Title style: "<कहानी का नाम> | Hindi Kahani | Jadui Kahaniya | Hindi Fairy Tales | Cartoon". Source line: "ये किस्सा-कोठरी की अपनी परी कथा है."

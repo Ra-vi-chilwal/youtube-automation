@@ -2061,13 +2061,14 @@ def knitting(c, x, y, s, t, col='#D94F4A', fast=0.0, piece=1.0):
     """needles in front of an actor drawn with arms=('hold','hold'); x,y = actor feet"""
     salaiyan(c, x, y - 220 * s, s * .9, t, col, fast, piece)
 
-def chidiya(c, x, y, s=1.0, t=0.0, gold=False, cap=False, shiver=False, fly=False, face=1, talk=False, glow=False):
+def chidiya(c, x, y, s=1.0, t=0.0, gold=False, cap=False, shiver=False, fly=False, face=1, talk=False, glow=False, white=False, wrap=None):
     """a little round sparrow; x,y = feet. face=1 looks right, -1 left. cap = red knitted cap + muffler"""
     if shiver: x += 2.5 * math.sin(t * 50)
     if fly: y -= 10 * math.sin(t * 8)
     if glow or gold: c.drawCircle(x, y - 45 * s, 90 * s, fp('#FFE08A', 120 if glow else 60, blur=30 * s))
     c.save(); c.translate(x, y); c.scale(s * face, s)
     body = '#F2C84A' if gold else '#A8784A'; belly = '#FFF0B0' if gold else '#E8D4B0'; wing = '#E0A020' if gold else '#7A5432'
+    if white: body, belly, wing = '#F2F7FC', '#FFFFFF', '#BCD2E6'      # बर्फ़ की परी in disguise (2026-12-18)
     c.drawLine(-10, -8, -14, 0, ink(4, '#D98A2A')); c.drawLine(10, -8, 12, 0, ink(4, '#D98A2A'))
     tl = skia.Path(); tl.moveTo(-40, -40); tl.lineTo(-78, -58); tl.lineTo(-72, -32); tl.close(); shape(c, tl, wing, 3)
     oval(c, -46, -85, 46, -5, body, 4)
@@ -2081,6 +2082,9 @@ def chidiya(c, x, y, s=1.0, t=0.0, gold=False, cap=False, shiver=False, fly=Fals
         p = skia.Path(); p.moveTo(2, -82); p.cubicTo(6, -112, 40, -112, 44, -84); p.close(); shape(c, p, '#D94F4A', 3)
         circ(c, 22, -106, 7, '#FFFFFF', 2)
         rect(c, 2, -56, 44, -46, '#D94F4A', 2, r=4); rect(c, 4, -50, 16, -26, '#D94F4A', 2, r=3)
+    if wrap:     # wrapped in a little shawl (only the head pokes out)
+        sw = skia.Path(); sw.moveTo(-52, -20); sw.cubicTo(-60, -80, 10, -66, 50, -54); sw.lineTo(48, -6); sw.quadTo(0, 6, -52, -20); sw.close(); shape(c, sw, wrap, 3.5)
+        for k in range(4): c.drawLine(-40 + k * 24, -4 + k * 2, -44 + k * 24, 10 + k * 2, ink(2.5, wrap))
     c.restore()
     if gold:
         for k in range(4):
@@ -2931,3 +2935,371 @@ def takhti(c, x, y, s=1.0, l1=1.0, l2=0.0, t=0.0):
     if l1 > 0: c.drawLine(-110, -420, -110 + 220 * l1, -420, ink(10, '#F7F4EC'))
     if l2 > 0: c.drawLine(-200, -320, -200 + 400 * l2, -320, ink(10, '#F2C84A'))
     c.restore()
+
+
+# ---------------------------------------------------------------- बर्फ़ की परी (2026-12-18, first परी/जादुई day): fairy, snow village, ice palace, परीलोक, snowman
+MUNIYA = dict(GIRL, **_c('#D94F4A'), jama='#E8D8B8', patches=True)          # poor girl in her old red shawl
+MUNIYA_NOSHAWL = dict(GIRL, **_c('#B8A27E'), jama='#E8D8B8', patches=True)  # after she gave the shawl to the bird
+MUNIYA_NEW = dict(GIRL, **_c('#3A9AD8'), jama='#9AD4F0')                     # after the magic
+RATNA = dict(SETHANI, **_c('#B3262A'), jama='#D94F6A', hat_col='#F2C84A', fat=True)   # proud rich sethani
+RATNA_KIND = dict(RATNA, **_c('#E8902A'), jama='#F2B860')
+PARI_BARF = dict(GIRL, **_c('#8ACCF0'), jama='#DDF2FC', sash='#5AB4E8', hair_col='#3A2418', bindi=False)
+PARI_PINK = dict(GIRL, **_c('#F28AC8'), jama='#FCD8EE', sash='#E05AA8', bindi=False)
+PARI_GOLD = dict(GIRL, **_c('#F2C84A'), jama='#FFF2C0', sash='#E8A020', bindi=False)
+SNOW_GOLU = dict(BOY, **_c('#2AA8A0'), dhoti=None, pants='#2A4A7A')
+
+def twinkle(c, x, y, r, col='#FFFFFF', a=255):
+    """4-point sparkle star"""
+    p = skia.Path(); p.moveTo(x, y - r); p.quadTo(x, y, x + r, y); p.quadTo(x, y, x, y + r); p.quadTo(x, y, x - r, y); p.quadTo(x, y, x, y - r); p.close()
+    c.drawPath(p, fp(col, a))
+
+def sparkles_around(c, t, x, y, rx=160, ry=120, n=7, col='#FFFFFF', size=14, seed=1):
+    r = random.Random(seed)
+    for k in range(n):
+        ph = r.uniform(0, 6.28); sp = r.uniform(1.5, 3.2)
+        a = (math.sin(t * sp + ph) + 1) / 2
+        twinkle(c, x + rx * math.cos(ph + t * .5), y + ry * math.sin(ph * 1.7 + t * .4), size * (.4 + .8 * a), col, 120 + 135 * a)
+
+def snowflake(c, x, y, r, col='#FFFFFF', w=4.0, rot=0.0, glow=0, a=255):
+    if glow: c.drawCircle(x, y, r * 1.8, fp('#BFEFFF', glow, blur=r * .7))
+    c.save(); c.translate(x, y); c.rotate(rot)
+    for k in range(6):
+        c.save(); c.rotate(k * 60)
+        c.drawLine(0, 0, 0, -r, ink(w, col, a))
+        for f in (.45, .72): c.drawLine(0, -r * f, -r * .22, -r * (f + .18), ink(w * .8, col, a)); c.drawLine(0, -r * f, r * .22, -r * (f + .18), ink(w * .8, col, a))
+        c.restore()
+    c.drawCircle(0, 0, w * 1.4, fp(col, a)); c.restore()
+
+def snowfall(c, t, n=90, a=230, seed=11, speed=70, y0=-40, y1=1120, big=1.0):
+    r = random.Random(seed)
+    for k in range(n):
+        x0, ph, sz = r.uniform(-40, 1960), r.uniform(0, 1), r.uniform(3, 8) * big
+        y = y0 + ((ph * (y1 - y0) + t * speed * (sz / 5)) % (y1 - y0))
+        c.drawCircle(x0 + 24 * math.sin(t * .8 + k), y, sz, fp('#FFFFFF', a))
+
+def pari(c, x, y, s, t, spec=None, talk=False, face=0.0, eyes='dot', mouth=None, arms=('down', 'gesture'), hover=True,
+         glow=True, wand=True, wing_col='#D6F2FF', crown_col='#EAF6FF', a=1.0, **kw):
+    """a fairy (परी): floating girl with see-through wings, snowflake tiara, wand with a sparkling star.
+    x,y = where her feet would be on the ground; she floats ~50 px above it."""
+    spec = spec or PARI_BARF
+    fl = (50 + 16 * math.sin(t * 1.9)) * s if hover else 0
+    yy = y - fl
+    if glow: c.drawCircle(x, yy - 330 * s, 360 * s, fp('#CFF4FF', 110, blur=70 * s))
+    # wings (behind), gentle flap
+    fa = 1 + .08 * math.sin(t * 7)
+    for side in (-1, 1):
+        c.save(); c.translate(x + side * 30 * s, yy + (BODY_TOP + 70) * s); c.scale(side * s * fa, s)
+        w1 = skia.Path(); w1.moveTo(0, 0); w1.cubicTo(120, -260, 330, -230, 260, -60); w1.cubicTo(220, 20, 90, 20, 0, 0); w1.close()
+        w2 = skia.Path(); w2.moveTo(0, 20); w2.cubicTo(200, 40, 230, 200, 130, 220); w2.cubicTo(60, 220, 20, 120, 0, 20); w2.close()
+        for wp in (w1, w2):
+            c.drawPath(wp, fp(wing_col, 170 * a)); c.drawPath(wp, ink(4, '#7AB8D8', 220 * a))
+        c.drawLine(20, -10, 200, -150, ink(2.5, '#FFFFFF', 200)); c.drawLine(20, 30, 150, 160, ink(2.5, '#FFFFFF', 200))
+        c.restore()
+    actor(c, x, yy, s, spec, t, talk=talk, face=face, eyes=eyes, mouth=mouth, arms=arms, bob=0, **kw)
+    # snowflake tiara
+    hx_, hy_ = _head_xy(x, yy, s); hx_ += face * 6 * s
+    tp = skia.Path(); tp.moveTo(hx_ - 70 * s, hy_ - 78 * s)
+    for k, (dx, dy) in enumerate(((-50, -120), (-28, -92), (0, -140), (28, -92), (50, -120), (70, -78))): tp.lineTo(hx_ + dx * s, hy_ + dy * s)
+    tp.quadTo(hx_, hy_ - 100 * s, hx_ - 70 * s, hy_ - 78 * s); tp.close(); shape(c, tp, crown_col, 3.5)
+    snowflake(c, hx_, hy_ - 150 * s, 20 * s, '#9ADCFF', 3.5 * s + 1, rot=t * 20)
+    # wand in the right hand
+    if wand:
+        a_ = arms[1]
+        if isinstance(a_, str):
+            from core import ARM
+            hxw, hyw = ARM[a_][1]; hxw = -hxw
+        else:
+            hxw, hyw = 152, -352
+        wx, wy = x + hxw * s, yy + hyw * s
+        tx_, ty_ = wx + 70 * s, wy - 150 * s
+        c.drawLine(wx, wy, tx_, ty_, ink(9 * s + 2, '#F2F0FA')); c.drawLine(wx, wy, tx_, ty_, ink(3 * s + 1, '#8AA8C8'))
+        c.drawCircle(tx_, ty_, 60 * s, fp('#FFF6B0', 150 + 80 * math.sin(t * 6), blur=22 * s))
+        st = skia.Path()
+        for j in range(10):
+            rr = (44 if j % 2 == 0 else 18) * s; aa = j * math.pi / 5 - math.pi / 2 + t * .8
+            (st.moveTo if j == 0 else st.lineTo)(tx_ + rr * math.cos(aa), ty_ + rr * math.sin(aa))
+        st.close(); shape(c, st, '#FFE45A', 3)
+        sparkles_around(c, t, tx_, ty_, 90 * s, 80 * s, n=5, col='#FFF8C8', size=14 * s + 4, seed=3)
+    sparkles_around(c, t, x, yy - 300 * s, 260 * s, 280 * s, n=9, col='#FFFFFF', size=12 * s + 4, seed=7)
+
+def magic_burst(c, t, t0, x, y, dur=1.6, r=600, col='#FFFFFF'):
+    """transformation flash: expanding glow + ring of sparkles + flying snowflakes"""
+    k = (t - t0) / dur
+    if not 0 <= k <= 1: return
+    a = math.sin(math.pi * k)
+    c.drawCircle(x, y, r * (.3 + .9 * k), fp('#E8FAFF', 230 * a, blur=80))
+    for j in range(14):
+        ang = j * 2 * math.pi / 14 + k * 2
+        twinkle(c, x + r * k * math.cos(ang), y + r * .7 * k * math.sin(ang), 34 * (1 - k * .5), col, 255 * a)
+        snowflake(c, x + r * .6 * k * math.cos(ang + .2), y + r * .5 * k * math.sin(ang + .2), 16, '#BFEFFF', 3, rot=k * 200, a=255 * a)
+
+def pine(c, x, y, s=1.0, snow=True):
+    c.save(); c.translate(x, y); c.scale(s, s)
+    rect(c, -18, -60, 18, 0, '#6A4A2A', 4)
+    for k, (w, yy) in enumerate(((150, -60), (120, -170), (88, -270))):
+        poly(c, [(-w, yy), (0, yy - 160), (w, yy)], '#2E7A5A', 4)
+        if snow: poly(c, [(-w * .55, yy - 70), (0, yy - 160), (w * .55, yy - 70), (w * .2, yy - 60), (0, yy - 80), (-w * .25, yy - 58)], '#FFFFFF', 3)
+    c.restore()
+
+def snow_hut(c, x, y, s=1.0, t=0.0, lit=True):
+    """Muniya's small broken hut, snow on the roof; x,y = bottom centre"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    rect(c, -220, -260, 220, 0, '#B8915E', 5)
+    for k in range(5): c.drawLine(-200 + k * 90, -250, -190 + k * 90, -10, ink(2, '#8A6A3A', 120))
+    poly(c, [(-270, -240), (0, -420), (270, -240)], '#8A6A3A', 5)
+    p = skia.Path(); p.moveTo(-280, -236); p.lineTo(0, -430); p.lineTo(280, -236); p.quadTo(200, -214, 150, -236); p.quadTo(60, -206, 0, -236); p.quadTo(-80, -210, -150, -234); p.quadTo(-220, -212, -280, -236); p.close()
+    shape(c, p, '#FFFFFF', 4)
+    rect(c, -50, -170, 50, 0, '#4A2E16', 4)
+    rect(c, 90, -190, 170, -110, '#FFD27A' if lit else '#2A3450', 4)
+    if lit: c.drawCircle(130, -150, 70, fp('#FFD27A', 70, blur=30))
+    rect(c, -190, -140, -120, -100, '#C8B89A', 3)     # a patch
+    oval(c, -260, -20, 260, 20, '#FFFFFF', 0)
+    c.restore()
+
+def barf_mahal(c, x, y, s=1.0, t=0.0, a=1.0):
+    """the ice palace (outside sparkling ice, warm yellow windows); x,y = bottom centre"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    c.drawCircle(0, -300, 520, fp('#CFF4FF', 120 * a, blur=80))
+    def tower(cx, w, h):
+        rect(c, cx - w, -h, cx + w, 0, '#D6F0FC', 5)
+        poly(c, [(cx - w - 20, -h), (cx, -h - w * 2.2), (cx + w + 20, -h)], '#9AD4F0', 5)
+        c.drawLine(cx - w * .5, -h + 20, cx - w * .5, -20, ink(4, '#FFFFFF', 200))
+        snowflake(c, cx, -h - w * 2.2 - 26, 22, '#FFFFFF', 4, rot=t * 30)
+    for cx, w, h in ((-330, 70, 420), (330, 70, 420), (-170, 90, 560), (170, 90, 560)): tower(cx, w, h)
+    tower(0, 120, 700)
+    rect(c, -400, -300, 400, 0, '#E4F6FE', 5)
+    for wx in (-300, -160, 160, 300):
+        w_ = skia.Path(); w_.moveTo(wx - 34, -120); w_.lineTo(wx - 34, -200); w_.quadTo(wx, -250, wx + 34, -200); w_.lineTo(wx + 34, -120); w_.close()
+        c.drawCircle(wx, -170, 60, fp('#FFD27A', 90, blur=26)); shape(c, w_, '#FFD27A', 4)
+    for wx, wy in ((-170, -440), (170, -440), (0, -560)): circ(c, wx, wy, 34, '#FFD27A', 4)
+    d = skia.Path(); d.moveTo(-70, 0); d.lineTo(-70, -150); d.quadTo(0, -230, 70, -150); d.lineTo(70, 0); d.close(); shape(c, d, '#7AB8E0', 5)
+    c.restore()
+    sparkles_around(c, t, x, y - 380 * s, 430 * s, 330 * s, n=14, col='#FFFFFF', size=18 * s + 4, seed=5)
+
+def barf_gaon(c, t=0.0, mode='day', home='hut', haveli_=True, frozen_haveli=False, snow=True, palace_k=1.0):
+    """snowy mountain village (हिमगाँव): mountains, pines, the sethani's haveli up on the right, Muniya's home bottom left.
+    home: 'hut' | 'palace' | None ;  mode: 'day' | 'eve' | 'night'"""
+    if mode == 'night': _grad(c, '#0E1838', '#3A4A7A', 0, 800); _stars(c, t); _moon(c, 1650, 140)
+    elif mode == 'eve': _grad(c, '#5A6AA8', '#F2B8A8', 0, 800)
+    else: _grad(c, '#8CCAF0', '#E8F6FC', 0, 800)
+    for (mx, mh, mw) in ((250, 470, 520), (800, 560, 620), (1450, 500, 560), (1900, 420, 480)):
+        poly(c, [(mx - mw, 760), (mx, 760 - mh), (mx + mw, 760)], '#A8B8D8' if mode != 'night' else '#4A5A88', 4)
+        poly(c, [(mx - mw * .33, 760 - mh * .67), (mx, 760 - mh), (mx + mw * .33, 760 - mh * .67), (mx + mw * .1, 760 - mh * .6), (mx - mw * .12, 760 - mh * .62)], '#FFFFFF', 3)
+    if haveli_:
+        haveli(c, 1520, 640, .42, t, lit=mode != 'day')
+        rect(c, 1520 - 180, 640 - 205, 1520 + 180, 640 - 190, '#FFFFFF', 0)
+        if frozen_haveli: icicles(c, 1520 - 175, 1520 + 175, 640 - 195, n=14, s=.5, t=t); c.drawCircle(1520, 540, 220, fp('#CFF4FF', 110, blur=40))
+    p = skia.Path(); p.moveTo(0, 700); p.quadTo(600, 640, 1100, 700); p.quadTo(1500, 750, 1920, 640); p.lineTo(1920, 1080); p.lineTo(0, 1080); p.close()
+    c.drawPath(p, fp('#EEF5FC' if mode != 'night' else '#C8D4EC')); c.drawPath(p, ink(4, INK, 120))
+    for px, ps in ((80, .8), (1180, .7), (1320, .9), (1830, .85)): pine(c, px, 760, ps)
+    if home == 'hut': snow_hut(c, 520, 800, .95, t, lit=mode != 'day')
+    elif home == 'palace': barf_mahal(c, 520, 820, .62 * palace_k + .01, t)
+    if mode == 'night': c.drawRect(skia.Rect(0, 0, 1920, 1080), fp('#101830', 50))
+    if snow: snowfall(c, t, n=70 if mode != 'day' else 40, a=220)
+
+def icicles(c, x0, x1, y, n=10, s=1.0, t=0.0):
+    r = random.Random(int(x0) + n)
+    for k in range(n):
+        x = x0 + (x1 - x0) * (k + .5) / n; L = r.uniform(40, 110) * s
+        poly(c, [(x - 14 * s, y), (x, y + L), (x + 14 * s, y)], '#D6F4FF', 2.5)
+        c.drawLine(x - 4 * s, y + 6, x - 2 * s, y + L * .6, ink(2, '#FFFFFF', 220))
+
+def frozen_overlay(c, t=0.0, a=1.0):
+    """everything in the shot looks frozen: icy tint, frost corners, icicles along the top"""
+    c.drawRect(skia.Rect(0, 0, 1920, 1080), fp('#BFE8FF', 80 * a))
+    for (fx, fy) in ((0, 0), (1920, 0), (0, 1080), (1920, 1080)): c.drawCircle(fx, fy, 380, fp('#FFFFFF', 150 * a, blur=90))
+    icicles(c, 0, 1920, 0, n=26, s=1.3, t=t)
+
+def jhopdi_andar(c, t=0.0, glow=0.0):
+    """inside Muniya's hut at night: lamp, a window with falling snow, a straw mat"""
+    hut_room_night(c, t)
+    c.save(); c.clipRect(skia.Rect(1243, 263, 1517, 477)); snowfall(c, t, n=30, a=230, seed=4, y0=240, y1=500); c.restore()
+    rect(c, 1225, 470, 1535, 492, '#FFFFFF', 3, r=8)
+    rect(c, 240, 960, 940, 1000, '#C8A86A', 3, r=6)
+    rect(c, 1700, 760, 1760, 780, '#8A5A2A', 2.5); c.drawCircle(1730, 740, 40, fp('#FFC85A', 140, blur=16)); oval(c, 1716, 722, 1744, 758, '#FFC85A', 2)   # little diya on a shelf, far from everyone
+    if glow > 0: c.drawRect(skia.Rect(0, 0, 1920, 1080), fp('#E8FAFF', 120 * glow))
+
+def kheer_katora(c, x, y, s=1.0, t=0.0, steam=True):
+    c.save(); c.translate(x, y); c.scale(s, s)
+    p = skia.Path(); p.moveTo(-70, -50); p.quadTo(-66, 10, 0, 12); p.quadTo(66, 10, 70, -50); p.close(); shape(c, p, '#C8C8D4', 4)
+    oval(c, -70, -62, 70, -38, '#FFF4DC', 4)
+    for k in range(4): circ(c, -40 + k * 26, -52 + (k % 2) * 6, 5, '#D8B060', 0.1)
+    if steam:
+        for k in range(3):
+            ph = (t * .7 + k * .33) % 1; xx = -30 + k * 30 + 8 * math.sin(t * 3 + k)
+            q = skia.Path(); q.moveTo(xx, -70 - ph * 80); q.quadTo(xx + 16, -90 - ph * 80, xx, -110 - ph * 80); c.drawPath(q, ink(4, '#FFFFFF', 200 * (1 - ph)))
+    c.restore()
+
+def jhula(c, x, y, s=1.0, t=0.0, swing=0.0):
+    """a pretty swing (hung from the top of the frame); x,y = seat centre"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    sw = 30 * math.sin(t * 1.6) * swing
+    for dx in (-110, 110): c.drawLine(dx * .8, -700, dx + sw, 0, ink(5, '#C9A227'))
+    rect(c, -140 + sw, -10, 140 + sw, 24, '#F2C84A', 4, r=10)
+    for k in range(5): circ(c, -100 + k * 50 + sw, -2, 9, ('#D94F4A', '#5AB4E8', '#F28AC8', '#4CB050', '#9A5AC8')[k], 2)
+    c.restore()
+
+def mahal_andar(c, t=0.0):
+    """inside the ice palace: icy walls but warm golden light, big window with snow, quilts"""
+    _grad(c, '#CFEAF8', '#F6E6C8', 0, 760)
+    for x in (120, 1800): rect(c, x - 50, 0, x + 50, 760, '#E4F6FE', 4); snowflake(c, x, 120, 28, '#9AD4F0', 4)
+    w = skia.Path(); w.moveTo(760, 560); w.lineTo(760, 260); w.quadTo(960, 80, 1160, 260); w.lineTo(1160, 560); w.close(); shape(c, w, '#1A2A58', 6)
+    c.save(); c.clipPath(w, doAntiAlias=True); _stars(c, t, n=12, y1=560); snowfall(c, t, n=24, seed=9, y0=100, y1=600); c.restore()
+    c.drawLine(960, 120, 960, 560, ink(6, '#9AD4F0')); c.drawLine(760, 380, 1160, 380, ink(6, '#9AD4F0'))
+    c.drawCircle(960, 500, 760, fp('#FFD27A', 70, blur=120))
+    rect(c, 0, 760, 1920, 1080, '#E8D2A8', 0)
+    for k in range(9): c.drawLine(k * 240, 760, k * 240 - 120, 1080, ink(2.5, '#C8A878', 160))
+    sparkles_around(c, t, 960, 300, 860, 230, n=12, col='#FFFFFF', size=14, seed=12)
+
+def udti_palki(c, x, y, s=1.0, t=0.0, layer='all'):
+    """flying snowflake-sled (palki). layer 'back' (seat + glow) / 'front' (the big front rim) / 'all'.
+    x,y = where riders' feet stand."""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    if layer in ('back', 'all'):
+        c.drawCircle(0, 0, 420, fp('#CFF4FF', 120, blur=70))
+        rect(c, -330, -200, -280, 0, '#9AD4F0', 4, r=16); rect(c, 280, -200, 330, 0, '#9AD4F0', 4, r=16)
+        rect(c, -330, -230, 330, -190, '#F28AC8', 4, r=20)
+    if layer in ('front', 'all'):
+        p = skia.Path(); p.moveTo(-380, -20); p.quadTo(0, -60, 380, -20); p.quadTo(420, 70, 330, 110); p.quadTo(0, 150, -330, 110); p.quadTo(-420, 70, -380, -20); p.close()
+        shape(c, p, '#E4F6FE', 5)
+        for k in range(5): snowflake(c, -240 + k * 120, 50, 26, '#7AB8E0', 4, rot=t * 40 + k * 10)
+        for k in range(8):   # sparkle trail behind
+            ph = (t * 1.3 + k / 8) % 1; twinkle(c, -420 - ph * 500, 60 + 40 * math.sin(k * 2), 22 * (1 - ph), '#FFF8C8', 255 * (1 - ph))
+    c.restore()
+
+def rainbow(c, x, y, r, a=230, w=34):
+    for k, col in enumerate(('#E8343A', '#F28A2A', '#F2C84A', '#4CB050', '#3A7EC8', '#5A4AB0', '#9A5AC8')):
+        p = skia.Path(); p.addArc(skia.Rect(x - r + k * w, y - r + k * w, x + r - k * w, y + r - k * w), 180, 180); c.drawPath(p, ink(w + 1, col, a))
+
+def cloud_palace(c, x, y, s=1.0, t=0.0):
+    c.save(); c.translate(x, y); c.scale(s, s)
+    for (cx, w, h, col) in ((-260, 70, 380, '#FCE4F4'), (260, 70, 380, '#FCE4F4'), (-120, 90, 520, '#FFF4FC'), (120, 90, 520, '#FFF4FC'), (0, 110, 660, '#FFFFFF')):
+        rect(c, cx - w, -h, cx + w, 0, col, 5, r=30)
+        p = skia.Path(); p.moveTo(cx - w - 10, -h + 20); p.cubicTo(cx - w, -h - w * 1.6, cx + w, -h - w * 1.6, cx + w + 10, -h + 20); p.close(); shape(c, p, '#F2A0D0', 5)
+        twinkle(c, cx, -h - w * 1.3, 18, '#FFE45A')
+        circ(c, cx, -h * .55, 26, '#FFD27A', 4)
+    d = skia.Path(); d.moveTo(-60, 0); d.lineTo(-60, -130); d.quadTo(0, -200, 60, -130); d.lineTo(60, 0); d.close(); shape(c, d, '#E05AA8', 5)
+    c.restore()
+
+def pari_lok(c, t=0.0, fairies=True):
+    """fairyland above the clouds: pink-violet sky, rainbow, cloud palace, little dancing fairies"""
+    _grad(c, '#B8A0F0', '#FCE0F0', 0, 900)
+    r = random.Random(5)
+    for k in range(30): twinkle(c, r.uniform(0, 1920), r.uniform(20, 500), r.uniform(6, 14), '#FFFFFF', 140 + 100 * math.sin(t * 2 + k))
+    rainbow(c, 960, 860, 820, a=200)
+    cloud_palace(c, 960, 700, .9, t)
+    for (cx, cy, cs) in ((200, 760, 2.2), (620, 800, 1.8), (1300, 800, 1.9), (1760, 760, 2.3)): cloud(c, cx, cy, cs, '#FFFFFF', 245)
+    rect(c, 0, 800, 1920, 1080, '#FFFFFF', 0)
+    for k in range(10): cloud(c, k * 220 - 40, 830 + 40 * (k % 2), 1.3, '#FFFFFF', 255)
+    if fairies:
+        for k, (fx, fy, sp_) in enumerate(((300, 520, PARI_PINK), (1640, 500, PARI_GOLD), (520, 380, PARI_GOLD), (1420, 360, PARI_PINK))):
+            pari(c, fx + 30 * math.sin(t * 1.3 + k), fy + 20 * math.cos(t * 1.7 + k), .3, t + k, spec=sp_, face=.3 * (1 if fx < 960 else -1),
+                 arms=(('hat', 'gesture', .5 + .5 * math.sin(t * 4 + k)), 'gesture'), mouth='smile', wing_col='#FFE6F6')
+
+def tara_mithai(c, x, y, s=1.0):
+    """a plate of star-shaped sweets"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    oval(c, -110, -20, 110, 20, '#E8E8F0', 4)
+    for k, (dx, dy) in enumerate(((-60, -20), (0, -30), (60, -20), (-30, -50), (30, -50))):
+        st = skia.Path()
+        for j in range(10):
+            rr = 26 if j % 2 == 0 else 11; aa = j * math.pi / 5 - math.pi / 2
+            (st.moveTo if j == 0 else st.lineTo)(dx + rr * math.cos(aa), dy + rr * math.sin(aa))
+        st.close(); shape(c, st, ('#FFE45A', '#F28AC8', '#9AD4F0', '#FFB45A', '#B8F0A0')[k], 2.5)
+    c.restore()
+
+def him_locket(c, x, y, s=1.0, t=0.0, glow=0.5):
+    """Muniya's glowing snowflake gift"""
+    if glow: c.drawCircle(x, y, 70 * s * (1 + glow), fp('#BFEFFF', 120 + 120 * glow, blur=30 * s))
+    snowflake(c, x, y, 34 * s, '#FFFFFF', 5 * s, rot=t * 25); snowflake(c, x, y, 34 * s, '#7AC8F0', 2.2 * s, rot=t * 25)
+
+def pinjra(c, x, y, s=1.0, t=0.0, bird=True, glow=False):
+    """a golden bird-cage hanging/standing, x,y = bottom centre"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    oval(c, -110, -16, 110, 16, '#C9A227', 4)
+    p = skia.Path(); p.moveTo(-100, 0); p.lineTo(-100, -200); p.cubicTo(-100, -330, 100, -330, 100, -200); p.lineTo(100, 0)
+    c.restore()
+    if bird: chidiya(c, x, y - 10 * s, .9 * s, t, white=True, shiver=True, glow=glow)
+    c.save(); c.translate(x, y); c.scale(s, s)
+    for k in range(7):
+        xx = -100 + k * 33.3; top = -200 - 95 * math.sin(math.pi * k / 6)
+        c.drawLine(xx, 0, xx, top, ink(5, '#C9A227')); c.drawLine(xx, 0, xx, top, ink(1.5, '#FFF2A0'))
+    c.drawPath(p, ink(6, '#A8841A')); circ(c, 0, -300, 14, '#F2C84A', 3); c.drawLine(0, -314, 0, -360, ink(5, '#A8841A'))
+    c.restore()
+
+def nose_icicle(c, x, y, s, face=0.0, L=70):
+    """a funny icicle hanging from the nose of an actor standing at x,y"""
+    hx_, hy_ = _head_xy(x, y, s); nx = hx_ + face * 40 * s
+    poly(c, [(nx - 10 * s, hy_ + 6 * s), (nx, hy_ + (6 + L) * s), (nx + 10 * s, hy_ + 6 * s)], '#D6F4FF', 2.5)
+
+def barf_haar(c, x, y, s):
+    """the gold necklace turned into an ice necklace (around the neck of an actor at x,y)"""
+    for k in range(9):
+        a = math.pi * (.15 + .7 * k / 8); bx, by = x + 64 * math.cos(a) * s, y + (BODY_TOP + 40 + 50 * math.sin(a)) * s
+        circ(c, bx, by, 8 * s, '#BFEFFF', 2); poly(c, [(bx - 5 * s, by + 6 * s), (bx, by + 18 * s), (bx + 5 * s, by + 6 * s)], '#D6F4FF', 1.5)
+
+def barf_gola(c, x, y, s=1.0): circ(c, x, y, 26 * s, '#FFFFFF', 3); c.drawCircle(x - 8 * s, y - 8 * s, 6 * s, fp('#DDEEFF'))
+
+def haveli_andar(c, t=0.0, frozen=0.0):
+    """the sethani's rich room; frozen=1 -> everything iced over"""
+    house_inside(c, t, rich=True)
+    if frozen > 0: frozen_overlay(c, t, frozen)
+
+def snowman(c, x, y, s=1.0, t=0.0, melt=0.0, talk=False, cry=False, alive=False, face=0.0, cap='#D94F4A', magic=False, eyes='dot'):
+    """a snowman, x,y = ground. melt 0..1 squashes him into a puddle; alive waves arms; magic = glowing cap"""
+    m = max(0.0, min(1.0, melt))
+    c.save(); c.translate(x, y); c.scale(s, s)
+    if m > 0: oval(c, -150 - 120 * m, -20, 150 + 120 * m, 20, '#BFE4F8', 3)
+    c.scale(1 + .35 * m, 1 - .45 * m)
+    hop = abs(math.sin(t * 5)) * 14 if alive else 0
+    c.translate(0, -hop)
+    circ(c, 0, -110, 120, '#FFFFFF', 5); circ(c, 0, -300, 92, '#FFFFFF', 5)
+    for k in range(3): circ(c, 0, -250 - k * 40, 10, '#2A1D12', 0.1)
+    # arms (sticks)
+    wv = 30 * math.sin(t * 8) if alive else 0
+    c.drawLine(-80, -310, -200, -380 - wv, ink(7, '#6A4A2A')); c.drawLine(-170, -365 - wv, -200, -330 - wv, ink(5, '#6A4A2A'))
+    c.drawLine(80, -310, 200, -380 + wv, ink(7, '#6A4A2A')); c.drawLine(170, -365 + wv, 205, -410 + wv, ink(5, '#6A4A2A'))
+    circ(c, face * 20, -460, 78, '#FFFFFF', 5)
+    for ex in (-26, 26):
+        if eyes == 'closed': c.drawLine(face * 24 + ex - 12, -480, face * 24 + ex + 12, -480, ink(6))
+        else: circ(c, face * 24 + ex, -482, 11, '#1E1610', 0.1)
+    poly(c, [(face * 30, -462), (face * 30 + 70 + face * 20, -450), (face * 30, -440)], '#F28A2A', 3)   # carrot nose
+    mo = skia.Path()
+    if talk and int(t * 9) % 2: mo.addOval(skia.Rect(face * 24 - 18, -428, face * 24 + 18, -404)); shape(c, mo, '#5A2A2A', 3)
+    elif cry: mo.moveTo(face * 24 - 24, -410); mo.quadTo(face * 24, -432, face * 24 + 24, -410); c.drawPath(mo, ink(5))
+    else: mo.moveTo(face * 24 - 26, -426); mo.quadTo(face * 24, -404, face * 24 + 26, -426); c.drawPath(mo, ink(5))
+    if cap:
+        if magic: c.drawCircle(face * 20, -540, 90, fp('#FFE45A', 150 + 60 * math.sin(t * 6), blur=30))
+        cp = skia.Path(); cp.moveTo(face * 20 - 70, -515); cp.cubicTo(face * 20 - 60, -610, face * 20 + 60, -610, face * 20 + 70, -515); cp.close()
+        shape(c, cp, '#F2C84A' if magic else cap, 4); circ(c, face * 20, -600, 18, '#FFFFFF', 3)
+        rect(c, face * 20 - 76, -530, face * 20 + 76, -505, '#5AB4E8' if magic else '#FFFFFF', 3.5, r=10)
+    if cry:
+        for ex in (-26, 26):
+            ph = (t * .9 + (ex > 0) * .5) % 1; circ(c, face * 24 + ex, -470 + 70 * ph, 9, '#8ED0F4', 2)
+    c.restore()
+    if magic: sparkles_around(c, t, x, y - 520 * s, 160 * s, 80 * s, n=6, col='#FFF8C8', size=14 * s + 4, seed=8)
+
+def drips(c, x, y, s, t, n=6):
+    for k in range(n):
+        ph = (t * 1.2 + k / n) % 1; dx = (-90 + 180 * k / max(1, n - 1)) * s
+        circ(c, x + dx, y - 200 * s + 180 * s * ph, 7 * s, '#9AD4F4', 2)
+
+def chhata(c, x, y, s=1.0, col='#E8343A', rot=0.0):
+    """an umbrella held at x,y (the handle end)"""
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
+    c.drawLine(0, 0, 0, -330, ink(7, '#4A3A2A'))
+    p = skia.Path(); p.moveTo(-230, -320); p.cubicTo(-210, -500, 210, -500, 230, -320)
+    for k in range(4): p.quadTo(170 - k * 115, -350, 115 - k * 115, -320)
+    p.close(); shape(c, p, col, 5)
+    for k in (-1, 1): c.drawLine(0, -450, k * 115, -322, ink(3, INK, 150))
+    q = skia.Path(); q.moveTo(0, 0); q.quadTo(0, 30, -26, 26); c.drawPath(q, ink(7, '#4A3A2A'))
+    c.restore()
+
+def sooraj(c, x, y, r=110, t=0.0, face=True):
+    c.drawCircle(x, y, r * 1.9, fp('#FFE08A', 120, blur=50))
+    for k in range(12):
+        a = k * math.pi / 6 + t * .3; c.drawLine(x + r * 1.15 * math.cos(a), y + r * 1.15 * math.sin(a), x + r * 1.55 * math.cos(a), y + r * 1.55 * math.sin(a), ink(9, '#F2A020'))
+    circ(c, x, y, r, '#FFD23A', 5)
+    if face:
+        for ex in (-34, 34): circ(c, x + ex, y - 16, 9, '#2A1D12', 0.1)
+        m = skia.Path(); m.moveTo(x - 36, y + 26); m.quadTo(x, y + 56, x + 36, y + 26); c.drawPath(m, ink(5))
