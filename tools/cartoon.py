@@ -85,6 +85,10 @@ def _headgear(c, x, y, s, spec, face=0.0, bob=0.0):
         cw = skia.Path(); cw.moveTo(-72, -R + 14); cw.lineTo(-78, -R - 40); cw.lineTo(-40, -R - 10); cw.lineTo(0, -R - 62)
         cw.lineTo(40, -R - 10); cw.lineTo(78, -R - 40); cw.lineTo(72, -R + 14); cw.close(); shape(c, cw, spec['crown'], 4)
         circ(c, 0, -R - 30, 12, '#B3262A', 3)
+    if spec.get('tiara'):       # small princess crown that keeps the hair (2026-12-19)
+        tc = spec['tiara']; ti = skia.Path(); ti.moveTo(-48, -R + 6); ti.lineTo(-54, -R - 26); ti.lineTo(-26, -R - 6); ti.lineTo(0, -R - 40)
+        ti.lineTo(26, -R - 6); ti.lineTo(54, -R - 26); ti.lineTo(48, -R + 6); ti.close(); shape(c, ti, tc, 3.6)
+        circ(c, 0, -R - 16, 8, '#D94F70', 2.4)
     if spec.get('topi'):        # white Gandhi-style cap (halwai, sarpanch)
         tp = skia.Path(); tp.moveTo(-R + 4, -34); tp.lineTo(-R + 14, -R - 22); tp.quadTo(0, -R - 6, R - 14, -R - 22); tp.lineTo(R - 4, -34)
         tp.quadTo(0, -54, -R + 4, -34); tp.close(); shape(c, tp, spec['topi'], 4.2); c.drawLine(-R + 12, -44, R - 12, -44, ink(3, INK, 120))
@@ -3303,3 +3307,183 @@ def sooraj(c, x, y, r=110, t=0.0, face=True):
     if face:
         for ex in (-34, 34): circ(c, x + ex, y - 16, 9, '#2A1D12', 0.1)
         m = skia.Path(); m.moveTo(x - 36, y + 26); m.quadTo(x, y + 56, x + 36, y + 26); c.drawPath(m, ink(5))
+
+
+# ---------------------------------------------------------------- विक्रम-बेताल (2026-12-19): yogi's ruby fruits, Betaal tree, lotus pond, Padmavati, sunar, wedding + 3 delicate queens (Short)
+YOGI = dict(SAGE, **_c('#C8502A'), dhoti='#D8602E')                              # योगी शांतिशील
+VAJRA = dict(skin=SKIN, skin_d=SKIN_D, **_c('#3A7EC8'), hair='slick', hair_col='#1E1610', crown='#F2C84A',
+             jama='#6AA8E8', sash='#F2C84A', pearls=True)                        # राजकुमार वज्रमुकुट
+BUDDHI = dict(skin=SKIN2, skin_d=SKIN2_D, **_c('#2E9A6A'), hair='slick', hair_col='#1E1610', pagdi='#F2C84A', pagdi_band='#D94F4A',
+              jama='#BDE6CC', sash='#D94F4A', tilak=True)                        # मंत्री-पुत्र बुद्धिशरीर
+BUDDHI_BABA = dict(SAGE, **_c('#E8902A'), dhoti='#F2A040')                       # बुद्धिशरीर in a baba disguise
+PADMA = dict(GIRL, **_c('#D94F70'), jama='#F7A0C4', sash='#F2C84A', tiara='#F2C84A', pearls=True)   # राजकुमारी पद्मावती
+SAKHI = dict(GIRL, **_c('#F2B23A'), jama='#F7D47A')
+SAKHI2 = dict(GIRL, **_c('#3A9AD8'), jama='#9AD4F0')
+DANTAVAT = dict(VIKRAM, **_c('#6A3A8E'), jama='#9A6AC0', beard=True, sword=False)   # राजा दंतवट
+DANTA_RANI = dict(QUEEN, **_c('#2E8A7A'), jama='#5AB8A4', hat_col='#F2C84A')
+MALIN = dict(DADI, **_c('#E8902A'), jama='#F2B060', sash='#3A8E6E', hat_col='#F7E2B8', glasses=False)   # मालिन अम्मा
+SUNAR = dict(SETH, **_c('#E8C04A'), pagdi='#3A7EC8', pagdi_band='#F2C84A', jama='#FFF0B8', sash='#3A7EC8')
+KHAZANCHI = dict(COURTIER2, **_c('#3A8E9E'), pagdi='#2A6E7E', jama='#D4ECF0', sash='#F2C84A')
+RANI1 = dict(QUEEN, **_c('#D94F70'), jama='#F28AB4', hat_col='#F2C84A')
+RANI2 = dict(QUEEN, **_c('#3A7EC8'), jama='#8AC0F0', hat_col='#E8F2FF')
+RANI3 = dict(QUEEN, **_c('#2E9A6A'), jama='#8AD4A8', hat_col='#F2E08A')
+RAJA3 = dict(VIKRAM, **_c('#C8602A'), jama='#E8904A', sword=False)
+
+def manik(c, x, y, s=1.0, t=0.0, glow=True):
+    """a shining red ruby (माणिक)"""
+    if glow: c.drawCircle(x, y, 70 * s, fp('#FF5A6A', 90 + 40 * math.sin(t * 5), blur=30 * s))
+    c.save(); c.translate(x, y); c.scale(s, s)
+    poly(c, [(-34, -10), (-18, -30), (18, -30), (34, -10), (0, 34)], '#D9203A', 3.4)
+    poly(c, [(-18, -30), (18, -30), (8, -10), (-8, -10)], '#FF6A7A', 2)
+    c.drawLine(-34, -10, 34, -10, ink(2.4)); c.drawLine(-8, -10, 0, 34, ink(2, INK, 120)); c.drawLine(8, -10, 0, 34, ink(2, INK, 120))
+    c.restore(); twinkle(c, x + 18 * s, y - 24 * s, 12 * s, '#FFFFFF', 160 + 90 * math.sin(t * 6))
+
+def jadui_phal(c, x, y, s=1.0, t=0.0, bitten=False, ruby=False):
+    """the yogi's golden fruit; bitten=True shows a bite with the ruby inside"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    p = skia.Path(); p.addCircle(0, 0, 46)
+    if bitten:
+        bite = skia.Path(); bite.addCircle(40, -26, 30); p = skia.Op(p, bite, skia.PathOp.kDifference_PathOp)
+    shape(c, p, '#F2A33A', 4); c.drawCircle(-14, -16, 12, fp('#FFE2A0', 200))
+    c.drawLine(0, -44, 6, -64, ink(5, '#6A4A2A')); oval(c, 6, -76, 40, -56, '#5AA84A', 3)
+    if bitten: circ(c, 30, -18, 16, '#FFF0C8', 0)
+    c.restore()
+    if ruby or bitten: manik(c, x + 28 * s, y - 16 * s, .5 * s, t)
+
+def manik_pile(c, x, y, s=1.0, t=0.0, n=12, seed=3):
+    r = random.Random(seed)
+    for k in range(n):
+        row = k // 5; manik(c, x + (k % 5 - 2) * 50 * s + row * 25 * s, y - row * 36 * s, .7 * s, t + k, glow=k == 0)
+
+def bhandar(c, t=0.0, rubies=False):
+    """the royal store room: stone wall, shelves of baskets with the fruits (glowing rubies when rubies=True)"""
+    _grad(c, '#8A6A4A', '#6A4E36', 0, 780)
+    for yy in range(60, 780, 90):
+        for xx in range(0 if (yy // 90) % 2 else 60, 1920, 120): c.drawRect(skia.Rect(xx, yy, xx + 118, yy + 88), ink(2.4, '#5A4030'))
+    for sy in (360, 620):
+        rect(c, 120, sy, 1800, sy + 26, '#9A6A3A', 4)
+        for k in range(7):
+            bx = 230 + k * 240; poly(c, [(bx - 80, sy), (bx + 80, sy), (bx + 64, sy - 70), (bx - 64, sy - 70)], '#C8A060', 3.4)
+            for j in range(3):
+                fx = bx - 40 + j * 40; jadui_phal(c, fx, sy - 84, .45, t)
+                if rubies: manik(c, fx + 12, sy - 92, .32, t + k + j)
+    rect(c, 0, 780, 1920, 1080, '#5A4434', 0)
+    if rubies: c.drawRect(skia.Rect(0, 0, 1920, 1080), fp('#FF3A5A', 26 + 10 * math.sin(t * 4)))
+
+def ullu(c, x, y, s=1.0, t=0.0, hoot=False):
+    """a round friendly owl (उल्लू) sitting on a branch"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    oval(c, -50, -120, 50, 0, '#8A6A4A', 4); oval(c, -34, -70, 34, -4, '#D8C0A0', 2.5)
+    for ex in (-22, 22):
+        circ(c, ex, -86, 20, '#FFF6D8', 3)
+        if blink(t, 2.6, ex): c.drawLine(ex - 12, -86, ex + 12, -86, ink(4))
+        else: circ(c, ex, -86, 9, '#1E1610', 0.1)
+    poly(c, [(-6, -72), (6, -72), (0, -58)], '#F2B23A', 2)
+    if hoot: circ(c, 0, -50, 8, '#5A3A1E', 2)
+    for ex in (-46, 46): poly(c, [(ex, -116), (ex * .55, -112), (ex * .9, -140)], '#8A6A4A', 3)
+    c.restore()
+
+BETAAL_BRANCH = (1260, 300)          # where the Betaal hangs in betaal_tree()
+def betaal_tree(c, t=0.0, hang=True, owl=True, x_off=0):
+    """the old tree in the jungle at night with the Betaal hanging upside down (friendly-spooky, no bodies)"""
+    cremation_ground(c, t)
+    if owl: ullu(c, 760, 312, .55, t, hoot=int(t * 2) % 3 == 0)
+    if hang:
+        bx, by = BETAAL_BRANCH; sw = 8 * math.sin(t * 1.3)
+        c.drawLine(bx, by - 18, bx + sw, by + 10, ink(4, '#C8D8D0'))
+        betaal(c, bx + sw, by + 10, -.55, t)
+
+def betaal_ride(c, x, y, s, t, talk=False, face=1):
+    """Betaal riding on Vikram's shoulder: call BEFORE actor() so Vikram is in front. face=+1: Vikram walks right"""
+    betaal(c, x - face * 165 * s, y - 262 * s, .7 * s, t, talk=talk)
+
+def kamal_talab(c, t=0.0):
+    """a sunny lotus pond in a garden: characters stand on the near bank (feet ~1010)"""
+    _grad(c, '#8FD0EC', '#E4F6FA', 0, 600); circ(c, 1640, 140, 64, '#FFE08A', 4); cloud(c, 520 + (t * 8) % 300, 150, 1.0)
+    for k, tx in enumerate((120, 420, 1500, 1820)):
+        rect(c, tx - 18, 380, tx + 18, 600, '#7A5A3A', 3.4); circ(c, tx, 340, 110 + 20 * (k % 2), '#5E9B3D', 4); circ(c, tx + 50, 300, 70, '#6EAB4A', 3)
+    rect(c, 0, 560, 1920, 640, '#8EC46A', 3)
+    p = skia.Path(); p.addOval(skia.Rect(140, 600, 1780, 880)); c.drawPath(p, fp('#4AA0D0')); c.drawPath(p, ink(5))
+    for k in range(9):
+        yy = 660 + k * 22; c.drawLine(400 + 40 * math.sin(t + k), yy, 560 + 40 * math.sin(t + k), yy, ink(2.4, '#BFE8F8', 160))
+    for (lx, ly, f) in ((420, 700, True), (700, 780, False), (980, 690, True), (1260, 790, True), (1520, 720, False), (860, 830, True)):
+        lotus_pad(c, lx, ly, .9, f, t)
+    rect(c, 0, 880, 1920, 1080, '#7EBA5A', 0); c.drawLine(0, 880, 1920, 880, ink(5))
+    for k in range(14): c.drawLine(60 + k * 140, 950 + (k % 3) * 40, 70 + k * 140, 920 + (k % 3) * 40, ink(4, '#4E8E3A'))
+
+def chandan_cheek(c, x, y, s, face=0.0, n=10):
+    """yellow sandal-paste finger dots on an actor's cheeks (the princess's message)"""
+    hx_, hy_ = x + face * 10 * s, y - 419 * s
+    for k in range(n):
+        side = -1 if k < n // 2 else 1; j = k % (n // 2)
+        circ(c, hx_ + side * (52 + 10 * (j % 2)) * s, hy_ + (2 + j * 11) * s, 6 * s, '#F2C84A', 1.4)
+
+def varmala(c, x, y, s):
+    """marigold wedding garland around the neck of an actor at x,y"""
+    for k in range(13):
+        a = math.pi * (.1 + .8 * k / 12)
+        circ(c, x + 66 * s * math.cos(a), y + (-345 + 22) * s + 120 * s * math.sin(a), 13 * s, '#F28A1A' if k % 2 else '#F2C21A', 1.6)
+
+def toran(c, y=120, col='#F28A1A'):
+    """a string of marigolds + mango leaves across the top (wedding)"""
+    for k in range(40):
+        xx = k * 50; yy = y + 30 * math.sin(k / 39 * math.pi * 4) ** 2
+        circ(c, xx, yy, 16, col if k % 2 else '#F2C21A', 2)
+        if k % 3 == 0: poly(c, [(xx - 8, yy + 10), (xx + 8, yy + 10), (xx, yy + 54)], '#4E9A3A', 2)
+
+def vivah_mandap(c, t=0.0):
+    """wedding courtyard: a decorated mandap with marigold toran and lamps"""
+    _grad(c, '#F6D9A8', '#F2C890', 0, 780)
+    for x in (360, 1560): rect(c, x - 26, 220, x + 26, 780, '#D94F4A', 4); circ(c, x, 220, 40, '#F2C84A', 4)
+    poly(c, [(300, 230), (960, 80), (1620, 230)], '#D94F4A', 5); toran(c, 250)
+    for x in (200, 1720):
+        c.drawCircle(x, 700, 50, fp('#FFD27A', 120 + 40 * math.sin(t * 7 + x), blur=20)); oval(c, x - 30, 700, x + 30, 730, '#C88A3A', 3)
+        poly(c, [(x - 8, 700), (x, 670 + 4 * math.sin(t * 9)), (x + 8, 700)], '#F2A33A', 2)
+    rect(c, 0, 780, 1920, 1080, '#C8503A', 0)
+    for k in range(8): c.drawLine(0, 800 + k * 36, 1920, 800 + k * 36, ink(3, '#F2C84A', 110))
+
+def sunar_dukan(c, t=0.0):
+    """the goldsmith's shop in the bazaar: counter + sign"""
+    market(c, t)
+    rect(c, 1060, 300, 1900, 860, '#E8C88A', 5); poly(c, [(1030, 310), (1930, 310), (1880, 230), (1080, 230)], '#B3262A', 5)
+    sign_board(c, 1480, 380, 'सुनार', s=1.0, col='#F2C84A')
+    rect(c, 1080, 720, 1880, 860, '#9A6A3A', 5)
+    for k in range(4): gold_haar(c, 1220 + k * 190, 560, .45, t + k)
+
+def kutiya(c, t=0.0, night=False):
+    """a baba's leaf hut under a tree outside the city"""
+    (forest_night if night else village)(c, t) if night else courtyard(c, t)
+    rect(c, 1240, 520, 1700, 800, '#C8A060', 5); poly(c, [(1200, 540), (1470, 360), (1740, 540)], '#8A9A4A', 5)
+    for k in range(8): c.drawLine(1230 + k * 64, 540 - 20 * (k % 2), 1260 + k * 60, 470, ink(3, '#5A6A2A'))
+    rect(c, 1420, 640, 1520, 800, '#5A3A1E', 4)
+
+def dukh_mahal(c, t=0.0):
+    """Dantavat's palace room at evening: dim, a lamp, empty window"""
+    _grad(c, '#7A5A8A', '#4A3A5A', 0, 780)
+    for x in (300, 1620): _arch(c, x, 760, 260, 520, '#B8A0C0', '#5A3A6A')
+    rect(c, 820, 240, 1100, 520, '#2A3050', 5); circ(c, 1040, 300, 26, '#F4F0DC', 2)
+    c.drawCircle(960, 700, 60, fp('#FFC85A', 90 + 30 * math.sin(t * 8), blur=24))
+    rect(c, 0, 760, 1920, 1080, '#5A3A4A', 0)
+
+def chhale(c, x, y, s, n=7, seed=2, spread=40):
+    """tiny red blisters (Short: the delicate queens)"""
+    r = random.Random(seed)
+    for k in range(n): circ(c, x + r.uniform(-spread, spread) * s, y + r.uniform(-spread, spread) * .6 * s, r.uniform(6, 10) * s, '#F28A8A', 1.6)
+
+def musal_okhli(c, x, y, s=1.0, t=0.0, pound=True):
+    """a far-away mortar (ओखली) and pestle (मूसल) pounding rice"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    poly(c, [(-60, 0), (60, 0), (46, -90), (-46, -90)], '#8A6A4A', 4)
+    up = 70 * abs(math.sin(t * 5)) if pound else 0
+    rect(c, -12, -260 - up, 12, -70 - up, '#C8A060', 3.4, r=8)
+    c.restore()
+
+def chandni(c, x, y, w=260, a=1.0):
+    """a soft beam of moonlight falling down onto x,y"""
+    p = skia.Path(); p.moveTo(x - 40, 0); p.lineTo(x + 40, 0); p.lineTo(x + w / 2, y); p.lineTo(x - w / 2, y); p.close()
+    c.drawPath(p, fp('#F4F6FF', 70 * a, blur=20))
+
+def pankhudi(c, x, y, s=1.0, rot=0.0):
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
+    p = skia.Path(); p.moveTo(0, 0); p.cubicTo(-22, -30, -14, -70, 0, -84); p.cubicTo(14, -70, 22, -30, 0, 0); p.close(); shape(c, p, '#F7A8C8', 2.5)
+    c.restore()

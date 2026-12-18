@@ -16,6 +16,7 @@ The only invented stories allowed are the परी / जादुई fairy tale
       बगुला और केकड़ा · बंदर और कील (लकड़ी का खूँटा) · प्यासा कौआ · हाथी और चूहे · शेर, ऊँट, सियार और कौआ · चतुर लोमड़ी / सियार · मूर्ख गधा · then other पंचतंत्र / हितोपदेश / जातक animal tales.
    2. **अकबर-बीरबल** — next किस्सा from the list in section 2b (बीरबल की खिचड़ी is done): कौवों की गिनती · हथेली पर बाल क्यों नहीं · बैंगन की तारीफ़ · लकीर छोटी करो · जादुई छड़ी · कुएँ का पानी किसका · …
    3. **विक्रम-बेताल** — बैताल पच्चीसी in order (video 1 = the frame story + tale 1), always ending on Betaal's question and Vikram's answer; tell old adult parts in a family-friendly way.
+      कहानी 1 (frame story + पद्मावती, 'बेताल का पहला सवाल') done 2026-12-19 — reuse `betaal_tree()`, `betaal_ride()` (Betaal on Vikram's shoulder), YOGI, VAJRA, BUDDHI, PADMA… from cartoon.py; next = कहानी 2.
    4. **राजा-महाराजा** — तेनालीराम और राजा कृष्णदेवराय के किस्से · सिंहासन बत्तीसी (राजा भोज / विक्रमादित्य) · राजा और चतुर मंत्री · जातक/लोककथाओं के राजा वाले किस्से (e.g. राजा और बंदर, सोने का हंस).
    5. **परी / जादुई कहानी (Hindi fairy tale, "Hindi Kahaniya" style)** — owner's choice 2026-12-17 ("Hindi kahaniyan typ"). A NEW invented magic tale each time, the kind
       that tops the big Hindi story channels: vidIQ `@hindikahaniyan` (11.4M subs, 4.61B views, Dec 7 2026) top videos "Jadui Baas Ka Ghar" 16.34M,

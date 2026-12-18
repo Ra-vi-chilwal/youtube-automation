@@ -1,0 +1,22 @@
+2026-12-19 (Sat) — unattended run decisions
+- CURRENT MODE rotation: last KAHANI = परी कथा (2026-12-18) → today विक्रम-बेताल, video 1 = frame story + tale 1 (as DAILY_RUN.md says).
+  queue/ has nothing new. Next run: राजा-महाराजा (तेनालीराम / सिंहासन बत्तीसी…). Next Vikram-Betaal day = कहानी 2 (पति कौन? / next tale in order).
+- Story: frame story (Ujjain, योगी शांतिशील's daily fruit, a monkey bites one → ruby; all fruits hold rubies; the yogi asks Vikram to bring the
+  Betaal from the old tree on amavas night; Betaal's condition) + Baital Pachisi tale 1 (Vajramukut, Buddhisharir, Padmavati's lotus signs → कर्नाटक,
+  राजा दंतवट, पद्मावती; the 10 sandal fingers = 10 days; the necklace trick; King Dantavat banishes her without asking; question: who is to blame?
+  Vikram: King Dantavat, because he punished without learning the truth). Betaal flies back to the tree.
+- Family-friendly changes (noted as the rules ask): the old text's "corpse/shav" is just "बेताल"; the head-bursting threat became "मेरी पहेलियों के जंगल
+  में हमेशा भटकते रहोगे"; no romance beyond deciding to marry; the trident mark on the princess is dropped — the baba simply says a girl came to steal
+  herbs and left the necklace; the parents' death of grief became "इतने दुखी हुए कि बहुत बीमार पड़ गए"; the wedding is a happy mandap scene.
+- Script 1,135 words, 6 chapters → voice 8:48 + 12 s end-screen tail ≈ 9:00.
+- New in tools/cartoon.py (committed): YOGI, VAJRA, BUDDHI, BUDDHI_BABA, PADMA (new 'tiara' key keeps the hair), SAKHI/SAKHI2, DANTAVAT,
+  DANTA_RANI, MALIN, SUNAR, KHAZANCHI, RANI1-3, RAJA3; props/sets manik, jadui_phal (bitten → ruby), manik_pile, bhandar (store room),
+  ullu (owl), betaal_tree (+BETAAL_BRANCH), betaal_ride (Betaal on Vikram's shoulder), kamal_talab, chandan_cheek, varmala, toran,
+  vivah_mandap, sunar_dukan, kutiya, dukh_mahal, chhale, musal_okhli, chandni, pankhudi.
+- Short = separate Betaal riddle "सबसे कोमल रानी कौन?" (Baital Pachisi's three delicate queens: lotus petal → bruise, moonlight → blisters,
+  far pestle sound → blisters; Vikram: the third; Betaal flies off). सीख: ध्यान से सुनो, तभी सही जवाब मिलेगा. Pull line + end card to the video.
+  First draft 44.4 s → cut words, speed 1.18 → 38.3 s voice (39.1 s total).
+- Demand: vidIQ pages timed out again (permission), YouTube pages rate-limited → no fresh Vikram-Betaal number today; sources.md lists what failed and the
+  last verified big-channel numbers. Owner may want to approve vidiq.com fetching for scheduled runs.
+- Thumbnails: thumbnail.jpg (shocked Vikram + big Betaal at the night tree, bitten ruby fruit, "दोषी कौन?" / "विक्रम-बेताल 1");
+  short_thumbnail.jpg (3 queens with blisters under moonlight + Betaal, "सबसे कोमल / रानी कौन?" inside 420..1500).
