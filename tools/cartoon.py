@@ -97,6 +97,25 @@ def _headgear(c, x, y, s, spec, face=0.0, bob=0.0):
             g = skia.Path(); g.addRRect(skia.RRect.MakeRectXY(skia.Rect(face * 28 + ex - 27, -30, face * 28 + ex + 27, 14), 14, 14)); shape(c, g, '#1A1A22', 4)
             c.drawLine(face * 28 + ex - 14, -20, face * 28 + ex - 2, -24, ink(4, '#8A8AA0', 200))
         c.drawLine(face * 28 - 4, -14, face * 28 + 4, -14, ink(5))
+    if spec.get('kulavi'):      # tall Vijayanagara cap (राजा कृष्णदेवराय), 2026-12-20
+        kc = spec['kulavi']; kp = skia.Path(); kp.moveTo(-R + 6, -26); kp.cubicTo(-R + 4, -R - 90, -40, -R - 150, 0, -R - 150)
+        kp.cubicTo(40, -R - 150, R - 4, -R - 90, R - 6, -26); kp.quadTo(0, -52, -R + 6, -26); kp.close(); shape(c, kp, kc, 4.4)
+        c.drawLine(-R + 10, -44, R - 10, -44, ink(10, '#D4A72C', 255))
+        for k in range(3): circ(c, -50 + k * 50, -44, 6, '#B3262A', 2)
+        circ(c, face * 20, -R - 60, 14, '#B3262A', 3); circ(c, 0, -R - 152, 10, '#D4A72C', 3)
+    if spec.get('choti'):       # shaved head with a tuft on top (तेनालीराम, राजपुरोहित)
+        if not (spec.get('pagdi') or spec.get('crown') or spec.get('topi') or spec.get('kulavi')):
+            cx_ = -26 - face * 30; ch = skia.Path(); ch.moveTo(cx_ - 8, -R + 6); ch.cubicTo(cx_ - 34, -R - 46, cx_ + 30, -R - 60, cx_ + 10, -R + 4); ch.close()
+            shape(c, ch, spec.get('hair_col', '#1E1610'), 3)
+    if spec.get('namam'):       # white U tilak with a red line
+        u = skia.Path(); u.moveTo(face * 34 - 16, -78); u.quadTo(face * 34 - 14, -34, face * 34, -34); u.quadTo(face * 34 + 14, -34, face * 34 + 16, -78)
+        c.drawPath(u, ink(6, '#F7F4EC', 255)); c.drawLine(face * 34, -76, face * 34, -42, ink(5, '#C8202A', 255))
+    if spec.get('mask'):        # comic thief's eye band (with eye holes)
+        mk = skia.Path(); mk.setFillType(skia.PathFillType.kEvenOdd)
+        mk.addRRect(skia.RRect.MakeRectXY(skia.Rect(-R + 2, -34, R - 2, 16), 18, 18))
+        for ex in (-30, 30): mk.addOval(skia.Rect(face * 28 + ex - 19, -27, face * 28 + ex + 19, 9))
+        shape(c, mk, spec['mask'], 3.6)
+        for sx in (-1, 1): c.drawLine(sx * (R - 4), -10, sx * (R + 26), 4 + 10 * sx, ink(7, spec['mask'], 255))
     if spec.get('tilak'): c.drawLine(face * 34, -64, face * 34, -40, ink(6, '#C8202A', 255))
     if spec.get('bindi'): circ(c, face * 34, -58, 8, '#C8202A', 0.1)
     if spec.get('beard') or spec.get('beard_white'):
@@ -3486,4 +3505,163 @@ def chandni(c, x, y, w=260, a=1.0):
 def pankhudi(c, x, y, s=1.0, rot=0.0):
     c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
     p = skia.Path(); p.moveTo(0, 0); p.cubicTo(-22, -30, -14, -70, 0, -84); p.cubicTo(14, -70, 22, -30, 0, 0); p.close(); shape(c, p, '#F7A8C8', 2.5)
+    c.restore()
+
+
+# ---------------------------------------------------------------- तेनालीराम (2026-12-20): Tenali, Krishnadevaraya, Rajpurohit, two thieves,
+# Tenali's garden + well (dry -> green), chest of stones, bushes, window view; Short: guest, rasgulla bowl, sugarcane basket
+TENALI = dict(skin=SKIN, skin_d=SKIN_D, **_c('#F2E2C0'), hair='bald', hair_col='#1E1610', moustache=True, choti=True, namam=True,
+              dhoti='#F7F2E6', sash='#E8902A')                                   # तेनालीराम: shaved head + tuft, namam, dhoti, orange angavastram
+KRISHNADEV = dict(skin=SKIN, skin_d=SKIN_D, **_c('#B3262A'), hair='slick', hair_col='#1E1610', moustache=True, kulavi='#F4EBD6',
+                  jama='#F4D9A0', sash='#B3262A', pearls=True, sword=True)       # राजा कृष्णदेवराय (tall Vijayanagara cap)
+RAJPUROHIT = dict(skin=SKIN2, skin_d=SKIN2_D, **_c('#E8902A'), hair='bald', hair_col='#2A2018', choti=True, tilak=True,
+                  dhoti='#F2B860', sash='#D94F4A', beard=False)                  # राजपुरोहित (jealous, comic)
+TENALI_PATNI = dict(WOMAN, **_c('#C8402A'), jama='#E8704A', hat_col='#F2C84A')  # तेनाली की पत्नी
+CHOR_MOTA = dict(skin=SKIN2, skin_d=SKIN2_D, **_c('#3A3A4A'), hair='slick', hair_col='#1E1610', moustache=True, mask='#1A1A22',
+                 dhoti='#5A5A6A', sash='#8E2B22')                                # मोटा चोर
+CHOR_PATLA = dict(skin=SKIN, skin_d=SKIN_D, **_c('#4A3A5A'), hair='slick', hair_col='#1E1610', mask='#1A1A22',
+                  dhoti='#6A5A7A', thin=True)                                    # पतला चोर
+MALI_MOTA = dict(CHOR_MOTA, **_c('#5E8B3D'), mask=None, pagdi='#3E8A44', dhoti='#E8E0CE', sash='#F2C84A')    # thieves turned gardeners
+MALI_PATLA = dict(CHOR_PATLA, **_c('#6E9B4A'), mask=None, pagdi='#6E9B4A', dhoti='#E8E0CE')
+MEHMAAN = dict(skin=SKIN, skin_d=SKIN_D, **_c('#2A7E8E'), hair='slick', hair_col='#3A2A1A', beard=True, moustache=True,
+               pagdi='#F2F0E8', pagdi_band='#2A7E8E', jewel='#2A9AD8', jama='#BDE2E8', sash='#F2C84A')   # विदेशी मेहमान (Short)
+
+def _mix(a, b, k):
+    k = max(0.0, min(1.0, k))
+    return '#' + ''.join(f'{int(int(a[i:i + 2], 16) * (1 - k) + int(b[i:i + 2], 16) * k):02x}' for i in (1, 3, 5))
+
+def kela(c, x, y, s=1.0, dry=0.0, t=0.0):
+    """banana plant; dry 0..1 makes the leaves droop and go brown"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    rect(c, -16, -300, 16, 0, _mix('#6EA84A', '#A8925A', dry), 4, r=10)
+    col = _mix('#4EA83E', '#B8A060', dry); sw = 4 * math.sin(t * 1.5)
+    for k, a in enumerate((-60, -25, 15, 55)):
+        ang = math.radians(a + dry * (40 if a > 0 else -40) + sw); L = 240 - 30 * (k % 2)
+        ex, ey = math.sin(ang) * L, -300 - math.cos(ang) * L
+        p = skia.Path(); p.moveTo(0, -300); p.quadTo(ex * .5 - 40 * math.cos(ang), (ey - 300) / 2 - 30, ex, ey)
+        p.quadTo(ex * .5 + 40 * math.cos(ang), (ey - 300) / 2 + 30, 0, -300); shape(c, p, col, 3.4)
+    c.restore()
+
+def phool_kyari(c, x0, x1, y, dry=0.0, t=0.0, wet=False):
+    """flower bed: mud strip + flowers (droop + fade when dry)"""
+    oval(c, x0 - 20, y - 26, x1 + 20, y + 30, '#7A4E2A' if wet else _mix('#9A6A3A', '#C8A070', dry), 3)
+    cols = ('#E8343A', '#F2C84A', '#E86AA8', '#F28A1A', '#FFFFFF')
+    for k, x in enumerate(range(int(x0), int(x1), 46)):
+        h = 70 - 30 * dry; lean = dry * 30 * (1 if k % 2 else -1)
+        c.drawLine(x, y, x + lean, y - h, ink(4, _mix('#3E8A44', '#9A8A4A', dry), 255))
+        col = _mix(cols[k % 5], '#9A7A4A', dry * .8); circ(c, x + lean, y - h, 15 - 4 * dry, col, 2.6); circ(c, x + lean, y - h, 5, '#F7E08A', 1)
+
+def jhadi(c, x, y, s=1.0, t=0.0, shake=0.0, night=False):
+    """a big bush (thieves hide behind it); shake 0..1 rustles it"""
+    c.save(); c.translate(x + shake * 6 * math.sin(t * 30), y); c.scale(s, s)
+    col1, col2 = ('#2E5A34', '#3A6A3E') if night else ('#3E8A44', '#4E9A4E')
+    for (cx, cy, r) in ((-150, -90, 110), (150, -90, 110), (-70, -170, 120), (80, -170, 120), (0, -80, 140)): circ(c, cx, cy, r, col1 if (cx + cy) % 3 else col2, 4.4)
+    c.restore()
+
+def bagicha(c, t=0.0, dry=0.0, night=False, wet=False, house=True, well_x=820, lit=False, dawn=False):
+    """Tenali's garden behind his house: mango tree, banana plants, flower beds, the old well (kuan at well_x).
+    dry 0..1 (1 = parched summer), wet = freshly watered (dark soil, puddles), night / dawn skies, lit window"""
+    if night: _grad(c, '#0E1838', '#2E3E6A', 0, 780); _stars(c, t, n=50); _moon(c, 1500, 130)
+    elif dawn: _grad(c, '#F2A86A', '#F7DDB0', 0, 780); circ(c, 300, 700, 90, '#FFD27A', 0); c.drawCircle(300, 700, 200, fp('#FFE0A0', 110, blur=60))
+    else:
+        _grad(c, _mix('#8FCBE6', '#F2D48A', dry), _mix('#F4E6C8', '#F7E4B0', dry), 0, 770)
+        circ(c, 1620, 150, 70 + 20 * dry, '#FFE08A' if dry < .5 else '#FFD040', 4)
+        if dry > .5: c.drawCircle(1620, 150, 200, fp('#FFC040', 90 * dry, blur=60))
+    for k in range(5): c.drawCircle(160 + k * 420, 720, 160, fp('#6E9B4A' if not night else '#22344A', 140, blur=4))
+    if house:
+        rect(c, 1420, 380, 1920, 780, '#E2B77E', 5); poly(c, [(1380, 400), (1660, 240), (1960, 400)], '#B8603A', 5)
+        rect(c, 1500, 600, 1590, 780, '#6A4424', 4)
+        rect(c, 1680, 480, 1820, 600, '#FFD27A' if (lit or not night) and lit else ('#1A2448' if night else '#9CC9DE'), 5)
+        if lit: c.drawCircle(1750, 540, 120, fp('#FFC85A', 90, blur=40))
+        c.drawLine(1750, 480, 1750, 600, ink(4)); c.drawLine(1680, 540, 1820, 540, ink(4))
+    rect(c, 0, 760, 1920, 1080, '#7A5A34' if wet else _mix('#B89A5E', '#D8BC80', dry), 0)
+    if dry > .5 and not wet:
+        r = random.Random(7)
+        for k in range(16):
+            x0, y0 = r.uniform(0, 1900), r.uniform(800, 1060)
+            p = skia.Path(); p.moveTo(x0, y0); p.lineTo(x0 + 30, y0 + 12); p.lineTo(x0 + 50, y0 - 6); p.lineTo(x0 + 80, y0 + 8); c.drawPath(p, ink(2.4, '#8A6A3A', 150))
+    if wet:
+        for (px, py, w) in ((300, 1000, 160), (1100, 960, 200), (600, 1050, 120), (1400, 1030, 150)): oval(c, px - w, py - 18, px + w, py + 18, '#5A9AC8', 2)
+    leaf = _mix('#3E8A44', '#9A9A4A', dry)
+    c.save(); c.translate(250, 790); c.scale(.95, .95)
+    p = skia.Path(); p.moveTo(-45, 0); p.lineTo(-30, -330); p.lineTo(30, -330); p.lineTo(45, 0); p.close(); shape(c, p, '#7A5A3A', 5)
+    for (cx, cy, r) in ((-160, -400, 150), (160, -400, 150), (0, -520, 190), (-90, -330, 110), (100, -330, 110)): circ(c, cx, cy, r - 25 * dry, leaf, 5)
+    if dry < .3:
+        for (mx, my) in ((-170, -380), (-60, -300), (60, -430), (170, -360), (-120, -500), (110, -540)): mango(c, mx, my, 1.5)
+    c.restore()
+    kela(c, 520, 800, .9, dry, t); kela(c, 640, 790, .75, dry, t + 1)
+    phool_kyari(c, 1000, 1380, 830, dry, t, wet)
+    kuan(c, well_x, 900, .95)
+    if night: c.drawRect(skia.Rect(0, 0, 1920, 1080), fp('#101830', 80))
+
+def kuan_balti(c, x, y, s, k, water=True):
+    """rope + bucket for a well drawn with kuan(c, x, y, s): k 0 = bucket down inside, 1 = bucket up at the pulley"""
+    by = lerp(y - 150 * s, y - 300 * s, k)
+    c.drawLine(x, y - 400 * s, x, by - 100 * s, ink(3, '#5A3A1E'))
+    if k > .05: balti(c, x, by, .55 * s, water=water)
+
+def sandook(c, x, y, s=1.0, open_=False, fill=None, t=0.0):
+    """big wooden chest; fill = 'gold' / 'stones' shown when open"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    rect(c, -140, -170, 140, 0, '#8A5A30', 5, r=10)
+    for xx in (-100, 100): rect(c, xx - 12, -170, xx + 12, 0, '#C9A227', 3)
+    if open_:
+        poly(c, [(-140, -170), (140, -170), (150, -300), (-130, -300)], '#6A4424', 5)
+        if fill == 'gold':
+            for k in range(8): oval(c, -120 + k * 30, -195 - (k % 2) * 14, -80 + k * 30, -168 - (k % 2) * 14, '#F2C84A', 3)
+            sparkles_around(c, t, 0, -200, 140, 40, 5, '#FFF6C8', 12)
+        elif fill == 'stones':
+            for k, (px, py, r) in enumerate(((-90, -185, 34), (-30, -195, 40), (40, -186, 36), (95, -190, 30), (0, -170, 30), (-60, -168, 26), (70, -168, 26))):
+                circ(c, px, py, r, '#9A9A9E' if k % 2 else '#B8B4AC', 3)
+    else:
+        rect(c, -150, -200, 150, -150, '#A86A38', 5, r=12); circ(c, 0, -150, 16, '#C9A227', 3)
+    c.restore()
+
+def pathar(c, x, y, s=1.0, k=0):
+    c.save(); c.translate(x, y); c.scale(s, s)
+    p = skia.Path(); p.moveTo(-40, 0); p.cubicTo(-50, -50, 40, -60, 44, 0); p.close(); shape(c, p, ('#9A9A9E', '#B8B4AC', '#8A8478')[k % 3], 3.4)
+    c.restore()
+
+def thaili(c, x, y, s=1.0, t=0.0, glow=True):
+    """a bag of gold coins (reward)"""
+    if glow: c.drawCircle(x, y - 60 * s, 90 * s, fp('#FFE08A', 100, blur=30))
+    c.save(); c.translate(x, y); c.scale(s, s)
+    p = skia.Path(); p.moveTo(-30, -120); p.cubicTo(-90, -90, -80, 0, 0, 0); p.cubicTo(80, 0, 90, -90, 30, -120); p.close(); shape(c, p, '#C8402A', 4)
+    rect(c, -34, -134, 34, -116, '#F2C84A', 3, r=6); dtext_ok = True
+    circ(c, 0, -50, 22, '#F2C84A', 3)
+    c.restore()
+
+def window_view(c, t, inner):
+    """dark room wall with a window: inner(c, t) draws the night garden seen through it"""
+    c.save(); c.clipRect(skia.Rect(360, 140, 1560, 820)); inner(c, t); c.restore()
+    w = skia.Path(); w.setFillType(skia.PathFillType.kEvenOdd); w.addRect(skia.Rect(0, 0, 1920, 1080)); w.addRect(skia.Rect(360, 140, 1560, 820))
+    shape(c, w, '#4A3424', 0.1); c.drawPath(w, fp('#2A1A10', 60))
+    rect(c, 340, 120, 1580, 150, '#7A5A3A', 4); rect(c, 340, 810, 1580, 850, '#7A5A3A', 4); c.drawLine(960, 140, 960, 820, ink(8, '#7A5A3A'))
+    c.drawCircle(200, 900, 70, fp('#FFC85A', 80, blur=30))
+
+def rasgulla_katori(c, x, y, s=1.0, n=5, t=0.0):
+    """silver bowl of white rasgullas in syrup"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    for k in range(n): circ(c, -60 + k * 30, -70 - (k % 2) * 18, 30, '#FFFDF4', 3)
+    p = skia.Path(); p.moveTo(-110, -70); p.quadTo(0, 30, 110, -70); p.close(); shape(c, p, '#C8CCD4', 4.4); oval(c, -110, -82, 110, -58, '#F7E8B8', 3)
+    c.restore()
+
+def ganna(c, x, y, s=1.0, rot=0.0):
+    """one sugarcane stalk (गन्ना), x,y = bottom"""
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
+    rect(c, -12, -420, 12, 0, '#7A9A3A', 3.6, r=6)
+    for k in range(1, 7): c.drawLine(-12, -k * 60, 12, -k * 60, ink(4, '#4A6A2A', 255))
+    for d in (-1, 1):
+        p = skia.Path(); p.moveTo(0, -420); p.quadTo(d * 50, -500, d * 110, -470); p.quadTo(d * 40, -470, 0, -420); shape(c, p, '#6EBB4A', 3)
+    c.restore()
+
+def ganna_tokri(c, x, y, s=1.0, open_=True, t=0.0):
+    """basket; open_ shows the sugarcane sticking out (with a sparkle)"""
+    if open_:
+        for k, r in enumerate((-14, -4, 6, 16)): ganna(c, x - 45 * s + k * 30 * s, y - 60 * s, .6 * s, rot=r)
+        sparkles_around(c, t, x, y - 260 * s, 120 * s, 100 * s, 6, '#FFF6C8', 12 * s)
+    c.save(); c.translate(x, y); c.scale(s, s)
+    poly(c, [(-130, -130), (130, -130), (100, 0), (-100, 0)], '#B8863E', 4.4)
+    for k in range(4): c.drawLine(-120 + k * 6, -100 + k * 26, 120 - k * 6, -100 + k * 26, ink(2.4, INK, 120))
+    if not open_: oval(c, -140, -160, 140, -110, '#C89A4E', 4); circ(c, 0, -160, 14, '#8A5A30', 3)
     c.restore()

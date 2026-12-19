@@ -1,0 +1,19 @@
+2026-12-20 (Sun) — unattended run decisions
+- CURRENT MODE rotation: last KAHANI = विक्रम-बेताल कहानी 1 (2026-12-19) → today राजा-महाराजा (first day of that series). queue/ had nothing new.
+  Picked तेनालीराम (DAILY_RUN lists it first). Next run: पंचतंत्र (बातूनी कछुआ और दो हंस is next in the list). Next राजा day: another Tenali किस्सा
+  (e.g. तेनाली की बिल्ली / सोने के आम) or सिंहासन बत्तीसी.
+- Story: तेनालीराम और चोर — dry summer garden, deep well; thieves in Vijayanagara; king's reward; Rajpurohit teases Tenali; Tenali spots 2 thieves in
+  the bushes, loudly tells his wife to put the jewels in a chest and drop it in the well; fills it with stones; thieves draw water all night (watering the
+  mango, banana, flowers); at dawn chest = stones; Tenali thanks them, soldiers catch them; court laughs, Tenali rewarded; thieves say sorry and become
+  royal gardeners (kid-friendly instead of jail); rain comes. सीख: ठंडे दिमाग़ से सोचो, रास्ता मिलता है; लालच धोखा देता है.
+- Script ~1,000 words, 6 chapters → voice 7:37 + 12 s end-screen tail ≈ 7:49 (inside the 7–9 min target).
+- Short = separate Tenali tale "रसगुल्ले की जड़?" (guest wants the root of rasgulla → Tenali brings sugarcane: गन्ना → चीनी → रसगुल्ला).
+  First draft 44 s → cut words + speed 1.18 → 34.8 s voice (~36 s total). Pull line + end card (thumbnail.jpg) to the long video; last scene shows
+  the thieves at Tenali's well. Everything kept within the central square (stills checked with the 420..1500 box).
+- Demand: vidIQ pages for @hindikahaniyan etc. again timed out (permission). Used vidIQ stored copy of Maha Cartoon TV (2.74M subs, top 4.29M), NexLev
+  @kahaniyaan (1.28M subs, 470M views, Tenali among its topics), and Wikipedia's Tenali Rama TV series (Sony SAB, 990 episodes, 2017–2025). See sources.md.
+- New in tools/cartoon.py (committed): TENALI (choti + namam), KRISHNADEV (tall Vijayanagara cap 'kulavi'), RAJPUROHIT, TENALI_PATNI, CHOR_MOTA/CHOR_PATLA
+  (new 'mask' eye band), MALI_MOTA/MALI_PATLA, MEHMAAN; new costume keys kulavi/choti/namam/mask; sets/props bagicha (dry/wet/night/dawn garden + well),
+  kela, phool_kyari, jhadi, kuan_balti, sandook (gold/stones), pathar, thaili, window_view, rasgulla_katori, ganna, ganna_tokri.
+- Thumbnails: thumbnail.jpg (grinning Tenali, 2 shocked masked thieves, chest of stones; "तेनाली की चाल!" / "संदूक में पत्थर?");
+  short_thumbnail.jpg (Tenali + shocked guest, rasgulla bowl, sugarcane basket; "रसगुल्ले / की जड़?" inside 420..1500).
