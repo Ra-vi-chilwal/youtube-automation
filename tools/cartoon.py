@@ -3665,3 +3665,331 @@ def ganna_tokri(c, x, y, s=1.0, open_=True, t=0.0):
     for k in range(4): c.drawLine(-120 + k * 6, -100 + k * 26, 120 - k * 6, -100 + k * 26, ink(2.4, INK, 120))
     if not open_: oval(c, -140, -160, 140, -110, '#C89A4E', 4); circ(c, 0, -160, 14, '#8A5A30', 3)
     c.restore()
+
+
+# ---------------------------------------------------------------- पंचतंत्र: बातूनी कछुआ और दो हंस (2026-12-21) + Short: खरगोश और कछुआ
+SHELL, SHELL_D, SHELL_P, TSKIN, TSKIN_D = '#6FA84A', '#4E8A34', '#8CC060', '#B8D27A', '#8EAE56'
+SWAN, SWAN_D, BEAK = '#FFFFFF', '#D6DEE6', '#F29A2A'
+RAB, RAB_D, RAB_IN = '#F4F0EA', '#CFC6BA', '#F4B4C4'
+HANS_BEAK_FLY = (175, 85)        # beak tip of a flying swan with carry=True, relative to (x, y), × s
+
+def _toon_eye(c, ex, ey, r, eyes, lid_col=None, look=3):
+    if eyes == 'closed': c.drawLine(ex - r * .8, ey, ex + r * .8, ey, ink(4))
+    elif eyes == 'happy':
+        q = skia.Path(); q.moveTo(ex - r * .8, ey + 3); q.quadTo(ex, ey - r, ex + r * .8, ey + 3); c.drawPath(q, ink(4))
+    elif eyes == 'half':
+        circ(c, ex, ey, r, '#FFFFFF', 2.5); circ(c, ex + look, ey + r * .3, r * .45, INK, 0.1)
+        c.drawRect(skia.Rect(ex - r - 2, ey - r - 2, ex + r + 2, ey - 1), fp(lid_col or '#B8D27A')); c.drawLine(ex - r, ey - 1, ex + r, ey - 1, ink(3.5))
+    elif eyes == 'wide': circ(c, ex, ey, r * 1.2, '#FFFFFF', 2.5); circ(c, ex + look, ey, r * .42, INK, 0.1)
+    else: circ(c, ex, ey, r, '#FFFFFF', 2.5); circ(c, ex + look, ey + 1, r * .55, INK, 0.1); circ(c, ex + look + 2, ey - 3, r * .2, '#FFFFFF', 0.1)
+
+def kachhua(c, x, y, s=1.0, t=0.0, face=1.0, talk=False, eyes='dot', mouth=None, pose='stand', hide=False, walk=False,
+            kick=False, straw=False, blush=False, tears_=False, rot=0.0, phase=0.0, brow=0.0, swim=False, bite=False, crown=None):
+    """cartoon tortoise (कम्बू). x,y = feet (bottom middle). face +1 head to the right.
+    pose 'stand' | 'hang' (x,y = the stick point it bites, body hangs below, legs kick) | 'flip' (on its back, legs waving).
+    talk flaps the mouth; mouth: smile/open/o/grin/sad/flat/bite. hide=True: head pulled into the shell (eyes peeking).
+    rot: extra spin in degrees (falling). straw=True: a little hay hat (after the haystack)."""
+    d = 1 if face >= 0 else -1
+    if mouth is None: mouth = ('open', 'mid', 'smile', 'mid')[int(t * 9) % 4] if talk else ('bite' if bite else 'smile')
+    if blink(t, 3.4, phase) and eyes in ('dot', 'wide'): eyes = 'closed'
+    bob = 3 * math.sin(t * 2.2 + phase)
+    c.save(); c.translate(x, y)
+    if pose == 'hang':
+        c.scale(s * d, s); c.rotate(-78 + 6 * math.sin(t * 2.5 + phase)); c.translate(-212, 96); kick = True
+    else:
+        c.scale(s * d, s)
+        if rot: c.translate(0, -100); c.rotate(rot); c.translate(0, 100)
+        if pose == 'flip': c.translate(0, -150); c.rotate(180); c.translate(0, 40)
+    if walk: c.translate(0, -6 * abs(math.sin(t * 8 + phase)))
+    # legs
+    for k, (lx, ph) in enumerate(((-95, 0), (-35, 2), (55, 1), (110, 3))):
+        sw = (16 * math.sin(t * (14 if kick else 9) + ph + phase)) if (walk or kick) else 0
+        lp = skia.Path(); lp.addRRect(skia.RRect.MakeRectXY(skia.Rect(lx - 22 + sw * .4, -60, lx + 22 + sw, -2 + (abs(sw) * .6 if kick else 0)), 18, 18))
+        shape(c, lp, TSKIN if k % 2 else TSKIN_D, 4)
+        for n in range(3): circ(c, lx - 10 + n * 10 + sw, -6 + (abs(sw) * .6 if kick else 0), 3.5, '#F4F0DE', 1.5)
+    # tail
+    poly(c, [(-150, -54), (-196, -40 + 6 * math.sin(t * 5)), (-150, -34)], TSKIN, 3.5)
+    # head + neck (behind the shell rim)
+    if not hide:
+        hy = -108 + bob; hx = 172
+        nk = skia.Path(); nk.moveTo(100, -60); nk.quadTo(140, hy + 10, hx - 20, hy + 26); nk.lineTo(hx - 30, hy - 18); nk.quadTo(130, -100, 96, -100); nk.close()
+        shape(c, nk, TSKIN, 4.5)
+        circ(c, hx, hy, 52, TSKIN, 5)
+        circ(c, hx - 18, hy - 30, 6, TSKIN_D, .1); circ(c, hx + 10, hy - 38, 5, TSKIN_D, .1)
+        _toon_eye(c, hx + 6, hy - 14, 17, eyes, TSKIN, 4)
+        if brow: c.drawLine(hx - 14, hy - 40 - 6 * brow, hx + 24, hy - 40 + 4 * brow, ink(4))
+        if blush: circ(c, hx + 22, hy + 16, 12, '#F28A8A', .1)
+        mx, my = hx + 30, hy + 20
+        if mouth in ('open', 'mid', 'o'):
+            h = {'open': 18, 'mid': 9, 'o': 14}[mouth]; w = 9 if mouth == 'o' else 16
+            oval(c, mx - w, my - h / 2, mx + w, my + h, '#7A2A2A', 3)
+        elif mouth == 'grin':
+            q = skia.Path(); q.moveTo(mx - 24, my - 4); q.quadTo(mx, my + 20, mx + 20, my - 8); q.close(); shape(c, q, '#FFFFFF', 3)
+        elif mouth == 'sad':
+            q = skia.Path(); q.moveTo(mx - 16, my + 8); q.quadTo(mx, my - 4, mx + 14, my + 6); c.drawPath(q, ink(4))
+        elif mouth == 'bite':
+            c.drawLine(mx - 18, my, mx + 20, my - 4, ink(5)); c.drawLine(mx - 18, my - 6, mx - 18, my + 6, ink(3))
+        elif mouth == 'flat': c.drawLine(mx - 14, my + 2, mx + 14, my + 2, ink(4))
+        else:
+            q = skia.Path(); q.moveTo(mx - 18, my); q.quadTo(mx, my + 14, mx + 16, my - 2); c.drawPath(q, ink(4))
+        if tears_ and eyes != 'closed':
+            for k in range(2):
+                yy = hy + ((t * 110 + k * 40) % 70); oval(c, hx + 16, yy, hx + 28, yy + 16, '#9AD4F4', 2)
+        if straw:
+            for k in range(9):
+                a = -2.6 + k * .26; c.drawLine(hx + 40 * math.cos(a), hy - 40 + 30 * math.sin(a) - 10, hx + 70 * math.cos(a), hy - 46 + 50 * math.sin(a) - 10, ink(5, '#E8C25A'))
+        if crown:
+            cw = skia.Path(); cw.moveTo(hx - 34, hy - 40); cw.lineTo(hx - 38, hy - 78); cw.lineTo(hx - 16, hy - 58); cw.lineTo(hx, hy - 86); cw.lineTo(hx + 16, hy - 58)
+            cw.lineTo(hx + 38, hy - 78); cw.lineTo(hx + 34, hy - 40); cw.close(); shape(c, cw, crown, 3.5)
+    # shell
+    sp = skia.Path(); sp.moveTo(-160, -40); sp.cubicTo(-160, -230, 160, -230, 160, -40); sp.close()
+    shape(c, sp, SHELL, 5.5)
+    c.save(); c.clipPath(sp, doAntiAlias=True)
+    for (px, py, r) in ((0, -150, 44), (-86, -110, 40), (86, -110, 40), (-40, -70, 34), (44, -70, 34), (-130, -60, 28), (130, -60, 28)):
+        pp = skia.Path()
+        for k in range(6):
+            a = math.pi / 6 + k * math.pi / 3; (pp.moveTo if k == 0 else pp.lineTo)(px + r * math.cos(a), py + r * math.sin(a))
+        pp.close(); shape(c, pp, SHELL_P, 3.5, ) if False else (c.drawPath(pp, fp(SHELL_P)), c.drawPath(pp, ink(3.5, SHELL_D)))
+    c.restore()
+    c.drawPath(sp, ink(5.5))
+    rect(c, -172, -52, 172, -26, '#D8C070', 4.5, r=12)
+    if hide:
+        for ex in (120, 146): circ(c, ex, -64, 10, '#FFFFFF', 2.5); circ(c, ex + 3, -63, 5, INK, .1)
+    c.restore()
+
+def hans(c, x, y, s=1.0, t=0.0, face=1.0, talk=False, eyes='dot', pose='stand', carry=False, phase=0.0, mood='smile',
+         walk=False, water=None, brow=0.0):
+    """cartoon white swan (संकट / विकट). pose 'stand' (x,y = feet), 'swim' (x,y = water line), 'fly' (x,y = body centre).
+    carry=True (fly): neck bends down and the beak holds a stick at (x + HANS_BEAK_FLY[0]*s*d, y + HANS_BEAK_FLY[1]*s).
+    talk opens the beak. mood smile/worried/angry."""
+    d = 1 if face >= 0 else -1
+    if blink(t, 3.0, phase) and eyes == 'dot': eyes = 'closed'
+    c.save(); c.translate(x, y); c.scale(s * d, s)
+    fly = pose == 'fly'
+    if not fly:
+        c.translate(0, (-135 if pose == 'stand' else -30) + 4 * math.sin(t * 2 + phase))
+        if walk: c.translate(0, -6 * abs(math.sin(t * 8 + phase)))
+    else: c.translate(0, 10 * math.sin(t * 4 + phase))
+    if pose == 'swim' and water is not None: pass
+    # legs (stand)
+    if pose == 'stand':
+        for k, ph in ((-1, 0), (1, math.pi)):
+            sw = 14 * math.sin(t * 9 + ph + phase) if walk else 0
+            c.drawLine(k * 22, 40, k * 22 + sw, 128, ink(7, BEAK)); poly(c, [(k * 22 + sw - 24, 135), (k * 22 + sw + 26, 135), (k * 22 + sw, 118)], BEAK, 3)
+    if fly:
+        wa = 36 * math.sin(t * 7 + phase)
+        c.save(); c.translate(-10, -20); c.rotate(-70 - wa)
+        wg = skia.Path(); wg.moveTo(0, 0); wg.cubicTo(30, -60, 120, -90, 210, -60); wg.cubicTo(160, -40, 120, -10, 0, 30); wg.close(); shape(c, wg, SWAN_D, 4)
+        c.restore()
+    # body
+    bp = skia.Path(); bp.moveTo(-130, -20); bp.cubicTo(-120, -70, 60, -80, 100, -20); bp.cubicTo(110, 40, -40, 60, -100, 30)
+    bp.lineTo(-170, 10 if not fly else -10); bp.lineTo(-120, 0); bp.close(); shape(c, bp, SWAN, 5)
+    # neck + head
+    if fly and carry: nk = [(70, -20), (150, -30), (165, 10)]; hx, hy = 160, 22; bk = 'down'
+    elif fly: nk = [(70, -20), (140, -50), (180, -60)]; hx, hy = 190, -62; bk = 'fwd'
+    else: nk = [(60, -40), (20, -120), (70, -190)]; hx, hy = 80, -200; bk = 'fwd'
+    np_ = skia.Path(); np_.moveTo(nk[0][0] - 10, nk[0][1]); np_.cubicTo(nk[1][0] - 10, nk[1][1], nk[2][0] - 10, nk[2][1], hx - 10, hy)
+    c.drawPath(np_, ink(40, INK)); c.drawPath(np_, ink(31, SWAN))
+    circ(c, hx, hy, 34, SWAN, 4.5)
+    op = (12 if int(t * 9) % 2 == 0 else 4) if talk else 0
+    if bk == 'fwd':
+        circ(c, hx + 22, hy - 4, 9, INK, .1)
+        up = skia.Path(); up.moveTo(hx + 24, hy - 12); up.lineTo(hx + 82, hy + 2 - op * .3); up.lineTo(hx + 26, hy + 6); up.close(); shape(c, up, BEAK, 3)
+        lo = skia.Path(); lo.moveTo(hx + 26, hy + 6); lo.lineTo(hx + 74, hy + 8 + op); lo.lineTo(hx + 24, hy + 16); lo.close(); shape(c, lo, BEAK, 3)
+        ex, ey = hx + 2, hy - 10
+    else:
+        bkp = skia.Path(); bkp.moveTo(hx + 4, hy + 24); bkp.lineTo(HANS_BEAK_FLY[0] + 6, HANS_BEAK_FLY[1]); bkp.lineTo(hx + 30, hy + 14); bkp.close(); shape(c, bkp, BEAK, 3)
+        circ(c, hx + 22, hy + 10, 8, INK, .1); ex, ey = hx + 4, hy - 6
+    _toon_eye(c, ex, ey, 12, eyes, SWAN, 3)
+    if mood == 'worried' or brow: c.drawLine(ex - 14, ey - 18, ex + 12, ey - 24, ink(3.5))
+    if mood == 'angry': c.drawLine(ex - 14, ey - 26, ex + 12, ey - 16, ink(3.5))
+    if not fly:
+        wg = skia.Path(); wg.moveTo(-90, -30); wg.cubicTo(-40, -60, 50, -40, 50, -4); wg.cubicTo(0, 20, -80, 20, -120, 6); wg.close(); shape(c, wg, SWAN_D, 3.5)
+    else:
+        c.save(); c.translate(-10, -20); c.rotate(-110 + wa)
+        wg = skia.Path(); wg.moveTo(0, 0); wg.cubicTo(30, -60, 120, -90, 210, -60); wg.cubicTo(160, -40, 120, -10, 0, 30); wg.close(); shape(c, wg, SWAN, 4)
+        for k in range(3): c.drawLine(80 + k * 40, -40 - k * 5, 120 + k * 40, -30 - k * 6, ink(2.5, SWAN_D))
+        c.restore()
+    c.restore()
+    if pose == 'swim':
+        for k in range(2):
+            r = (t * 50 + k * 60) % 150
+            c.drawOval(skia.Rect(x - (150 + r) * s, y - 8, x + (150 + r) * s, y + 14), ink(3, '#E6F6FC', max(0, 200 - r)))
+
+def danda(c, x0, x1, y, s=1.0):
+    """the stick (लकड़ी) the swans hold"""
+    c.drawLine(x0, y, x1, y, ink(17 * s, INK)); c.drawLine(x0, y, x1, y, ink(11 * s, '#9A6A3A'))
+    for k in range(3): circ(c, x0 + (x1 - x0) * (.2 + .3 * k), y - 2 * s, 3 * s, '#6A4628', .1)
+
+def udaan(c, x, y, s=1.0, t=0.0, gap=520, tortoise=True, open_=False, turtle_kw=None, swan_kw=None, sway=True):
+    """the famous picture: two flying swans holding a stick, Kambu hanging from the middle by his mouth.
+    x,y = the stick's middle point. open_=True: Kambu's mouth is open (he's talking -> he falls; draw him separately)"""
+    if sway: y += 12 * math.sin(t * 2.2)
+    bx, by = HANS_BEAK_FLY
+    for k, xx in enumerate((x - gap / 2, x + gap / 2)):
+        hans(c, xx - bx * s, y - by * s, s, t, face=1, pose='fly', carry=True, phase=k * 1.4, **(swan_kw or {}))
+    danda(c, x - gap / 2 - 30 * s, x + gap / 2 + 30 * s, y, s)
+    if tortoise:
+        kw = dict(turtle_kw or {}); kw.setdefault('eyes', 'dot')
+        kachhua(c, x, y + 4 * s, s * .9, t, pose='hang', mouth='open' if open_ else 'bite', **kw)
+
+def _jungle_trees(c, t, dry=False):
+    lc, lc2 = ('#B8923E', '#C8A24E') if dry else ('#2E7A3E', '#3E9A4A')
+    for (x, y, r) in ((90, 360, 210), (300, 300, 170), (1640, 320, 190), (1850, 380, 200)):
+        rect(c, x - 26, y, x + 26, 760, '#6A4628', 4); circ(c, x, y, r, lc, 6); circ(c, x - r * .3, y - r * .3, r * .55, lc2, .1)
+
+def sarovar(c, t=0.0, mode='green'):
+    """the jungle pond (सरोवर). mode 'green' (full, lotus), 'drying' (low water, brown grass), 'dry' (cracked mud, small puddle).
+    Bank in front: actors stand at y ≈ 1000 (left x < 600 or right x > 1300); in the water (swim) at y ≈ 840"""
+    hot = mode != 'green'
+    if hot: _grad(c, '#F2C27A', '#FBE8C0', 0, 760)
+    else: _grad(c, '#8FD0EC', '#E8F6F4', 0, 760)
+    if hot: sooraj(c, 1500, 170, 90, t)
+    else: cloud(c, 600 + (t * 8) % 300, 160, .8); cloud(c, 1300, 120, .6)
+    for k in range(5): poly(c, [(k * 480 - 100, 720), (k * 480 + 140, 470 + (k % 2) * 60), (k * 480 + 380, 720)], '#9AB87A' if not hot else '#C8B47A', 4)
+    _jungle_trees(c, t, dry=mode == 'dry')
+    rect(c, 0, 700, 1920, 1080, '#7EB86A' if not hot else ('#C8B06A' if mode == 'drying' else '#C8A468'), 0)
+    if mode == 'green':
+        oval(c, 260, 730, 1660, 960, '#4AA0D0', 6, '#2A6E9E')
+        for k in range(10):
+            x0 = 420 + (k * 113 + t * 30) % 1000; yy = 770 + (k % 4) * 40; c.drawLine(x0, yy, x0 + 70, yy, ink(3, '#CDEFFC', 180))
+        for (lx, ly, f) in ((480, 800, True), (1420, 820, False), (1250, 900, True), (650, 910, False)): lotus_pad(c, lx, ly, 1.0, f, t)
+        fish_jump(c, t, 0, 900, 820, .8, 3.4)
+    elif mode == 'drying':
+        oval(c, 260, 730, 1660, 960, '#8A6A44', 5)
+        oval(c, 560, 780, 1360, 920, '#6A9AB0', 4, '#4A7A90')
+    else:
+        oval(c, 260, 730, 1660, 960, '#9A7448', 5)
+        r = random.Random(3)
+        for k in range(26):
+            x0, y0 = r.uniform(340, 1580), r.uniform(760, 930)
+            p = skia.Path(); p.moveTo(x0, y0); p.lineTo(x0 + r.uniform(-40, 40), y0 + r.uniform(-14, 14)); p.lineTo(x0 + r.uniform(-60, 60), y0 + r.uniform(-20, 20))
+            c.drawPath(p, ink(3, '#5A3E22', 200))
+        oval(c, 820, 820, 1100, 880, '#5A4A3A', 3)
+    for (bx, by) in ((140, 1000), (1800, 980), (700, 1050), (1250, 1060)):
+        for k in range(5):
+            c.drawLine(bx + k * 12 - 24, by, bx + k * 16 - 40, by - 40 - (k % 2) * 16, ink(5, '#4E8E3A' if not hot else '#A88A3A'))
+
+def jheel(c, t=0.0, mode='day'):
+    """the big blue lake beyond the mountains (बड़ी नीली झील). mode 'day' | 'eve'. Bank in front (y ≈ 1000)."""
+    if mode == 'eve': _grad(c, '#F29A6A', '#FBE3C0', 0, 700)
+    else: _grad(c, '#7EC6EE', '#E4F6FA', 0, 700)
+    if mode == 'eve': c.drawCircle(1500, 430, 120, fp('#FFD27A', 120, blur=40)); circ(c, 1500, 430, 80, '#FFB86A', 3)
+    else: cloud(c, 400 + (t * 8) % 300, 150, .8); cloud(c, 1400, 110, .7)
+    for k, (x, h, col) in enumerate(((200, 380, '#7A8EB8'), (620, 460, '#8A9EC8'), (1100, 420, '#7A8EB8'), (1560, 500, '#8A9EC8'), (1900, 360, '#7A8EB8'))):
+        poly(c, [(x - 380, 700), (x, 700 - h), (x + 380, 700)], col, 4)
+        poly(c, [(x - 80, 700 - h + 80), (x, 700 - h), (x + 80, 700 - h + 80), (x + 30, 700 - h + 60), (x, 700 - h + 90), (x - 30, 700 - h + 60)], '#FFFFFF', 3)
+    _grad(c, '#5AB4E0', '#2A7AB0', 640, 930)
+    for k in range(16):
+        x0 = (k * 137 + t * 30 * (1 + k % 3)) % 2100 - 90; yy = 680 + (k * 41) % 230; c.drawLine(x0, yy, x0 + 80, yy, ink(3, '#D4F2FC', 170))
+    for (lx, ly, f) in ((420, 760, True), (1500, 800, True), (1100, 880, False), (700, 860, True)): lotus_pad(c, lx, ly, 1.1, f, t)
+    rect(c, 0, 920, 1920, 1080, '#7EB86A', 0); c.drawLine(0, 922, 1920, 922, ink(4))
+    for (bx, by) in ((140, 1000), (1800, 980), (980, 1050)):
+        for k in range(5): c.drawLine(bx + k * 12 - 24, by, bx + k * 16 - 40, by - 40 - (k % 2) * 16, ink(5, '#4E8E3A'))
+
+def aasmaan(c, t=0.0, below='jungle', scroll=None, mode='day'):
+    """high in the sky with the ground far below (jungle / river / village / mountains) scrolling past"""
+    if scroll is None: scroll = t * 60
+    if mode == 'eve': _grad(c, '#F2A06A', '#FBE3C8', 0, 1080)
+    else: _grad(c, '#6EBEEC', '#D8F0FA', 0, 1080)
+    for k in range(6): cloud(c, (k * 460 - scroll * .6) % 2600 - 300, 120 + (k % 3) * 140, .5 + (k % 2) * .25, a=235)
+    g = 800
+    poly(c, [(0, g), (1920, g - 20), (1920, 1080), (0, 1080)], '#8EC46A', 4)
+    r = random.Random(4)
+    for k in range(26):
+        x0 = (k * 150 - scroll) % 3900 - 300; yy = g + 30 + (k * 37) % 220
+        if below == 'mountains': poly(c, [(x0 - 120, yy + 60), (x0, yy - 60), (x0 + 120, yy + 60)], '#8A9EC8', 3)
+        else: circ(c, x0, yy, 22 + (k % 3) * 8, '#3E8A3E', 2.5)
+    if below in ('jungle', 'river'):
+        p = skia.Path(); xx = -scroll % 1600 - 400
+        p.moveTo(xx, 1080); p.cubicTo(xx + 300, 950, xx + 500, 900, xx + 900, 820); c.drawPath(p, ink(22, '#4AA0D0'))
+    if below == 'village':
+        for k in range(8):
+            x0 = (k * 260 - scroll) % 2400 - 200; yy = g + 70 + (k % 3) * 60
+            rect(c, x0 - 30, yy - 30, x0 + 30, yy + 10, '#C89A64', 2.5); poly(c, [(x0 - 38, yy - 26), (x0, yy - 56), (x0 + 38, yy - 26)], '#B8863E', 2.5)
+
+def wind_lines(c, t, x, y, n=5, d=-1, col='#FFFFFF'):
+    for k in range(n):
+        xx = x + d * ((t * 700 + k * 140) % 520); c.drawLine(xx, y + k * 30 - 70, xx + d * 110, y + k * 30 - 70, ink(4, col, 190))
+
+def khargosh(c, x, y, s=1.0, t=0.0, face=1.0, talk=False, eyes='dot', mouth=None, pose='stand', arms='down', phase=0.0,
+             brow=0.0, run=False, sweat=False):
+    """cartoon rabbit (खरगोश). x,y = feet. pose 'stand' | 'run' (stretched, legs spinning) | 'sleep' (lying under a tree)
+    arms: down / wave / hip / point / up"""
+    d = 1 if face >= 0 else -1
+    if mouth is None: mouth = ('open', 'mid', 'smile', 'mid')[int(t * 9) % 4] if talk else 'smile'
+    if blink(t, 2.7, phase) and eyes == 'dot' and pose != 'sleep': eyes = 'closed'
+    if pose == 'sleep': eyes = 'closed'
+    c.save(); c.translate(x, y); c.scale(s * d, s)
+    bob = 4 * math.sin(t * 2.4 + phase)
+    if pose == 'run': bob = 14 * abs(math.sin(t * 14 + phase)); c.rotate(10)
+    if pose == 'sleep':
+        oval(c, -150, -110, 110, 0, RAB, 5); circ(c, -150, -60, 22, '#FFFFFF', 3)
+        hx, hy = 120, -70
+        for k in (-1, 1):
+            ep = skia.Path(); ep.addOval(skia.Rect(hx - 200, hy - 30 + k * 26, hx - 30, hy + 12 + k * 26)); shape(c, ep, RAB, 4)
+        circ(c, hx, hy, 60, RAB, 5)
+        c.drawLine(hx - 6, hy - 8, hx + 18, hy - 8, ink(4)); circ(c, hx + 44, hy + 6, 7, '#E87A8A', .1)
+        q = skia.Path(); q.moveTo(hx + 22, hy + 24); q.quadTo(hx + 34, hy + 32, hx + 44, hy + 22); c.drawPath(q, ink(3.5))
+        c.restore(); return
+    by = -bob
+    # feet / legs
+    for k, ph in ((-1, 0), (1, math.pi)):
+        sw = 34 * math.sin(t * 16 + ph + phase) if pose == 'run' else 0
+        oval(c, k * 30 + sw - 40, -22, k * 30 + sw + 46, 2, RAB_D, 4)
+    # tail
+    circ(c, -66, -90 + by, 24, '#FFFFFF', 3.5)
+    oval(c, -64, -200 + by, 64, -16, RAB, 5); oval(c, -36, -170 + by, 40, -40, '#FFFFFF', .1)
+    # arms
+    hands = {'down': (56, -80), 'wave': (90, -270), 'hip': (64, -110), 'point': (130, -170), 'up': (70, -300)}
+    for back in (True, False):
+        a = 'down' if back and arms != 'up' else arms
+        hx_, hy_ = hands.get(a, hands['down'])
+        if a == 'wave': hx_ += 16 * math.sin(t * 9)
+        if pose == 'run': hx_, hy_ = (40 + 30 * math.sin(t * 16 + (0 if back else 3)), -130)
+        if back: hx_ = -hx_ * .7
+        ap = skia.Path(); ap.moveTo(30 if not back else -30, -160 + by); ap.quadTo((hx_ + 30) / 2 + 10, (-160 + hy_) / 2 + by, hx_, hy_ + by * .5)
+        c.drawPath(ap, ink(17, INK)); c.drawPath(ap, ink(11, RAB)); circ(c, hx_, hy_ + by * .5, 12, RAB, 3)
+    # head + ears
+    hy = -262 + by; fx = 14
+    for k, rr in ((-1, -12), (1, 10)):
+        c.save(); c.translate(k * 26 + fx, hy - 40); c.rotate(rr + (8 * math.sin(t * 3 + phase + k) if pose != 'run' else -40))
+        ep = skia.Path(); ep.addOval(skia.Rect(-22, -170, 22, 0)); shape(c, ep, RAB, 4.5); oval(c, -11, -150, 11, -20, RAB_IN, .1)
+        c.restore()
+    circ(c, fx, hy, 66, RAB, 5)
+    for k in (-1, 1): _toon_eye(c, fx + k * 24, hy - 10, 14, eyes, RAB, 3)
+    if brow: [c.drawLine(fx + k * 24 - 12, hy - 34 - 6 * brow, fx + k * 24 + 12, hy - 34 + (6 * brow if k < 0 else -2), ink(4)) for k in (-1, 1)]
+    circ(c, fx, hy + 18, 9, '#E87A8A', 2)
+    my = hy + 36
+    if mouth in ('open', 'mid', 'o'):
+        h = {'open': 18, 'mid': 9, 'o': 14}[mouth]; oval(c, fx - (8 if mouth == 'o' else 14), my - 2, fx + (8 if mouth == 'o' else 14), my + h, '#7A2A2A', 3)
+    elif mouth == 'grin':
+        q = skia.Path(); q.moveTo(fx - 22, my - 2); q.quadTo(fx, my + 22, fx + 22, my - 2); q.close(); shape(c, q, '#FFFFFF', 3)
+    elif mouth == 'sad':
+        q = skia.Path(); q.moveTo(fx - 14, my + 8); q.quadTo(fx, my - 4, fx + 14, my + 8); c.drawPath(q, ink(4))
+    else:
+        q = skia.Path(); q.moveTo(fx - 14, my); q.quadTo(fx - 6, my + 10, fx, my); q.quadTo(fx + 6, my + 10, fx + 14, my); c.drawPath(q, ink(3.5))
+    rect(c, fx - 9, my, fx + 9, my + 14, '#FFFFFF', 2.5, r=2)
+    for k in (-1, 1):
+        for j in (-1, 1): c.drawLine(fx + k * 30, hy + 22 + j * 6, fx + k * 72, hy + 16 + j * 14, ink(2.5))
+    if sweat: oval(c, fx + 60, hy - 50 + (t * 60) % 40, fx + 74, hy - 30 + (t * 60) % 40, '#9AD4F4', 2)
+    c.restore()
+
+def finish_line(c, x, y, s=1.0, t=0.0, broken=0.0):
+    """two poles with a red ribbon and flags; broken 0..1 = ribbon snapping (winner breaks it)"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    for px in (-230, 230):
+        c.drawLine(px, 0, px, -380, ink(14, '#6A4628'))
+        f = skia.Path(); f.moveTo(px, -380); f.lineTo(px + 90 * (1 if px < 0 else -1) * 0 + 80, -350 + 8 * math.sin(t * 6)); f.lineTo(px, -320); f.close(); shape(c, f, '#E8343A' if px < 0 else '#F2C84A', 3)
+    if broken <= 0:
+        c.drawLine(-230, -170, 230, -170, ink(10, '#E8343A'))
+    else:
+        for sgn in (-1, 1):
+            p = skia.Path(); p.moveTo(sgn * 230, -170); p.quadTo(sgn * 150, -100 * broken - 170 + 160 * broken, sgn * (230 - 200 * (1 - broken * .4)), -170 + 150 * broken)
+            c.drawPath(p, ink(10, '#E8343A'))
+    dtext_ok = False
+    c.restore()
+
+def daud_path(c, t=0.0, mode='day'):
+    """race track through the jungle: start/finish lane in the middle, spectators' grass"""
+    jungle_path(c, t, mode)

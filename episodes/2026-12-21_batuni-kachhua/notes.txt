@@ -1,0 +1,20 @@
+2026-12-21 (Mon) — unattended run decisions
+- CURRENT MODE rotation: last KAHANI = राजा-महाराजा: तेनालीराम और चोर (2026-12-20) → today पंचतंत्र. queue/ had nothing new.
+  Picked बातूनी कछुआ और दो हंस (next in the DAILY_RUN list). Next run: अकबर-बीरबल (हथेली पर बाल क्यों नहीं — next not-done किस्सा).
+  Next पंचतंत्र day: खरगोश और शेर (कुएँ वाली) — khargosh() now exists.
+- Story faithfully (Panchatantra Book 1): pond tortoise Kambu (कम्बुग्रीव) + swans संकट & विकट; drought dries the pond; swans plan to fly to a far lake;
+  Kambu's stick plan; warning "don't open your mouth"; over a village the children shout and tease; Kambu answers and falls.
+  KID-FRIENDLY CHANGE: in the old text the tortoise dies. Here he lands in a farmer's haystack unhurt, says sorry, the kids say sorry for teasing,
+  the swans give him a second chance, he keeps quiet (even when crows tease) and they reach the big lake. Honest line in the description.
+- Script ~960 words, 8 chapters → voice 7:20 + 12 s end-screen tail ≈ 7:32.
+- Demand: vidIQ (Portuguese mirror; English URL timed out), Moral Stories in Hindi as of 2026-12-20: 3.06M subs, top animal tales 45.61M / 40.79M,
+  "खरगोश और कछुआ साइकिल रेस" 20.37M. See sources.md.
+- New in tools/cartoon.py (committed): kachhua() tortoise (poses stand/hang/flip, bite mouth, hide in shell, straw hat, crown, tears, walk, kick),
+  hans() swan (stand/swim/fly, carry=True holds a stick), danda (stick), udaan() (the two swans + stick + hanging tortoise), sarovar() pond
+  (green/drying/dry), jheel() big mountain lake (day/eve), aasmaan() sky with ground scrolling below (jungle/river/village/mountains), wind_lines,
+  khargosh() rabbit (stand/run/sleep, arms), finish_line (ribbon breaks), daud_path.
+- Short = separate classic "खरगोश और कछुआ" race (hook question, rabbit sleeps, tortoise wins, सीख: धीरे पर लगातार + घमंड मत करो); 37.5 s voice at speed 1.18
+  (≈38.5 s total). Last line = "बातूनी कछुए की पूरी कहानी देखो, नीचे लिंक पर! किस्सा-कोठरी." + end card with thumbnail.jpg; last scene shows the flying trio.
+  Feet on GS, stills checked inside the 420..1500 square.
+- Thumbnails: thumbnail.jpg (1280x720: two shocked swans, Kambu hanging with his mouth open; "मुँह मत खोलना!" / "बातूनी कछुआ");
+  short_thumbnail.jpg (1080x1920: grinning rabbit pointing, determined tortoise; "कौन जीतेगा? / खरगोश या कछुआ?" inside 420..1500).
