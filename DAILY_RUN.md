@@ -171,7 +171,7 @@ bash setup.sh && source .studio/env.sh
 
 ## 3. Voice and timings (~8 min)
 ```bash
-python3 $CHS_ENGINE/../scripts/voice.py script.txt vo.wav --voice hf_alpha --lang hi
+python3 $CHS_ENGINE/../scripts/voice.py script.txt vo.wav --voice <video_voice from daily_style.py> --lang hi
 ```
 - Voice: rotate as `tools/daily_style.py` says (owner 2026-12-21: male and female voices, different every day).
 - **Background music (every video):** one track in the episode's `music/` folder before rendering — from `tools/music_gen.py` or errigal, as `tools/daily_style.py` says. The engine loops it, levels it and ducks it under the voice, replacing the generated score. Don't commit the episode's `music/` copy.
