@@ -29,11 +29,26 @@ K_ = SH / 1080.0          # set scale so a 1080-tall set fills 1920
 GS = 830                  # ground line for characters in Shorts (Instagram-safe)
 SUB_Y, TITLE_Y = 450, 270    # subtitles at the top of the central square (above the heads), title just above it
 
+STYLES = {   # rotate daily so the Shorts never look templated (owner 2026-12-21)
+    'classic': dict(font=SERIF, sub_size=84, accent='#120A04', button='#E8343A'),          # dark box, cream text (the old look)
+    'pill':    dict(font=SERIF, sub_size=80, accent='#2E8A3E', button='#2E8A3E'),          # white pill, dark text, coloured rim
+    'karaoke': dict(font=CINZEL, sub_size=92, accent='#FFD600', button='#7A3AA8'),         # no box, outlined words, spoken word turns yellow
+    'sticker': dict(font=SERIF, sub_size=80, accent='#FFD600', button='#E8602A'),          # tilted yellow sticker with a hard shadow
+}
+
+def outlined(c, s, x, y, size, tf, col, align='center', r=8, a=255):
+    """text with a thick dark outline (drawn as offset copies)"""
+    for k in range(16):
+        ang = k * math.pi / 8; dtext(c, s, x + r * math.cos(ang), y + r * math.sin(ang), size, tf, '#120A04', align, a)
+    dtext(c, s, x, y, size, tf, col, align, a)
+
 def _norm(s): return re.sub(r'[^a-z0-9ऀ-ॿ]+', ' ', s.lower()).strip()
 
 class Short:
-    def __init__(self, folder, script, voice='hf_alpha', speed=1.05, remake=False):
-        self.dir = folder; self.scenes = []; self.titles = []
+    def __init__(self, folder, script, voice='hf_alpha', speed=1.05, remake=False, style='classic'):
+        """style: look of subtitles / title / end card, one of STYLES (rotate it daily, see tools/daily_style.py)"""
+        self.dir = folder; self.scenes = []; self.titles = []; self.style = style
+        assert style in STYLES, f'style must be one of {sorted(STYLES)}'
         vo, wj = os.path.join(folder, 'short_vo.wav'), os.path.join(folder, 'short_words.json')
         if remake or not os.path.exists(wj):
             import tempfile, shutil
@@ -80,7 +95,7 @@ class Short:
         pulse = 1 + .05 * math.sin(t * 7)
         c.save(); c.translate(0, h / 2 + 105); c.scale(pulse, pulse)
         bw = tw(label, 70, SERIF) + 170
-        c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(-bw / 2, -62, bw / 2, 62), 62, 62), fp('#E8343A', 255 * a))
+        c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(-bw / 2, -62, bw / 2, 62), 62, 62), fp(STYLES[self.style]['button'], 255 * a))
         dtext(c, label, -38, 24, 70, SERIF, '#FFFFFF', 'center', 255 * a, wght=700)
         tx = bw / 2 - 80; tri = skia.Path(); tri.moveTo(tx - 16, -26); tri.lineTo(tx + 26, 0); tri.lineTo(tx - 16, 26); tri.close()
         c.drawPath(tri, fp('#FFFFFF', 255 * a))
@@ -93,6 +108,48 @@ class Short:
         c.save(); c.translate(SW / 2, SH / 2); c.scale(K_ * z, K_ * z); c.translate(-cx, -cy); draw(c, t); c.restore()
 
     def _subs(self, c, t):
+        if self.style != 'classic': return self._subs_styled(c, t)
+        return self._subs_classic(c, t)
+
+    def _chunks_(self):
+        if not hasattr(self, '_chunks'):
+            self._chunks = []; cur = []
+            n = 3 if self.style == 'karaoke' else 4
+            for w in self.words:
+                cur.append(w)
+                if len(cur) >= n or w[2].endswith(('.', '?', '!', ',')): self._chunks.append(cur); cur = []
+            if cur: self._chunks.append(cur)
+        return self._chunks
+
+    def _subs_styled(self, c, t):
+        st = STYLES[self.style]
+        for ch in self._chunks_():
+            if ch[0][0] - .05 <= t <= ch[-1][1] + .15:
+                ws = [w[2].rstrip('.,') for w in ch]; s = ' '.join(ws)
+                size = st['sub_size']
+                while tw(s, size, st['font']) > SW - 140: size -= 4
+                if self.style == 'karaoke':      # no box: white words, the word being spoken turns yellow, thick outline
+                    sp = tw(' ', size, st['font']); widths = [tw(w, size, st['font']) for w in ws]
+                    x = SW / 2 - (sum(widths) + sp * (len(ws) - 1)) / 2
+                    for w, wd, wt in zip(ws, widths, ch):
+                        on = wt[0] - .05 <= t <= wt[1] + .05
+                        outlined(c, w, x + wd / 2, SUB_Y + size * .95, size * (1.08 if on else 1), st['font'], '#FFD600' if on else '#FFFFFF', 'center', 9)
+                        x += wd + sp
+                    return
+                w_ = tw(s, size, st['font']) + 80; y0 = SUB_Y
+                if self.style == 'pill':
+                    c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(SW / 2 - w_ / 2, y0, SW / 2 + w_ / 2, y0 + size + 54), (size + 54) / 2, (size + 54) / 2), fp('#FFFFFF', 240))
+                    c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(SW / 2 - w_ / 2, y0, SW / 2 + w_ / 2, y0 + size + 54), (size + 54) / 2, (size + 54) / 2), ink(6, st['accent']))
+                    dtext(c, s, SW / 2, y0 + size * .98, size, st['font'], '#2A1D12', 'center', 255)
+                elif self.style == 'sticker':
+                    c.save(); c.translate(SW / 2, y0 + (size + 50) / 2); c.rotate(-2.5)
+                    c.drawRect(skia.Rect(-w_ / 2 + 10, -(size + 50) / 2 + 10, w_ / 2 + 10, (size + 50) / 2 + 10), fp('#120A04', 200))
+                    c.drawRect(skia.Rect(-w_ / 2, -(size + 50) / 2, w_ / 2, (size + 50) / 2), fp(st['accent']))
+                    c.drawRect(skia.Rect(-w_ / 2, -(size + 50) / 2, w_ / 2, (size + 50) / 2), ink(5, '#120A04'))
+                    dtext(c, s, 0, size * .42, size, st['font'], '#120A04', 'center', 255); c.restore()
+                return
+
+    def _subs_classic(self, c, t):
         # chunks of up to 4 words, split at sentence ends
         if not hasattr(self, '_chunks'):
             self._chunks = []; cur = []
@@ -118,6 +175,8 @@ class Short:
             c.saveLayerAlpha(None, int(255 * ease((t - self.scenes[i][0]) / .35))); self._draw_scene(c, i, t); c.restore()
         else: self._draw_scene(c, i, t)
         for (s, until, sub) in self.titles:
+            if t < until + .4 and self.style != 'classic':
+                self._title_styled(c, t, s, until, sub); continue
             if t < until + .4:
                 a = min(1, (until + .4 - t) / .4)
                 size = 120
@@ -127,6 +186,24 @@ class Short:
                 if sub: dtext(c, sub, SW / 2, TITLE_Y + 120 + size, 54, SERIF, '#FFFFFF', 'center', 255 * a, wght=600)
         self._endcard(c, t)
         self._subs(c, t)
+
+    def _title_styled(self, c, t, s, until, sub):
+        st = STYLES[self.style]; a = min(1, (until + .4 - t) / .4); pop_ = .7 + .3 * ease(min(1, t / .35))
+        size = 124
+        while tw(s, size, CINZEL) > SW - 140: size -= 6
+        c.save(); c.translate(SW / 2, TITLE_Y + 40 + size / 2); c.scale(pop_, pop_)
+        if self.style == 'karaoke':
+            outlined(c, s, 0, size * .4, size, CINZEL, '#FFD600', 'center', 12, 255 * a)
+        elif self.style == 'pill':
+            w_ = tw(s, size, CINZEL) + 110
+            c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(-w_ / 2, -size * .62, w_ / 2, size * .62), size * .62, size * .62), fp(st['accent'], 255 * a))
+            dtext(c, s, 0, size * .38, size, CINZEL, '#FFFFFF', 'center', 255 * a)
+        else:
+            c.rotate(-3); w_ = tw(s, size, CINZEL) + 90
+            c.drawRect(skia.Rect(-w_ / 2 + 12, -size * .6 + 12, w_ / 2 + 12, size * .6 + 12), fp('#120A04', 210 * a))
+            c.drawRect(skia.Rect(-w_ / 2, -size * .6, w_ / 2, size * .6), fp('#FFFFFF', 255 * a))
+            dtext(c, s, 0, size * .38, size, CINZEL, '#D94F4A', 'center', 255 * a)
+        c.restore()
 
     def still(self, t, out):
         s = skia.Surface(SW, SH); self.frame(s.getCanvas(), t); s.makeImageSnapshot().save(out, skia.kPNG)

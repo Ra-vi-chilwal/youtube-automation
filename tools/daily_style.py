@@ -1,0 +1,56 @@
+"""Today's variety plan (owner 2026-12-21: no templated look — change voice, music and Short look every day).
+
+    python3 ~/yt/tools/daily_style.py [YYYY-MM-DD] [series]
+    series: panchatantra | akbar | pari | betaal | raja   (today's series from the CURRENT MODE rotation)
+
+Prints (and as JSON with --json) which voice, music, Short look, narration device and Short hook to use.
+Rotations have different lengths, so the same combination does not come back for weeks.
+Follow it, and write the plan into notes.txt and the done.txt line ("style: ...").
+"""
+import sys, json, datetime
+
+VOICES = ['hf_alpha', 'hm_psi', 'hf_beta', 'hm_omega']                     # F, M, F, M (Kokoro Hindi voices)
+SHORT_LOOKS = ['pill', 'karaoke', 'sticker', 'classic', 'karaoke', 'pill', 'sticker']
+MUSIC = {
+    'panchatantra': ['bansuri', 'marimba', 'ukulele', 'errigal'],
+    'akbar':        ['marimba', 'sitar', 'ukulele', 'errigal'],
+    'pari':         ['musicbox', 'bansuri', 'ukulele'],
+    'betaal':       ['rahasya', 'sitar', 'rahasya', 'errigal'],
+    'raja':         ['sitar', 'marimba', 'bansuri', 'errigal'],
+}
+NARRATION = [
+    'सीधा कथावाचक (warm storyteller, the classic way)',
+    'दादी/नानी सुनाती है: a cartoon दादी opens and closes the film with 2-3 kids around her (use DADI-style specs), the tale in between',
+    'कहानी का एक किरदार ख़ुद सुनाता है (first person: "मैं हूँ कम्बू कछुआ..."), still kid-friendly',
+    'बच्चों से बात करता कथावाचक: asks the viewer 2-3 small questions during the story ("बताओ, अब क्या होगा?") and pauses',
+    'कहानी की कोई चीज़ सुनाती है (पेड़, नदी, चाँद, सिंहासन, कुआँ...) as a friendly narrator',
+]
+SHORT_HOOKS = [
+    'सवाल से शुरू (a question in the first 1-2 s)',
+    'किरदार सीधे कैमरे से बात करता है (a character speaks to the viewer first)',
+    'सबसे मज़ेदार पल पहले, फिर "ये कैसे हुआ?" (start on the funniest moment, then rewind)',
+    'पहेली: tell the setup, ask "बताओ आगे क्या होगा?", 1 s pause, then the twist',
+    'गिनती/रेस: a countdown or race against time drives the Short',
+]
+
+def plan(day, series):
+    i = (day - datetime.date(2026, 12, 22)).days
+    v = VOICES[i % 4]; sv = VOICES[(i + 1) % 4]             # the Short always has the other gender
+    mus = MUSIC.get(series, MUSIC['panchatantra']); m = mus[(i // 5) % len(mus)]; sm = mus[(i // 5 + 1) % len(mus)]
+    return dict(date=day.isoformat(), series=series, video_voice=v, short_voice=sv,
+                video_music=m, short_music=sm, music_seed=int(day.strftime('%Y%m%d')),
+                short_look=SHORT_LOOKS[i % len(SHORT_LOOKS)], narration=NARRATION[i % len(NARRATION)],
+                short_hook=SHORT_HOOKS[(i * 2 + 1) % len(SHORT_HOOKS)])
+
+if __name__ == '__main__':
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    day = datetime.date.fromisoformat(args[0]) if args else datetime.date.today()
+    p = plan(day, args[1] if len(args) > 1 else 'panchatantra')
+    if '--json' in sys.argv: print(json.dumps(p, ensure_ascii=False)); sys.exit()
+    for k, v in p.items(): print(f'{k:12s} {v}')
+    print('\nHow to use:')
+    print(f"  voice : python3 $CHS_ENGINE/../scripts/voice.py script.txt vo.wav --voice {p['video_voice']} --lang hi")
+    print(f"  short : Short(D, 'short_script.txt', voice='{p['short_voice']}', style='{p['short_look']}', speed=1.18)")
+    for kind, m in (('music/ (video)', p['video_music']), ('short music', p['short_music'])):
+        if m == 'errigal': print(f'  {kind}: cp ~/yt/music/errigal.mp3   (credit: Kevin MacLeod, CC BY 4.0)')
+        else: print(f"  {kind}: python3 ~/yt/tools/music_gen.py {m} <file>.mp3 --seed {p['music_seed']}   (credit: original music made for Kissa-Kothri)")

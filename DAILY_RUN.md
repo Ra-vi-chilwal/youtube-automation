@@ -4,6 +4,27 @@ You run unattended in a fresh cloud session every morning for Ravindar's **Hindi
 
 Time budget: about 2.5 hours in total. The render itself takes ~40 minutes for 10 minutes of film.
 
+## ★★ VARIETY RULES (owner 2026-12-21) — apply on top of CURRENT MODE, every day
+Shorts from 2026-12-18 on got "Shown in feed" ≈ 2-3 (YouTube didn't distribute them). YouTube confirmed a Shorts 0-views issue on 2026-12-21,
+and its July 2026 policy says "generic, repetitive, or template-based content … with little variation from video to video" can't be monetized.
+Owner agreed: **never look templated — change voice, music and the Short's look every day. Keep the same 5 series (owner's answer 2026-12-21: "5 hi rakho").**
+1. First run `python3 ~/yt/tools/daily_style.py <today> <series>` (series = panchatantra | akbar | pari | betaal | raja). Follow its plan exactly:
+   - **Voice:** video `--voice <video_voice>`, Short `Short(..., voice=<short_voice>)` — the Short always uses the other gender.
+     4 Kokoro Hindi voices rotate: hf_alpha (F), hm_psi (M), hf_beta (F), hm_omega (M). (This replaces the old "only hf_alpha" rule.)
+   - **Music:** `python3 ~/yt/tools/music_gen.py <style> music/bg.mp3 --seed <music_seed>` (original, synthesized in code: bansuri, marimba,
+     musicbox, sitar, rahasya, ukulele) or `errigal` when the plan says so. Put only ONE track in the episode's `music/`; the Short gets its own
+     (`short_music`) passed to `sh.render(music=...)`. Credit line in upload.txt: "Music: original background music made for Kissa-Kothri."
+     (keep the Kevin MacLeod line only when errigal is used).
+   - **Short look:** `Short(..., style=<short_look>)` — classic / pill / karaoke / sticker (subtitles, title and end-card button change).
+   - **Narration device** (long video) and **Short hook format**: write the script that way (they rotate: storyteller / दादी / a character in
+     first person / talking to the kids / an object narrates; Short: question / character to camera / funniest moment first / पहेली / race).
+   - Vary scenes too: don't reuse the same opening line ("आज की कहानी है") or the same title card every day; use the plan's device.
+2. **Shorts = famous tales** with instant recognition (the ones that worked: टोपी चोर बंदर 1.1k, लकीर छोटी करो 555, सबसे कोमल रानी 331; obscure ones
+   got ~5). Pick the best-known short tale of the series.
+3. **Research the platform, not only topic demand:** each run, one WebSearch for current YouTube Shorts issues / policy changes (e.g. "YouTube Shorts
+   views issue <month year>") and note what you found in notes.txt; if there's a known issue, mention it in the delivery message.
+4. Record the plan in notes.txt and append `| style: <video_voice>/<short_voice>, music <video_music>/<short_music>, look <short_look>` to the done.txt line.
+
 ## ★ CURRENT MODE (owner's decision, 2026-12-15) — read this first, it overrides the rest
 **Every day: one fully-CARTOON Hindi kahani for kids (long video) + one YouTube Short. No history videos, and NO more
 "लालची ___ वाला / गाँव में ___" village-comedy stories — the owner found them boring (2026-12-15: "ye bhut boring stories h").
@@ -152,8 +173,8 @@ bash setup.sh && source .studio/env.sh
 ```bash
 python3 $CHS_ENGINE/../scripts/voice.py script.txt vo.wav --voice hf_alpha --lang hi
 ```
-- Voice is **hf_alpha** (female), the owner's choice since 2026-12-02. Don't switch back to hm_omega.
-- **Background music (from 2026-12-03, every video):** `mkdir -p music && cp ~/yt/music/errigal.mp3 music/` in the episode folder before rendering. The engine loops it, levels it and ducks it under the voice, replacing the generated score. Don't commit the episode's `music/` copy.
+- Voice: rotate as `tools/daily_style.py` says (owner 2026-12-21: male and female voices, different every day).
+- **Background music (every video):** one track in the episode's `music/` folder before rendering — from `tools/music_gen.py` or errigal, as `tools/daily_style.py` says. The engine loops it, levels it and ducks it under the voice, replacing the generated score. Don't commit the episode's `music/` copy.
 This writes `vo.wav`, `words.json` (word timings, in the script's own words, so `T('<exact Hindi phrase>')` works) and `chapters.json`.
 
 ## 4. Pictures (15–30 per film)
