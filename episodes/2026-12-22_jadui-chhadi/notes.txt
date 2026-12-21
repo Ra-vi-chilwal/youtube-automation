@@ -1,0 +1,25 @@
+2026-12-22 (Tue) — unattended run decisions
+- CURRENT MODE rotation: last KAHANI = पंचतंत्र (2026-12-21) → today अकबर-बीरबल. queue/ had nothing new.
+- daily_style.py 2026-12-22 akbar: video voice hf_alpha, Short voice hm_psi; music marimba (video) / sitar (Short), seed 20261222;
+  Short look "pill"; narration = सीधा कथावाचक; Short hook = character speaks to the camera (Birbal: "मेरी हथेली देखो!").
+- Topic: "जादुई छड़ी" (the stick that grows on the thief). The DAILY_RUN list order is "roughly"; the next items (हथेली पर बाल, बैंगन की तारीफ़)
+  are one-joke किस्से too short for a 7-min video, so हथेली पर बाल became today's Short (it is very famous = Shorts rule 2) and जादुई छड़ी
+  (a full suspense story) the video. Next अकबर-बीरबल day: बैंगन की तारीफ़ (maybe paired) or कुएँ का पानी किसका.
+- Plot told faithfully (equal sticks, "the thief's stick grows two fingers overnight", the thief cuts his, caught). Kid-friendly framing ours:
+  the stolen thing is Akbar's ring from his mother; five named servants (गोपाल, शंभू, मोती, छगन, लखन); no knife shown (a piece just snaps off
+  with "कट!"); Lakhan confesses, the ring is found in a flower pot, Birbal asks for a second chance, Akbar makes him the palace gardener. Said in the description.
+  Opening line changed from the usual "आज की कहानी है" to "तो सुनो, ये है अकबर बीरबल का मज़ेदार किस्सा".
+- Script ~937 words, 6 chapters → voice 7:30 + 12 s end-screen tail ≈ 7:42.
+- Demand (sources.md): Kahaniyaan (Nexlev, Dec 21 2026) 1.28M subs / 470.1M views, Akbar-Birbal among its topics; Qoruz "Akbar Birbal
+  Series - Hindi" 660K subs (Dec 2026). vidIQ pages could not be fetched today (permission prompt timed out in the unattended run).
+- Platform check: WebSearch "YouTube Shorts views issue December 2026" found nothing newer than the Sept 2026 Shorts-drop reports; see sources.md.
+- New in tools/cartoon.py (committed): GOPAL, SHAMBHU, MOTI, CHHAGAN, LAKHAN servants; hand_xy() (hand position of an actor); chhadi() stick
+  (glow, hand over it); angoothi() ruby ring; chauki(); gamla() flower pot (dug= ring rises out); palang() bed; shahi_kamra() Akbar's bedroom
+  (day/night); mahal_aangan() palace courtyard; sevak_kothri() servants' room at night (smiling moon); hatheli() big open palm.
+- episode.py: thought() now draws its inner picture as a full 1920x1080 frame scaled into the bubble (easier to reuse sets inside).
+- Short = separate Akbar-Birbal tale "हथेली पर बाल क्यों नहीं?" (Birbal to camera; three answers; सीख: जलने वाले बस हाथ मलते रह जाते हैं);
+  last line = "बीरबल की जादुई छड़ी की पूरी कहानी देखो, नीचे लिंक पर! किस्सा-कोठरी." + end card with thumbnail.jpg.
+  Trimmed to fit ≤40 s at speed 1.18. Feet on GS, everything within cx ± 280; stills checked with the 420..1500 square.
+- Thumbnails: thumbnail.jpg (1280x720: smug Birbal with glowing stick, shocked Akbar, nervous Lakhan; "चोर कौन?" / "जादुई छड़ी");
+  short_thumbnail.jpg (1080x1920: Birbal + open palm + shocked Akbar; "हथेली पर बाल / क्यों नहीं?" inside 420..1500).
+- Short renders at 40.07 s (voice 39.3 s + end tail) — at the 40 s limit; accepted.

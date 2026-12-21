@@ -3993,3 +3993,123 @@ def finish_line(c, x, y, s=1.0, t=0.0, broken=0.0):
 def daud_path(c, t=0.0, mode='day'):
     """race track through the jungle: start/finish lane in the middle, spectators' grass"""
     jungle_path(c, t, mode)
+
+
+# ================================================================ 2026-12-22 जादुई छड़ी (Akbar-Birbal): servants, sticks, ring, palace rooms, palm
+GOPAL = dict(SERVANT, **_c('#5A8EC8'), pagdi='#3A6EA8', jama='#E2ECF6')
+SHAMBHU = dict(SERVANT, **_c('#C8A04A'), pagdi='#A8802A', jama='#F4ECD6', moustache=True)
+MOTI = dict(SERVANT, skin=SKIN2, skin_d=SKIN2_D, **_c('#D97A9A'), pagdi='#B85A7A', jama='#F8E4EA')
+CHHAGAN = dict(SERVANT, **_c('#8A8A8A'), pagdi='#5A5A5A', jama='#ECECEC', moustache=True)
+LAKHAN = dict(SERVANT, skin=SKIN2, skin_d=SKIN2_D, **_c('#7E5A3A'), pagdi='#C8402A', jama='#F2E2CC', moustache=True)
+
+def hand_xy(x, y, s, arm='down', side=1):
+    """screen position of a character's hand (side -1 = arms[0], +1 = arms[1]) for actor(c, x, y, s, ...)"""
+    from core import ARM
+    hx_, hy_ = ARM[arm][1]
+    return x + (hx_ if side < 0 else -hx_) * s, y + hy_ * s
+
+def chhadi(c, x, y0, y1, s=1.0, hand=None, skin=SKIN, glow=False, t=0.0):
+    """a wooden stick standing from y0 (bottom) up to y1 (top) at x; hand=(hx, hy) draws the hand over it"""
+    w = 16 * s
+    if glow: c.drawRect(skia.Rect(x - 3 * w, y1 - 20, x + 3 * w, y0), fp('#BFA8FF', 60 + 40 * math.sin(t * 5), blur=20 * s))
+    rect(c, x - w / 2, y1, x + w / 2, y0, '#A8743E', max(2.5, 4 * s), r=w / 2)
+    for k in range(3): c.drawLine(x - w / 4, y1 + (y0 - y1) * (.2 + .3 * k), x + w / 4, y1 + (y0 - y1) * (.25 + .3 * k), ink(2 * s, '#7A4E24'))
+    if hand: circ(c, hand[0], hand[1], 13 * s, skin, max(2.5, 4.2 * s))
+
+def angoothi(c, x, y, s=1.0, t=0.0, glow=True):
+    """gold ring with a red diamond (x, y = ring centre)"""
+    if glow: c.drawCircle(x, y - 40 * s, 110 * s, fp('#FFE08A', 90 + 40 * math.sin(t * 4), blur=34 * s))
+    c.save(); c.translate(x, y); c.scale(s, s)
+    o = skia.Path(); o.setFillType(skia.PathFillType.kEvenOdd); o.addOval(skia.Rect(-60, -50, 60, 50)); o.addOval(skia.Rect(-42, -34, 42, 34))
+    shape(c, o, '#F2C84A', 4)
+    p = skia.Path(); p.moveTo(-30, -52); p.lineTo(30, -52); p.lineTo(44, -78); p.lineTo(0, -118); p.lineTo(-44, -78); p.close(); shape(c, p, '#D92A3A', 4)
+    poly(c, [(-14, -64), (0, -100), (10, -78)], '#FF8A9A', 0.1)
+    c.restore()
+    for k in range(4):
+        a = t * 2.2 + k * 1.57; sx_, sy_ = x + 95 * s * math.cos(a), y - 50 * s + 60 * s * math.sin(a)
+        c.drawLine(sx_ - 10 * s, sy_, sx_ + 10 * s, sy_, ink(3, '#FFFFFF')); c.drawLine(sx_, sy_ - 10 * s, sx_, sy_ + 10 * s, ink(3, '#FFFFFF'))
+
+def chauki(c, x, y, s=1.0):
+    """small low carved table (y = floor)"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    for xx in (-110, 90): rect(c, xx, -90, xx + 20, 0, '#7A4E24', 4)
+    rect(c, -140, -120, 140, -86, '#A8743E', 5, r=8); c.drawLine(-120, -103, 120, -103, ink(2.5, '#C9A227'))
+    c.restore()
+
+def gamla(c, x, y, s=1.0, t=0.0, dug=0.0):
+    """big clay flower pot with a rose plant; dug>0 shows the ring coming out of the soil"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    for k, (dx, h) in enumerate(((-40, 210), (0, 260), (44, 220))):
+        c.drawLine(dx * .3, -150, dx, -150 - h, ink(6, '#3E7A2E'))
+        for j in (.4, .7): oval(c, dx * j - 28, -150 - h * j - 12, dx * j + 6, -150 - h * j + 10, '#5EA040', 3)
+        circ(c, dx, -150 - h, 26, ('#D94F4A', '#F27A9A', '#D94F4A')[k], 3.5); circ(c, dx, -150 - h, 10, '#B3262A', 2)
+    p = skia.Path(); p.moveTo(-120, -160); p.lineTo(120, -160); p.lineTo(90, 0); p.lineTo(-90, 0); p.close(); shape(c, p, '#C8703A', 5)
+    rect(c, -134, -178, 134, -150, '#B05E2A', 5, r=8); oval(c, -110, -180, 110, -158, '#5A3A22', 3)
+    c.restore()
+    if dug > 0: angoothi(c, x, y - 190 * s - 70 * s * ease(min(1, dug)), .55 * s, t)
+
+def palang(c, x, y, s=1.0):
+    """royal bed with pillows (y = floor)"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    for xx in (-300, 280): rect(c, xx, -340, xx + 24, 0, '#C9A227', 4)
+    rect(c, -310, -200, 310, -120, '#8A3A2A', 5, r=12); rect(c, -300, -236, 300, -196, '#F4EBD6', 4, r=16)
+    oval(c, -280, -300, -120, -220, '#E8708E', 4); oval(c, -150, -290, 10, -220, '#F2C84A', 4)
+    poly(c, [(-330, -340), (0, -400), (330, -340)], '#B3262A', 5)
+    c.restore()
+
+def shahi_kamra(c, t=0.0, night=False, chauki_x=1380, curtain=True):
+    """Akbar's bedroom in the palace: arches, a curtain, a bed at left, a small chauki (table) at chauki_x"""
+    _grad(c, '#2A2448' if night else '#F6E2B8', '#4A3A5A' if night else '#EBCB92', 0, 760)
+    for i, x in enumerate((180, 1740)): _arch(c, x, 760, 240, 520, '#3A3058' if night else '#F9EDD2', '#C9A227')
+    w = skia.Path(); w.moveTo(860, 560); w.lineTo(860, 300); w.quadTo(960, 180, 1060, 300); w.lineTo(1060, 560); w.close()
+    shape(c, w, '#1A2A58' if night else '#9FD3E6', 6)
+    if night:
+        c.save(); c.clipPath(w, doAntiAlias=True); _stars(c, t, n=10, y1=560); c.restore()
+    if curtain:
+        for sx in (-1, 1):
+            cp = skia.Path(); x0 = 960 + sx * 140; cp.moveTo(x0, 200); cp.lineTo(x0 + sx * 120, 200); cp.lineTo(x0 + sx * 150, 640); cp.quadTo(x0 + sx * 60, 600, x0, 640); cp.close()
+            shape(c, cp, '#7A3E8E', 4)
+            for k in range(3): c.drawLine(x0 + sx * (30 + k * 30), 210, x0 + sx * (40 + k * 34), 620, ink(2.5, '#5A2A6E'))
+    rect(c, 0, 760, 1920, 1080, '#B3262A', 0)
+    for k in range(6): c.drawLine(0, 800 + k * 46, 1920, 800 + k * 46, ink(3, '#C9A227', 110))
+    palang(c, 430, 800, .9)
+    if chauki_x is not None: chauki(c, chauki_x, 790, .9)
+    if night: c.drawRect(skia.Rect(0, 0, 1920, 1080), fp('#0A0A30', 70))
+
+def mahal_aangan(c, t=0.0, mode='day'):
+    """palace courtyard: sandstone walls with arches, a garden row of flower pots, open sky"""
+    _grad(c, '#9FD3E6' if mode == 'day' else '#F4B47A', '#F4E6C8', 0, 760)
+    if mode == 'day': circ(c, 1700, 150, 64, '#FFE08A', 4)
+    cloud(c, 380 + (t * 8) % 200, 150, .9)
+    rect(c, 0, 380, 1920, 760, '#D9825A', 5)
+    for x in range(120, 1920, 280): _arch(c, x, 700, 150, 260, '#F3D9B0', '#9E3E26')
+    for x in range(0, 1920, 60): rect(c, x + 8, 350, x + 44, 384, '#C65A3A', 3)
+    rect(c, 0, 760, 1920, 1080, '#E8D2A8', 0)
+    for k in range(10): c.drawLine(k * 220, 760, k * 220 - 160, 1080, ink(2.5, '#C8A878', 150))
+
+def sevak_kothri(c, t=0.0, moon_smile=True):
+    """servants' room at night: lamp glow, a window with a smiling moon, mats on the floor"""
+    _grad(c, '#3E3048', '#5A4A5E', 0, 760)
+    rect(c, 1260, 200, 1620, 500, '#13204A', 6)
+    c.save(); c.clipRect(skia.Rect(1266, 206, 1614, 494)); _stars(c, t, n=160, y1=500); c.restore()
+    circ(c, 1440, 320, 70, '#FFF2C0', 4)
+    if moon_smile:
+        for ex in (-22, 22): circ(c, 1440 + ex, 305, 6, INK, .1)
+        m = skia.Path(); m.moveTo(1415, 340); m.quadTo(1440, 362, 1465, 340); c.drawPath(m, ink(4))
+    c.drawLine(1440, 200, 1440, 500, ink(6, '#5A3E2E')); rect(c, 1240, 490, 1640, 516, '#5A3E2E', 4)
+    c.drawCircle(300, 560, 260, fp('#FFC85A', 60 + 10 * math.sin(t * 6), blur=70))
+    rect(c, 270, 600, 330, 630, '#8A5A30', 3, r=6); oval(c, 285, 560, 315, 604, '#FFB43A', 0.1)
+    rect(c, 0, 760, 1920, 1080, '#6A5040', 0)
+    for x0 in (120, 760, 1400): rect(c, x0, 880, x0 + 420, 940, '#C8A06A', 3, r=8)
+
+def hatheli(c, x, y, s=1.0, skin=SKIN, sleeve='#F3D9A0'):
+    """a big open palm facing the viewer (x, y = wrist bottom centre)"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    rect(c, -90, -20, 90, 160, sleeve, 5, r=20)
+    fingers = ((-78, -230, 30, 150), (-28, -300, 30, 200), (24, -310, 30, 210), (74, -270, 28, 170))
+    for fx, fy, fw, fh in fingers: rect(c, fx - fw, fy, fx + fw, fy + fh + 40, skin, 5, r=fw)
+    th = skia.Path(); th.moveTo(-100, -60); th.quadTo(-200, -120, -190, -190); th.quadTo(-170, -230, -130, -180); th.quadTo(-110, -130, -80, -120); th.close(); shape(c, th, skin, 5)
+    palm = skia.Path(); palm.addRRect(skia.RRect.MakeRectXY(skia.Rect(-110, -150, 110, 20), 60, 60)); shape(c, palm, skin, 5)
+    for k, (a, b) in enumerate((((-80, -90), (70, -110)), ((-90, -50), (60, -30)), ((-30, -130), (-10, 0)))):
+        p = skia.Path(); p.moveTo(*a); p.quadTo((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 18, *b); c.drawPath(p, ink(3.5, SKIN_D))
+    c.restore()

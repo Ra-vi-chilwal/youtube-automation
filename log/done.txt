@@ -19,3 +19,4 @@
 2026-12-19 | KAHANI | विक्रम-बेताल: कहानी 1 — बेताल का पहला सवाल (frame story + पद्मावती) | type: classic | बेताल का पहला सवाल | Vikram Betal Kahani 1 | Hindi Kahani | Moral Story | Cartoon | SHORT: सबसे कोमल रानी कौन?
 2026-12-20 | KAHANI | राजा-महाराजा: तेनालीराम और चोर | type: classic | तेनालीराम और चोर | Tenali Raman Hindi Kahani | Moral Story | Cartoon | SHORT: रसगुल्ले की जड़?
 2026-12-21 | KAHANI | पंचतंत्र: बातूनी कछुआ और दो हंस | type: classic | बातूनी कछुआ और दो हंस | Panchatantra Hindi Kahani | Moral Story | Cartoon | SHORT: खरगोश और कछुआ (रेस)
+2026-12-22 | KAHANI | अकबर-बीरबल: जादुई छड़ी | type: classic | जादुई छड़ी - चोर कौन? | Akbar Birbal Hindi Kahani | Moral Story | Cartoon | SHORT: हथेली पर बाल क्यों नहीं? (अकबर-बीरबल) | style: hf_alpha/hm_psi, music marimba/sitar, look pill
