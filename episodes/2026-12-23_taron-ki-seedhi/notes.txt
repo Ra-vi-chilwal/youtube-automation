@@ -1,0 +1,32 @@
+2026-12-23 (Wed) — unattended run decisions
+- CURRENT MODE rotation: last KAHANI = अकबर-बीरबल (2026-12-22) → today परी / जादुई कहानी (fairy day 2). queue/ had nothing new. Next run: विक्रम-बेताल कहानी 2.
+- daily_style.py 2026-12-23 pari: video voice hm_psi (M), Short voice hf_beta (F); music musicbox (video) / bansuri (Short), seed 20261223;
+  Short look "karaoke"; narration = दादी सुनाती है (frame with 3 kids on a cot under a quilt, opens + closes the film);
+  Short hook = पहेली ("बताओ बच्चो, आगे क्या हुआ? सोचो!" then the twist).
+- Voice is male (hm_psi) as the plan says, while the on-screen storyteller is दादी: so the narration is a storyteller describing दादी telling the tale
+  ("दादी ने कहानी शुरू की…", "कहानी ख़त्म करके दादी बोलीं…"), not first-person दादी. Opening line is not "आज की कहानी है" but
+  दादी's "सुनो बच्चो, तारों की सीढ़ी की कहानी" (variety rule).
+- Story: "तारों की सीढ़ी" — our own invented fairy tale from the idea pool (new theme, not मटका/कढ़ाई/पतंग/ऊन/पेड़/बर्फ़).
+  Poor गुनगुन (mother makes clay diyas) counts stars; a little तारा परी falls into her field with her light gone; Gungun gives her their ONLY diya +
+  her chunni + a lullaby → the fairy glows again; a staircase of chiming stars comes down; तारा नगर with चाँद मामा; तारा रानी offers two boxes
+  (big golden / small clay), Gungun takes the small one ("जिसका मन बड़ा, उसे बड़े पिटारे की ज़रूरत नहीं"); the hut becomes a palace of starlight,
+  food + a never-ending magic diya. Proud चमेली चाची copies, refuses light to the fairy, grabs the big box (and asks for the small one too), opens
+  it halfway down: a grumpy rain cloud rains only on her, naughty stars stick on her nose/ears (टिम टिम), the stairs turn into a slide, सर्र्र → धप्प
+  head-first into the haystack (legs kicking) — funny, not cruel. Gungun doesn't laugh, gives her a blanket and food, Chameli says sorry, the star
+  flies back, she shares blankets; Gungun lights every house. सीख: बिना लालच, सच्चे दिल से मदद… लालच का बड़ा पिटारा भारी पड़ता है.
+  Honest note in the description: the big/small box test is an old folk motif.
+- Script 1,078 words, 6 chapters → voice 8:18 + 12 s end-screen tail ≈ 8:30.
+- Demand (sources.md): vidIQ Hindi Kahaniya 11.4M subs / 4.61B views (Dec 22 2026), its top video is a fairy tale, "रॅपन्ज़ेल" 213.64M views;
+  Hindi Fairy Tales 12.3M subs (Qoruz, Dec 2026). vidIQ handle pages timed out (permission), the channel-ID page worked.
+- Platform check: WebSearch "YouTube Shorts views issue December 2026" → nothing new beyond the Sept 2026 Shorts-drop reports.
+- New in tools/cartoon.py (committed): pari() got tiara='star' + glow_col; GUNGUN(+_NEW), GUNGUN_MAA(+_NEW), CHAMELI(+_KIND), TARA_PARI(+_DIM),
+  TARA_RANI, DADI_KIDS, LAKADHARA, JALPARI; tara() star (optional face), taron_ki_seedhi() staircase of stars (comes down k, chime step, morphs into a
+  slide), step_xy(), diya() (magic=), pitara() big/small box with lid, chand_mama(), tara_mahal() starlight palace, gungun_hut(), chandpur() river
+  village set (night/day/dawn, hut/palace grow), dadi_aangan_raat() + dadi_frame() (Dadi + 3 kids under a quilt on a cot), kaala_badal() rain cloud,
+  sticky_stars(), kulhadi() gold/silver/iron axe, tara_nagar() city of stars.
+- Short = separate famous fairy tale "सोने की कुल्हाड़ी" (ईमानदार लकड़हारा, told with a जलपरी): hook "सोने की कुल्हाड़ी लोगे, या अपनी पुरानी?",
+  पहेली pause, gold → silver → iron, gets all three. सीख: ईमानदारी सबसे बड़ा ख़ज़ाना है. Last line "तारों की सीढ़ी की पूरी कहानी देखो, नीचे लिंक पर!
+  किस्सा-कोठरी." + end card with thumbnail.jpg; last scene shows Gungun + the star fairy at the staircase. 39.0 s at speed 1.18.
+  Instagram-safe: feet on GS (830), within cx ± 280; front water drawn only right of the bank; stills checked with the 420..1500 square.
+- Thumbnails: thumbnail.jpg (1280x720: amazed Gungun, the star fairy, staircase of stars, big + small box; "तारों की सीढ़ी" / "जादुई परी!");
+  short_thumbnail.jpg (1080x1920: shocked woodcutter + जलपरी with the golden axe; "सोने की कुल्हाड़ी / लोगे?" inside 420..1500).

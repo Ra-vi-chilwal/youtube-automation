@@ -3001,13 +3001,13 @@ def snowfall(c, t, n=90, a=230, seed=11, speed=70, y0=-40, y1=1120, big=1.0):
         c.drawCircle(x0 + 24 * math.sin(t * .8 + k), y, sz, fp('#FFFFFF', a))
 
 def pari(c, x, y, s, t, spec=None, talk=False, face=0.0, eyes='dot', mouth=None, arms=('down', 'gesture'), hover=True,
-         glow=True, wand=True, wing_col='#D6F2FF', crown_col='#EAF6FF', a=1.0, **kw):
+         glow=True, wand=True, wing_col='#D6F2FF', crown_col='#EAF6FF', a=1.0, tiara='snow', glow_col='#CFF4FF', **kw):
     """a fairy (परी): floating girl with see-through wings, snowflake tiara, wand with a sparkling star.
     x,y = where her feet would be on the ground; she floats ~50 px above it."""
     spec = spec or PARI_BARF
     fl = (50 + 16 * math.sin(t * 1.9)) * s if hover else 0
     yy = y - fl
-    if glow: c.drawCircle(x, yy - 330 * s, 360 * s, fp('#CFF4FF', 110, blur=70 * s))
+    if glow: c.drawCircle(x, yy - 330 * s, 360 * s, fp(glow_col, 110, blur=70 * s))
     # wings (behind), gentle flap
     fa = 1 + .08 * math.sin(t * 7)
     for side in (-1, 1):
@@ -3024,7 +3024,8 @@ def pari(c, x, y, s, t, spec=None, talk=False, face=0.0, eyes='dot', mouth=None,
     tp = skia.Path(); tp.moveTo(hx_ - 70 * s, hy_ - 78 * s)
     for k, (dx, dy) in enumerate(((-50, -120), (-28, -92), (0, -140), (28, -92), (50, -120), (70, -78))): tp.lineTo(hx_ + dx * s, hy_ + dy * s)
     tp.quadTo(hx_, hy_ - 100 * s, hx_ - 70 * s, hy_ - 78 * s); tp.close(); shape(c, tp, crown_col, 3.5)
-    snowflake(c, hx_, hy_ - 150 * s, 20 * s, '#9ADCFF', 3.5 * s + 1, rot=t * 20)
+    if tiara == 'star': tara(c, hx_, hy_ - 150 * s, 30 * s, '#FFE45A', glow=150, rot=math.sin(t * 2) * 8)   # तारा परी (2026-12-23)
+    else: snowflake(c, hx_, hy_ - 150 * s, 20 * s, '#9ADCFF', 3.5 * s + 1, rot=t * 20)
     # wand in the right hand
     if wand:
         a_ = arms[1]
@@ -4113,3 +4114,229 @@ def hatheli(c, x, y, s=1.0, skin=SKIN, sleeve='#F3D9A0'):
     for k, (a, b) in enumerate((((-80, -90), (70, -110)), ((-90, -50), (60, -30)), ((-30, -130), (-10, 0)))):
         p = skia.Path(); p.moveTo(*a); p.quadTo((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 18, *b); c.drawPath(p, ink(3.5, SKIN_D))
     c.restore()
+
+
+# ---------------------------------------------------------------- तारों की सीढ़ी (2026-12-23, परी कथा): star fairy + star queen, staircase of stars, two boxes, starlight palace
+GUNGUN = dict(GIRL, **_c('#E8A040'), jama='#E8D2A8', patches=True)          # poor girl who counts stars
+GUNGUN_NEW = dict(GIRL, **_c('#7A5AD8'), jama='#C8B8FF', sash='#FFD23A')    # after the magic (starlight dress)
+GUNGUN_MAA = dict(WOMAN, **_c('#8A7A5A'), jama='#C8B48A', hat_col='#B8A27E', patches=True)
+GUNGUN_MAA_NEW = dict(WOMAN, **_c('#3A8E6E'), jama='#6AC49A', hat_col='#FFD23A')
+CHAMELI = dict(SETHANI, **_c('#D94F9A'), jama='#F28AC8', hat_col='#F2C84A', fat=True, pearls=True)   # proud neighbour aunty
+CHAMELI_KIND = dict(CHAMELI, **_c('#E8902A'), jama='#F2B860', pearls=False)
+TARA_PARI = dict(GIRL, **_c('#F2C84A'), jama='#FFF2B0', sash='#E8A020', bindi=False)            # the little star fairy (use s≈.5)
+TARA_PARI_DIM = dict(GIRL, **_c('#A8A090'), jama='#D8D4C8', sash='#8A8478', bindi=False)        # her light gone
+TARA_RANI = dict(GIRL, **_c('#7A4AC8'), jama='#D8C8FF', sash='#FFD23A', bindi=False, pearls=True)
+DADI_KIDS = (BOY, GIRL, dict(BOY, **_c('#D94F4A')))
+
+def _star_path(x, y, r, rot=0.0, inner=.42, n=5):
+    p = skia.Path()
+    for j in range(2 * n):
+        rr = r if j % 2 == 0 else r * inner; aa = j * math.pi / n - math.pi / 2 + math.radians(rot)
+        (p.moveTo if j == 0 else p.lineTo)(x + rr * math.cos(aa), y + rr * math.sin(aa))
+    p.close(); return p
+
+def tara(c, x, y, r, col='#FFE45A', glow=0, rot=0.0, a=255, face=False, t=0.0):
+    """a cartoon 5-point star; face=True draws a little smiling face"""
+    if glow: c.drawCircle(x, y, r * 1.7, fp('#FFF6B0', glow * a / 255, blur=r * .6))
+    p = _star_path(x, y, r, rot); c.drawPath(p, fp(col, a)); c.drawPath(p, ink(max(2, r * .08), '#B8841A', a))
+    if face:
+        for ex in (-.22, .22): circ(c, x + ex * r, y - .02 * r, max(2, .07 * r), '#4A2A10', 0.1)
+        m = skia.Path(); m.moveTo(x - .18 * r, y + .14 * r); m.quadTo(x, y + .3 * r, x + .18 * r, y + .14 * r); c.drawPath(m, ink(max(2, .05 * r), '#4A2A10', a))
+
+def taron_ki_seedhi(c, x0, y0, x1, y1, t=0.0, n=14, k=1.0, slide=0.0, chime=None, r=46):
+    """staircase of stars from (x0,y0) (bottom step) to (x1,y1) (top, in the sky).
+    k 0..1 = how much of it has come down from the top; slide 0..1 morphs it into a glowing slide (फिसलपट्टी);
+    chime = index of the step that just rang (it flashes)."""
+    if k <= 0: return
+    pts = [(lerp(x1, x0, i / (n - 1)), lerp(y1, y0, i / (n - 1))) for i in range(n)]
+    m = max(1, int(round(n * k)))
+    vis = pts[:m]
+    # glowing ribbon behind the steps
+    p = skia.Path(); p.moveTo(*vis[0])
+    for q in vis[1:]: p.lineTo(*q)
+    gp = ink(r * 2.4, '#FFF2A0', 60 + 120 * slide); gp.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, r * .5)); c.drawPath(p, gp)
+    if slide > 0: c.drawPath(p, ink(r * 1.3 * slide, '#FFE45A', 230 * slide)); c.drawPath(p, ink(6, '#FFFFFF', 200 * slide))
+    for i, (sx, sy) in enumerate(vis):
+        if slide >= 1: break
+        rr = r * (1.25 if chime == i else 1.0) * (1 - .5 * slide)
+        tara(c, sx, sy, rr, '#FFE45A', glow=110 + 80 * math.sin(t * 3 + i), rot=8 * math.sin(t * 2 + i), a=255 * (1 - slide), face=(i % 4 == 1))
+        if chime == i: sparkles_around(c, t, sx, sy, r * 1.6, r * 1.2, n=6, col='#FFFFFF', size=12, seed=i)
+
+def step_xy(x0, y0, x1, y1, i, n=14):
+    """position (feet) on step i (0 = bottom)"""
+    f = i / (n - 1); return lerp(x0, x1, f), lerp(y0, y1, f) - 30
+
+def diya(c, x, y, s=1.0, t=0.0, lit=True, magic=False):
+    """a clay oil lamp (दीया); magic = golden never-ending flame with sparkles"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    p = skia.Path(); p.moveTo(-60, -30); p.quadTo(-50, 14, 0, 14); p.quadTo(50, 14, 60, -30); p.quadTo(70, -40, 80, -44); p.lineTo(40, -34); p.close()
+    shape(c, p, '#E2B26A' if magic else '#B8683A', 4)
+    oval(c, -56, -40, 56, -22, '#7A3A1A', 3)
+    if lit:
+        fl = 1 + .1 * math.sin(t * 17)
+        c.drawCircle(60, -80, 90 if magic else 60, fp('#FFC85A', 150 if magic else 110, blur=30))
+        f = skia.Path(); f.moveTo(48, -44); f.cubicTo(30, -80, 60, -110 * fl, 62, -130 * fl); f.cubicTo(70, -105 * fl, 86, -76, 70, -44); f.close()
+        shape(c, f, '#FFD23A' if magic else '#FFB43A', 2.5)
+        f2 = skia.Path(); f2.moveTo(56, -48); f2.cubicTo(50, -72, 62, -88 * fl, 63, -98 * fl); f2.cubicTo(68, -82, 74, -66, 66, -48); f2.close(); c.drawPath(f2, fp('#FFF6C8'))
+    c.restore()
+    if magic and lit: sparkles_around(c, t, x + 60 * s, y - 110 * s, 80 * s, 70 * s, n=5, col='#FFF8C8', size=12 * s + 3, seed=4)
+
+def pitara(c, x, y, s=1.0, t=0.0, kind='small', lid=0.0, glow=False):
+    """a box (पिटारा): kind 'big' = huge shining golden one, 'small' = little plain clay one. lid 0..1 opens it. x,y = bottom centre"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    big = kind == 'big'
+    w, h = (210, 220) if big else (90, 90)
+    body, dark, band = ('#F2C84A', '#C8981A', '#B3262A') if big else ('#C88A5A', '#9A6038', '#E8D2A8')
+    if glow or big: c.drawCircle(0, -h * .6, w * 1.3, fp('#FFF2A0' if big else '#FFE8B0', 120 if glow else 60, blur=w * .4))
+    rect(c, -w, -h, w, 0, body, 5, r=16 if big else 10)
+    c.drawLine(-w, -h * .5, w, -h * .5, ink(10 if big else 6, band, 255))
+    if big:
+        for k in range(-2, 3): circ(c, k * 80, -h * .5, 12, '#D94F9A' if k % 2 else '#3A9AD8', 3)
+    else:
+        for k in range(-1, 2): tara(c, k * 50, -h * .5, 12, '#FFE45A')
+    c.save(); c.translate(-w, -h); c.rotate(-80 * ease(min(1.0, max(0.0, lid))))
+    rect(c, 0, -(44 if big else 26), 2 * w, 0, dark, 5, r=14 if big else 8)
+    c.restore()
+    rect(c, -16, -h + 6, 16, -h + 40, '#8A6A1A' if big else '#6A4020', 3, r=4)
+    c.restore()
+
+def chand_mama(c, x, y, r=120, t=0.0, talk=False):
+    """smiling full moon with a face"""
+    c.drawCircle(x, y, r * 1.6, fp('#FFFBE0', 90, blur=r * .5))
+    circ(c, x, y, r, '#FFF6D0', 5)
+    for (cx_, cy_, cr) in ((-.4, -.35, .14), (.45, .3, .1), (-.25, .5, .08)): circ(c, x + cx_ * r, y + cy_ * r, cr * r, '#F2E2A8', 0.1)
+    for ex in (-.3, .3): c.drawLine(x + ex * r - .12 * r, y - .12 * r, x + ex * r + .12 * r, y - .12 * r, ink(max(4, .05 * r)))
+    m = skia.Path()
+    if talk and int(t * 9) % 2: m.addOval(skia.Rect(x - .14 * r, y + .14 * r, x + .14 * r, y + .34 * r)); shape(c, m, '#8A3A2A', 3)
+    else: m.moveTo(x - .3 * r, y + .18 * r); m.quadTo(x, y + .46 * r, x + .3 * r, y + .18 * r); c.drawPath(m, ink(max(4, .05 * r)))
+    for ex in (-.5, .5): c.drawCircle(x + ex * r, y + .12 * r, .12 * r, fp('#F2A0A0', 120))
+
+def tara_mahal(c, x, y, s=1.0, t=0.0, a=1.0):
+    """Gungun's hut turned into a palace of starlight; x,y = bottom centre"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    c.drawCircle(0, -300, 560, fp('#FFF2A0', 120 * a, blur=90))
+    def tower(cx, w, h):
+        rect(c, cx - w, -h, cx + w, 0, '#F4ECFF', 5)
+        poly(c, [(cx - w - 20, -h), (cx, -h - w * 2.2), (cx + w + 20, -h)], '#8A6AE0', 5)
+        tara(c, cx, -h - w * 2.2 - 30, 32, '#FFE45A', glow=140, rot=t * 20)
+        for k in range(3): tara(c, cx, -h + 60 + k * 90, 12, '#FFD23A')
+    for cx, w, h in ((-330, 70, 420), (330, 70, 420), (-170, 90, 560), (170, 90, 560)): tower(cx, w, h)
+    tower(0, 120, 700)
+    rect(c, -400, -300, 400, 0, '#FFF8E4', 5)
+    for wx in (-300, -160, 160, 300):
+        w_ = skia.Path(); w_.moveTo(wx - 34, -120); w_.lineTo(wx - 34, -200); w_.quadTo(wx, -250, wx + 34, -200); w_.lineTo(wx + 34, -120); w_.close()
+        c.drawCircle(wx, -170, 60, fp('#FFD27A', 110, blur=26)); shape(c, w_, '#FFD27A', 4)
+    d = skia.Path(); d.moveTo(-70, 0); d.lineTo(-70, -150); d.quadTo(0, -230, 70, -150); d.lineTo(70, 0); d.close(); shape(c, d, '#7A4AC8', 5)
+    c.restore()
+    sparkles_around(c, t, x, y - 380 * s, 430 * s, 330 * s, n=14, col='#FFF6B0', size=18 * s + 4, seed=6)
+
+def gungun_hut(c, x, y, s=1.0, lit=True):
+    """Gungun's small thatched hut (no snow); x,y = bottom centre"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    rect(c, -220, -260, 220, 0, '#C89A64', 5)
+    for k in range(5): c.drawLine(-200 + k * 90, -250, -190 + k * 90, -10, ink(2, '#8A6A3A', 120))
+    poly(c, [(-270, -240), (0, -430), (270, -240)], '#B8863E', 5)
+    for k in range(12): c.drawLine(-250 + k * 45, -244, -20 + k * 5, -420, ink(2, '#8A6A2A', 110))
+    rect(c, -50, -170, 50, 0, '#4A2E16', 4)
+    rect(c, 90, -190, 170, -110, '#FFD27A' if lit else '#2A3450', 4)
+    if lit: c.drawCircle(130, -150, 70, fp('#FFD27A', 70, blur=30))
+    rect(c, -190, -140, -120, -100, '#A8865E', 3)
+    c.restore()
+
+def chandpur(c, t=0.0, mode='night', home='hut', palace_k=1.0, chameli=True, hut_lit=True, stars=True):
+    """village by the river (चाँदपुर): starry sky + moon, river behind, Gungun's hut at left, Chameli's big house at right.
+    home: 'hut' | 'palace' | None ; mode 'night' | 'day' | 'dawn'"""
+    if mode == 'night':
+        _grad(c, '#0E1440', '#3A3A8A', 0, 700)
+        if stars:
+            r = random.Random(23)
+            for k in range(70): c.drawCircle(r.uniform(0, 1920), r.uniform(10, 560), r.uniform(2, 5), fp('#FFFBE0', 150 + 100 * math.sin(t * 2.3 + k)))
+            for k in range(6): twinkle(c, r.uniform(100, 1820), r.uniform(40, 420), r.uniform(12, 22), '#FFF6C8', 160 + 90 * math.sin(t * 3 + k))
+        _moon(c, 1700, 130)
+    elif mode == 'dawn': _grad(c, '#F4C8A0', '#FFF0D8', 0, 700)
+    else: _grad(c, '#8FD0EC', '#E8F6FA', 0, 700); circ(c, 1700, 140, 70, '#FFE08A', 4); cloud(c, 700 + (t * 8) % 300, 140, .9)
+    far = '#2E4A5A' if mode == 'night' else '#7EB86A'
+    p = skia.Path(); p.moveTo(0, 600)
+    for k in range(13): p.quadTo(k * 160 + 80, 540 - (k % 3) * 30, k * 160 + 160, 590)
+    p.lineTo(1920, 640); p.lineTo(0, 640); p.close(); shape(c, p, far, 4)
+    _grad(c, '#2A4A8A' if mode == 'night' else '#5AAAD8', '#1A2A5A' if mode == 'night' else '#3A80B8', 630, 700)
+    for k in range(10):
+        x0 = (k * 210 + t * 30) % 2100 - 60; c.drawLine(x0, 655 + (k % 3) * 14, x0 + 70, 655 + (k % 3) * 14, ink(3, '#FFF6C8' if mode == 'night' else '#D8F0FA', 150))
+    rect(c, 0, 700, 1920, 1080, '#4A5A3A' if mode == 'night' else '#C8A86A', 0); c.drawLine(0, 700, 1920, 700, ink(4, INK, 120))
+    if chameli: haveli(c, 1500, 760, .55, t, lit=mode == 'night')
+    if home == 'hut': gungun_hut(c, 470, 800, .9, lit=hut_lit)
+    elif home == 'palace': tara_mahal(c, 470, 820, .6 * palace_k + .01, t)
+    if mode == 'night': c.drawRect(skia.Rect(0, 0, 1920, 1080), fp('#101830', 40))
+
+def dadi_aangan_raat(c, t=0.0):
+    """the frame story: Dadi's courtyard on a starry winter night, a cot, a lamp far from everyone"""
+    _grad(c, '#0E1440', '#34407A', 0, 760)
+    r = random.Random(31)
+    for k in range(80): c.drawCircle(r.uniform(0, 1920), r.uniform(10, 600), r.uniform(2, 5), fp('#FFFBE0', 150 + 100 * math.sin(t * 2 + k)))
+    for k in range(5): twinkle(c, r.uniform(200, 1700), r.uniform(40, 400), r.uniform(14, 24), '#FFF6C8', 170 + 80 * math.sin(t * 3 + k))
+    _moon(c, 1650, 150)
+    rect(c, 0, 560, 1920, 780, '#8A6A48', 5)
+    rect(c, 80, 380, 520, 780, '#B8915E', 5); poly(c, [(40, 400), (300, 250), (560, 400)], '#8A6A3A', 5)
+    rect(c, 250, 600, 350, 780, '#4A2E16', 4)
+    rect(c, 0, 770, 1920, 1080, '#7A6244', 0)
+    rect(c, 1780, 720, 1840, 740, '#8A5A2A', 2.5); diya(c, 1800, 720, .7, t)
+    c.drawRect(skia.Rect(0, 0, 1920, 1080), fp('#101830', 40))
+
+def dadi_frame(c, t, talk=False, kids_talk=False, kids_mouth=None, point=False, sleepy=False, x=1180):
+    """Dadi on the right with three kids under a quilt on the cot (feet on 1010)"""
+    dadi_aangan_raat(c, t)
+    khaat(c, 700, 1010, 1.4)
+    for i, (kx, spec) in enumerate(zip((520, 700, 880), DADI_KIDS)):
+        actor(c, kx, 870, .55, spec, t, face=.4, eyes='closed' if sleepy else ('wide' if kids_mouth == 'o' else 'dot'),
+              mouth=kids_mouth or ('open' if kids_talk else 'smile'), talk=kids_talk and kids_mouth is None, phase=i * 1.3)
+    razai(c, 700, 870 - 160, w=560, h=150, col='#D94F4A', patched=True)
+    actor(c, x, 1010, .9, DADI, t, face=-.4, talk=talk, arms=('down', 'hat') if point else ('down', 'gesture'))
+
+def kaala_badal(c, x, y, s=1.0, t=0.0, rain=True, thunder=False):
+    """a grumpy black rain cloud raining on one spot"""
+    if rain:
+        r = random.Random(3)
+        for k in range(26):
+            dx = r.uniform(-150, 150) * s; ph = (t * 2.2 + r.uniform(0, 1)) % 1
+            c.drawLine(x + dx, y + 40 * s + ph * 420 * s, x + dx - 6 * s, y + 40 * s + ph * 420 * s + 30 * s, ink(4 * s + 1, '#8ACCF0', 220))
+    cloud(c, x, y, 1.7 * s, '#4A4A5A', 255)
+    for ex in (-30, 30): c.drawLine(x + ex * s - 14 * s, y - 14 * s + (6 if ex < 0 else -6) * s, x + ex * s + 14 * s, y - 14 * s - (6 if ex < 0 else -6) * s, ink(5 * s + 1, '#FFFFFF'))
+    m = skia.Path(); m.moveTo(x - 30 * s, y + 30 * s); m.quadTo(x, y + 10 * s, x + 30 * s, y + 30 * s); c.drawPath(m, ink(5 * s + 1, '#FFFFFF'))
+    if thunder and int(t * 4) % 3 == 0:
+        poly(c, [(x + 60 * s, y + 50 * s), (x + 20 * s, y + 140 * s), (x + 55 * s, y + 140 * s), (x + 10 * s, y + 240 * s), (x + 90 * s, y + 120 * s), (x + 55 * s, y + 120 * s)], '#FFE45A', 3)
+
+def sticky_stars(c, x, y, s, t, face=0.0):
+    """naughty little stars stuck on an actor's nose and ears, blinking टिम टिम"""
+    hx_, hy_ = _head_xy(x, y, s); nx = hx_ + face * 40 * s
+    for k, (dx, dy, rr) in enumerate(((nx - hx_, 10, 26), (-98, -6, 22), (98, -6, 22))):
+        on = (math.sin(t * 9 + k * 2) + 1) / 2
+        tara(c, hx_ + dx * (s if k else 1), hy_ + dy * s, rr * s * (.8 + .3 * on), '#FFE45A', glow=80 + 150 * on, rot=t * 40)
+
+def kulhadi(c, x, y, s=1.0, metal='iron', rot=0.0, glow=False, t=0.0):
+    """an axe (कुल्हाड़ी): metal 'gold' | 'silver' | 'iron'. x,y = the handle's bottom end"""
+    head, edge = {'gold': ('#F2C84A', '#FFF2A0'), 'silver': ('#C8D0DA', '#FFFFFF'), 'iron': ('#6A6A72', '#A8A8B0')}[metal]
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
+    if glow: c.drawCircle(0, -230, 120, fp('#FFF6B0' if metal == 'gold' else '#E8F2FF', 160, blur=40))
+    rect(c, -10, -300, 10, 0, '#8A5A2A', 4, r=6)
+    p = skia.Path(); p.moveTo(-6, -290); p.lineTo(-6, -220); p.lineTo(-90, -200); p.quadTo(-120, -250, -96, -310); p.close(); shape(c, p, head, 4)
+    c.drawLine(-92, -206, -104, -300, ink(5, edge, 230))
+    c.restore()
+    if glow: sparkles_around(c, t, x, y - 240 * s, 90 * s, 70 * s, n=5, col='#FFFFFF', size=12 * s + 3, seed=9)
+
+LAKADHARA = dict(FARMER, **_c('#C8683A'), pagdi='#E8B04A', dhoti='#F2EADA', patches=True)
+JALPARI = dict(GIRL, **_c('#2AA8A0'), jama='#9AE4DC', sash='#3A7EC8', bindi=False)
+
+def tara_nagar(c, t=0.0, moon=True, palace=True):
+    """the city of stars above the clouds: deep violet sky full of stars, smiling चाँद मामा, cloud palace, silver paths"""
+    _grad(c, '#140C48', '#6A4AB0', 0, 900)
+    r = random.Random(41)
+    for k in range(90): c.drawCircle(r.uniform(0, 1920), r.uniform(10, 760), r.uniform(2, 5), fp('#FFFBE0', 150 + 100 * math.sin(t * 2 + k)))
+    for k in range(10): tara(c, r.uniform(80, 1840), r.uniform(60, 520), r.uniform(14, 26), '#FFE45A', glow=120, rot=t * 15 + k * 20)
+    if moon: chand_mama(c, 1600, 210, 120, t)
+    if palace: cloud_palace(c, 860, 760, .85, t)
+    for (cx, cy, cs) in ((180, 780, 2.2), (560, 820, 1.8), (1260, 820, 1.9), (1760, 790, 2.3)): cloud(c, cx, cy, cs, '#EEE6FF', 245)
+    rect(c, 0, 820, 1920, 1080, '#F4F0FF', 0)
+    for k in range(10): cloud(c, k * 220 - 40, 850 + 40 * (k % 2), 1.3, '#FFFFFF', 255)
+    p = skia.Path(); p.moveTo(700, 1080); p.quadTo(820, 930, 860, 830); p.lineTo(900, 830); p.quadTo(1000, 930, 1220, 1080); p.close()
+    c.drawPath(p, fp('#D8E0F0')); c.drawPath(p, ink(4, '#9AA8C8'))
+    for k in range(6): twinkle(c, 860 + (k - 2.5) * 40 * (1 + k * .1), 860 + k * 36, 10, '#FFFFFF', 200)
