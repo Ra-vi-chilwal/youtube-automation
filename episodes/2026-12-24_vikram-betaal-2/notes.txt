@@ -1,0 +1,31 @@
+2026-12-24 (Thu) — unattended run decisions
+- CURRENT MODE rotation: last KAHANI = परी कथा (2026-12-23) → today विक्रम-बेताल, कहानी 2 (as 12-19 notes said). queue/ had nothing new.
+  Next run: राजा-महाराजा (तेनालीराम / सिंहासन बत्तीसी…). Next Vikram-Betaal day = कहानी 3.
+- daily_style.py 2026-12-24 betaal: video voice hf_beta (F), Short voice hm_omega (M); music rahasya (video) / sitar (Short), seed 20261224;
+  Short look "sticker"; narration = a character tells it in first person; Short hook = a question.
+- Narrator = मधुमालती herself ("वो लड़की मैं थी. मेरा नाम है मधुमालती…") — fits the female voice. Frame: Betaal tells Vikram "her" story.
+  Opening is not "आज की कहानी है" but the cold open + "तो सुनो, विक्रम बेताल की दूसरी कहानी, किसकी दुल्हन?" (variety rule).
+- Story = बैताल पच्चीसी tale 2 (the girl and three suitors). Family-friendly changes (noted as the rules ask): in the old text the girl dies
+  (snake bite), one suitor carries her ashes/bones to the Ganga, one stays at the cremation ground, one learns a revival mantra. Here: she smells a
+  glowing blue "जादुई नींद वाला फूल" and falls into a magic sleep; वामन builds a hut beside her and looks after her; गोविंद goes to Kashi and
+  prays at the Ganga ghat every day; मधुसूदन wanders, learns a waking mantra from a hill rishi (with a talking parrot). Vikram's answer keeps the
+  classic logic: giver of life = like a father, the one who did the pilgrimage = like a brother (old text: son), the one who stayed by her = the
+  true life-partner → वामन. Happy wedding; the other two dance at it. सीख: सच्चा साथी वही, जो मुश्किल में साथ न छोड़े.
+- Script first draft 965 words → voice 6:56 (too short for 7–9 min) → added 5 small bits (Betaal's "पिछली बार भी बोले थे", the father's
+  "ख़ुश कैसे रखोगे?" round, Govind's prayer line, Madhusudan asking in villages, the parrot's "सच्चा दिल!") → 1,073 words, voice 7:44 + 12 s tail ≈ 7:56.
+- Short = separate famous Betaal riddle "शेर में जान डालने वाला, सबसे मूर्ख क्यों?" (learned men revive a lion; who is the greatest fool?
+  Vikram: the one who gave it life). Kid-friendly: the lion only roars, everyone climbs the tree. सीख: पढ़ाई के साथ समझ भी ज़रूरी है.
+  Pull line "मधुमालती की पूरी कहानी देखो, नीचे लिंक पर! किस्सा-कोठरी." + end card with thumbnail.jpg; last scene = Madhu awake + Vaman.
+  First drafts 43.6 s / 42.0 / 40.9 s at speed 1.18 → cut words → 39.0 s voice.
+  Instagram-safe: feet on GS (830), within cx ± 280, tree branch lowered (jungle_ped by=530) so the kids on it sit under the subtitles; stills checked with 420..1500.
+- Demand (sources.md): no Vikram-Betaal-specific number found today (vidIQ top lists of Top Toonz Hindi 843K / Kids Tv India 556K / NexLev Kahaniyaan 1.28M
+  have no Betaal titles). Our own Betaal riddle Short "सबसे कोमल रानी" got 331 views — top-3 Short of the channel → another Betaal riddle Short today.
+- Platform check: WebSearch "YouTube Shorts views issue December 2026" → TeamYouTube confirmed on Dec 21 a Shorts 0-views / sudden drop issue
+  ("Known Issue"); fix in progress, no timeline (buzzincontent, cut.pro, Dec 21). Mentioned in the delivery message.
+- New in tools/cartoon.py (committed): MADHU, KESHAV, VAMAN, GOVIND, MADHUSUDAN, VAIDYA, RISHI, PADHAKU1-3, SAMAJHDAR; leti() (actor lying /
+  sitting up), chadar(), palang() sleeping girl on a flower cot (k = wake up), neend_jadu() sleepy sparkles, neela_phool(), tota() talking parrot,
+  ganga_ghat() Kashi ghat with floating diyas, pahad() mountain + rishi hut (PAHAD_PERCH), dharmpur() house by the Yamuna, jungle_kinara(),
+  vaman_jhopdi() (sun/rain), **sher()** lion (stage bones/skin/alive, roar, walk, talk — ready for the next पंचतंत्र day "खरगोश और शेर"),
+  roar_lines(), jungle_ped() one climbable tree (branch height by=).
+- Thumbnails: thumbnail.jpg (1280x720: Madhu asleep on the flower cot under blue magic, 3 shocked suitors, Betaal; "किसकी दुल्हन?" / "विक्रम-बेताल 2");
+  short_thumbnail.jpg (1080x1920: roaring lion + 4 friends up the tree; "सबसे मूर्ख / कौन?" inside 420..1500).
