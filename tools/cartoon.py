@@ -4561,3 +4561,236 @@ def jungle_ped(c, t=0.0, mode='day', by=430):
     rect(c, 640, by - 70, 720, 840, '#7A5A3A', 5)
     c.drawLine(680, by + 40, 1000, by, ink(26, '#7A5A3A')); c.drawLine(680, by + 40, 1000, by, ink(18, '#8A6A4A'))
     for (cx, cy, r) in ((560, by - 100, 150), (760, by - 150, 160), (960, by - 70, 130), (680, by - 230, 140)): circ(c, cx, cy, r, '#3E8A44', 5)
+
+
+# ---------------------------------------------------------------- सिंहासन बत्तीसी 1 (2026-12-25): राजा भोज, चरवाहा चंदू, the buried golden throne with
+# 32 putlis, the living putli (रत्नमंजरी), Indra's sabha, apsaras रंभा/उर्वशी, the bumblebee in the garland  +  Short "तेनाली की बिल्ली" (cats, mice, milk)
+BHOJ = dict(skin=SKIN, skin_d=SKIN_D, **_c('#1E7E7E'), hair='slick', hair_col='#1E1610', moustache=True,
+            crown='#E8B830', jama='#2A9A94', sash='#E8B830', pearls=True, sword=True)            # राजा भोज (teal + gold)
+CHANDU = dict(BOY, **_c('#E8902A'), pagdi='#F2D04A', dhoti='#F4EEDC')                            # चरवाहा चंदू
+RAMU_K = dict(FARMER, **_c('#D8E4C8'), pagdi='#3E8A44')
+SHYAMU_K = dict(FARMER, **_c('#E8D2C0'), pagdi='#C8402A', skin=SKIN, skin_d=SKIN_D)
+MANTRI = dict(COURTIER, **_c('#5A4A9E'), pagdi='#3A2A7E', pagdi_band='#F2C84A', jama='#E2DCF4', sash='#C9A227')
+PANDIT = dict(RAJPUROHIT, **_c('#F2B860'), dhoti='#FFE0A0', sash='#C8402A')
+MAZDOOR = dict(SERVANT, skin=SKIN2, skin_d=SKIN2_D, **_c('#8E6A4A'), pagdi='#D8CFC0', jama=None, dhoti='#E8E0CE')
+PUTLI = dict(skin='#F2C452', skin_d='#D09A2A', **_c('#E8A820', '#C08410'), hair='long', hair_col='#B07A1A', tiara='#FFF0A0',
+             jama='#F7DA7A', sash='#E05A3A', pearls=True, bindi=True)                            # सुनहरी पुतली रत्नमंजरी
+INDRA = dict(skin=SKIN, skin_d=SKIN_D, **_c('#3A7EC8'), hair='slick', hair_col='#1E1610', moustache=True,
+             crown='#F2C84A', jama='#EAF2FF', sash='#3A7EC8', pearls=True)                       # देवराज इंद्र
+RAMBHA = dict(GIRL, **_c('#E8457A'), jama='#FFB0CC', sash='#F2C84A', tiara='#F2C84A')             # अप्सरा रंभा (pink)
+URVASHI = dict(GIRL, **_c('#6A4AC8'), jama='#C8B8FF', sash='#2AB0A0', tiara='#F2C84A')            # अप्सरा उर्वशी (violet)
+BUDHIYA = dict(DADI, glasses=False, **_c('#C8B8A0'), jama='#D8CCB8', patches=True, sash='#8E6A4A')
+
+def _doll(c, x, y, h, t, k=0, lit=0.0, item=None):
+    """a small golden putli figurine standing on the throne (feet at x,y, height h)"""
+    if lit > 0: c.drawCircle(x, y - h * .5, h * .9, fp('#FFE88A', 200 * lit, blur=h * .4))
+    d = skia.Path(); d.moveTo(x - h * .26, y); d.lineTo(x + h * .26, y); d.lineTo(x + h * .08, y - h * .62); d.lineTo(x - h * .08, y - h * .62); d.close()
+    shape(c, d, '#F2C452', 2.6)
+    c.drawLine(x - h * .07, y - h * .58, x - h * .22, y - h * .86, ink(2.6, '#B07A1A')); c.drawLine(x + h * .07, y - h * .58, x + h * .22, y - h * .86, ink(2.6, '#B07A1A'))
+    circ(c, x, y - h * .78, h * .15, '#F7D46A', 2.4)
+    poly(c, [(x - h * .1, y - h * .9), (x, y - h * 1.04), (x + h * .1, y - h * .9)], '#FFF0A0', 1.8)
+    it = item if item is not None else k % 3
+    if it == 0: circ(c, x, y - h * .96, h * .08, '#E8457A', 1.6)                     # flower held over the head
+    elif it == 1: c.drawCircle(x, y - h * .98, h * .1, fp('#FFB84A', 230, blur=4))     # little diya flame
+    else: twinkle(c, x, y - h * .98, h * .09, '#FFFFFF', 230)
+
+def simhasan(c, x, y, s=1.0, t=0.0, glow=0.0, first_gone=False, first_lit=0.0, mud=0.0):
+    """the golden throne of king Vikramaditya with its putlis (16 drawn, 'बत्तीस' implied); x,y = middle of the bottom step on the ground.
+    glow 0..1 = golden aura; first_gone = the first putli (front-left) has flown off; first_lit = her slot shines; mud 0..1 = still covered in soil"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    if glow > 0:
+        c.drawCircle(0, -330, 620, fp('#FFE070', 150 * glow, blur=90))
+        for j in range(12):
+            a = j * math.pi / 6 + t * .25; c.drawLine(0, -330, 760 * math.cos(a), -330 + 760 * math.sin(a), ink(26, '#FFF2B0', 50 * glow))
+    for k, (w, y0) in enumerate(((400, 0), (340, -52), (280, -104))):           # 3 steps
+        rect(c, -w, y0 - 52, w, y0, '#E8B830' if k % 2 == 0 else '#F2C84A', 4, r=6)
+        for j in range(-3, 4): circ(c, j * w / 3.6, y0 - 26, 7, '#B3262A' if j % 2 else '#2A9AD8', 1.6)
+    rect(c, -230, -320, 230, -150, '#E8B830', 5, r=14)                           # seat box
+    rect(c, -200, -300, 200, -170, '#F2C84A', 3, r=10)
+    for j in range(5): circ(c, -160 + j * 80, -235, 14, ('#B3262A', '#2A9AD8', '#3EA84E', '#2A9AD8', '#B3262A')[j], 2.4)
+    rect(c, -210, -345, 210, -315, '#C8202A', 4, r=14)                           # red cushion
+    bk = skia.Path(); bk.moveTo(-200, -340); bk.lineTo(-200, -560); bk.cubicTo(-200, -720, 200, -720, 200, -560); bk.lineTo(200, -340); bk.close()
+    shape(c, bk, '#E8B830', 5)
+    bi = skia.Path(); bi.moveTo(-150, -350); bi.lineTo(-150, -550); bi.cubicTo(-150, -660, 150, -660, 150, -550); bi.lineTo(150, -350); bi.close()
+    shape(c, bi, '#C8202A', 3.4)
+    circ(c, 0, -560, 38, '#FFF2A0', 3.4); c.drawCircle(0, -560, 50, fp('#FFFFFF', 120 + 60 * math.sin(t * 3), blur=14))
+    circ(c, 0, -690, 26, '#B3262A', 3)
+    for sx in (-1, 1):                                                           # armrests with lion heads
+        rect(c, sx * 230 - 30, -420, sx * 230 + 30, -300, '#F2C84A', 4, r=10)
+        circ(c, sx * 236, -440, 42, '#E8A820', 4); circ(c, sx * 236 + sx * 12, -448, 6, INK, .1)
+        for j in range(7): a = j * math.pi / 3.5; circ(c, sx * 236 + 50 * math.cos(a), -440 + 50 * math.sin(a), 12, '#C88410', 1.4)
+    # putlis: on the steps (front row) and up the back frame
+    spots = [(-360, -4), (-300, -56), (-240, -108), (-180, -160), (360, -4), (300, -56), (240, -108), (180, -160),
+             (-210, -380), (-215, -470), (-200, -560), (-160, -640), (210, -380), (215, -470), (200, -560), (160, -640)]
+    for k, (px, py) in enumerate(spots):
+        h = 92 if k < 8 else 70
+        if k == 0:
+            if first_lit > 0: c.drawCircle(px, py - 50, 90, fp('#FFF6B0', 220 * first_lit, blur=30))
+            if first_gone: continue
+            _doll(c, px, py, h, t, k, lit=first_lit)
+        else: _doll(c, px, py, h, t, k)
+    if mud > 0:
+        for j in range(26):
+            r_ = random.Random(j + 7); mx, my = r_.uniform(-400, 400), r_.uniform(-700, 0)
+            if abs(mx) < 230 + 200 * (my > -150) or my > -340:
+                c.drawCircle(mx, my, r_.uniform(30, 70), fp('#8A5A30', 220 * mud))
+    c.restore()
+
+def putli(c, x, y, s, t, talk=False, hover=True, a=1.0, face=0.0, eyes='dot', mouth=None, arms=('down', 'gesture'), glow=True, **kw):
+    """the living golden putli (रत्नमंजरी): a golden girl that glows, floats and sparkles. x,y = feet on the ground."""
+    fl = (40 + 14 * math.sin(t * 2.1)) * s if hover else 0
+    yy = y - fl
+    if glow: c.drawCircle(x, yy - 300 * s, 330 * s, fp('#FFE070', 150 * a, blur=60 * s))
+    actor(c, x, yy, s, PUTLI, t, talk=talk, face=face, eyes=eyes, mouth=mouth, arms=arms, bob=0, **kw)
+    sparkles_around(c, t, x, yy - 290 * s, 250 * s, 270 * s, n=9, col='#FFF8C8', size=12 * s + 5, seed=11)
+
+def tila_khet(c, t=0.0, dug=0.0, glow=0.0, cows=True, mound=True):
+    """green fields outside Dhara nagari with the little soil mound (टीला) in the middle; dug 0..1 = dug open (a pit + soil heaps),
+    glow 0..1 = golden light from under the ground"""
+    _grad(c, '#8FD0F0', '#F6F0D8', 0, 760); circ(c, 1700, 150, 66, '#FFE08A', 4)
+    cloud(c, 560 + (t * 6) % 120, 170, .7); cloud(c, 1260, 120, .55)
+    poly(c, [(0, 650), (500, 610), (1100, 640), (1920, 600), (1920, 770), (0, 770)], '#7EBC5A', 4)
+    for k in range(5):                               # far city of Dhara on the hill line
+        bx = 1350 + k * 90; rect(c, bx, 560 - 30 * (k % 2), bx + 60, 640, '#F0D8B0', 3); poly(c, [(bx - 6, 560 - 30 * (k % 2)), (bx + 30, 520 - 30 * (k % 2)), (bx + 66, 560 - 30 * (k % 2))], '#E8B860', 3)
+    peepal(c, 230, 770, .95)
+    rect(c, 0, 760, 1920, 1080, '#9CC85E', 0)
+    for k in range(5): c.drawLine(0, 800 + k * 55, 1920, 780 + k * 60, ink(3, '#7EA84A', 120))
+    for k in range(40):
+        r_ = random.Random(k + 50); x_ = r_.uniform(0, 1920); y_ = r_.uniform(790, 1060); c.drawLine(x_, y_, x_ + 6, y_ - 22, ink(3, '#6E9A3A'))
+    if cows:
+        cow(c, 1640, 800, .45, t); cow(c, 1800, 830, .4, t + 1, col='#D8A878')
+    if mound and dug < .5:
+        p = skia.Path(); p.moveTo(700, 800); p.cubicTo(760, 620, 1160, 620, 1220, 800); p.close(); shape(c, p, '#A8743E', 5)
+        for k in range(8): c.drawLine(780 + k * 55, 760 - 30 * math.sin(k / 7 * math.pi), 800 + k * 55, 740 - 30 * math.sin(k / 7 * math.pi), ink(3, '#5E8A3A'))
+    elif mound:
+        for sx in (-1, 1):
+            p = skia.Path(); p.moveTo(960 + sx * 260, 830); p.cubicTo(960 + sx * 300, 700, 960 + sx * 480, 700, 960 + sx * 520, 830); p.close(); shape(c, p, '#8A5A30', 5)
+        oval(c, 700, 770, 1220, 850, '#4A2E18', 5)
+    if glow > 0:
+        c.drawCircle(960, 790, 380, fp('#FFE070', 200 * glow, blur=70))
+        for j in range(9):
+            a = math.pi + (j + .5) * math.pi / 9; c.drawLine(960, 800, 960 + 900 * math.cos(a), 800 + 900 * math.sin(a), ink(30, '#FFF2B0', 70 * glow))
+
+def kudal(c, x, y, s=1.0, t=0.0, swing=False):
+    """digging hoe in the hand at x,y"""
+    a = (math.sin(t * 7) * 30 if swing else 0) * math.pi / 180
+    c.save(); c.translate(x, y); c.rotate(a * 180 / math.pi); c.scale(s, s)
+    c.drawLine(0, 0, 0, 230, ink(10, '#7A5A3A')); c.drawLine(0, 0, 0, 230, ink(3))
+    poly(c, [(-10, 220), (70, 230), (64, 290), (-10, 250)], '#9AA2AA', 3.4)
+    c.restore()
+
+def lathi(c, x, y, s=1.0):
+    """cowherd's stick held at x,y (hand)"""
+    c.drawLine(x, y - 160 * s, x + 10 * s, y + 280 * s, ink(9 * s + 2, '#8A5A30')); c.drawLine(x, y - 160 * s, x + 10 * s, y + 280 * s, ink(2))
+
+def bachhda(c, x, y, s=1.0, t=0.0, walk=False):
+    """calf (little brown cow)"""
+    cow(c, x, y + (6 * abs(math.sin(t * 10)) if walk else 0), s * .55, t, col='#D8A878')
+
+def titli(c, x, y, t, col='#F28AC8', k=0):
+    """butterfly fluttering around x,y"""
+    fx, fy = x + 70 * math.sin(t * 1.7 + k), y + 40 * math.sin(t * 2.9 + k)
+    w = abs(math.sin(t * 14 + k)) * .8 + .2
+    for sx in (-1, 1):
+        oval(c, fx + sx * 4 - (sx < 0) * 34 * w, fy - 30, fx + sx * 4 + (sx > 0) * 34 * w, fy + 4, col, 2.4)
+        oval(c, fx + sx * 4 - (sx < 0) * 24 * w, fy, fx + sx * 4 + (sx > 0) * 24 * w, fy + 24, '#F2C84A', 2)
+    c.drawLine(fx, fy - 26, fx, fy + 22, ink(4))
+
+def bhanwra(c, x, y, s=1.0, t=0.0, k=0, path=True):
+    """friendly bumblebee (भँवरा) with big eyes and buzzing wings; path=True wanders around x,y"""
+    if path: x, y = x + 80 * s * math.sin(t * 2.3 + k), y + 50 * s * math.sin(t * 3.7 + k * 2)
+    c.save(); c.translate(x, y); c.scale(s, s)
+    wb = 6 * math.sin(t * 50)
+    for sx in (-1, 1): oval(c, sx * 6 - 26, -60 + wb, sx * 6 + 26, -20, '#E8F6FF', 2.4)
+    oval(c, -40, -26, 40, 26, '#F2C21A', 3.4)
+    for bx in (-14, 10): rect(c, bx, -24, bx + 12, 24, '#1E1610', 0)
+    circ(c, 44, -4, 20, '#1E1610', 3); circ(c, 50, -10, 8, '#FFFFFF', 1); circ(c, 52, -10, 3.5, INK, .1)
+    c.drawLine(-40, 0, -56, 6, ink(3)); c.restore()
+    for j in range(3):
+        ph = (t * 1.4 + j / 3) % 1
+        c.drawLine(x - 60 * s - 30 * ph * s, y - 20 * s + j * 14 * s, x - 80 * s - 30 * ph * s, y - 20 * s + j * 14 * s, ink(2.4, '#5A5A70', 200 * (1 - ph)))
+
+def phool_mala(c, x, y, s=1.0, t=0.0):
+    """flower garland hanging from a hand at x,y"""
+    for k in range(14):
+        a = math.pi * 2 * k / 14; circ(c, x + 46 * s * math.cos(a), y + 64 * s + 62 * s * math.sin(a), 12 * s, ('#F28A1A', '#F2C21A', '#E8457A')[k % 3], 1.6)
+
+def phool_barsat(c, t, t0=0.0, n=40, seed=4, y1=1080):
+    """petals raining down (celebration)"""
+    r = random.Random(seed)
+    for k in range(n):
+        x0, sp, ph = r.uniform(0, 1920), r.uniform(120, 220), r.uniform(0, 8)
+        yy = ((t - t0) * sp + ph * 140) % (y1 + 60) - 40
+        xx = x0 + 30 * math.sin(t * 2 + k)
+        circ(c, xx, yy, 9, ('#F28A1A', '#F2C21A', '#E8457A', '#FFFFFF')[k % 4], 1.4)
+
+def indra_sabha(c, t=0.0):
+    """Indra's court above the clouds: pastel sky, golden pillars, cloud floor, Indra's throne at the right, a rainbow"""
+    _grad(c, '#A8C8FF', '#FCE8F4', 0, 900)
+    r = random.Random(9)
+    for k in range(26): twinkle(c, r.uniform(0, 1920), r.uniform(20, 520), r.uniform(6, 13), '#FFFFFF', 140 + 100 * math.sin(t * 2 + k))
+    rainbow(c, 960, 900, 900, a=150)
+    for x in (120, 520, 1400, 1800):
+        rect(c, x - 44, 160, x + 44, 820, '#F7E6B0', 5, r=8); rect(c, x - 64, 130, x + 64, 170, '#E8B830', 5, r=6); rect(c, x - 64, 800, x + 64, 840, '#E8B830', 5, r=6)
+        for j in range(4): c.drawLine(x - 20 + j * 14, 180, x - 20 + j * 14, 790, ink(2.4, '#D8B860', 160))
+    p = skia.Path(); p.moveTo(40, 160); p.cubicTo(500, 40, 1420, 40, 1880, 160); c.drawPath(p, ink(14, '#E8B830'))
+    rect(c, 1440, 600, 1760, 820, '#E8B830', 5, r=20); rect(c, 1480, 420, 1720, 620, '#3A7EC8', 5, r=30)
+    circ(c, 1600, 400, 40, '#FFF2A0', 4)
+    rect(c, 0, 820, 1920, 1080, '#FFFFFF', 0)
+    for k in range(11): cloud(c, k * 200 - 40, 850 + 40 * (k % 2), 1.3, '#FFFFFF', 255)
+    for k in range(9): cloud(c, k * 240 + 60, 1000, 1.4, '#F4F0FF', 255)
+
+def kangan(c, x, y, s=1.0, t=0.0):
+    """a pair of golden bangles"""
+    for dx in (-18, 18):
+        c.drawOval(skia.Rect(x + dx * s - 34 * s, y - 20 * s, x + dx * s + 34 * s, y + 20 * s), ink(10 * s + 1, '#E8B830'))
+    c.drawCircle(x, y, 50 * s, fp('#FFF2B0', 120 + 60 * math.sin(t * 5), blur=16 * s))
+
+def moti_billi(c, x, y, s=1.0, t=0.0, sleep=True):
+    """a very fat lazy cat (sleeping); x,y = on the ground"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    br = 1 + .04 * math.sin(t * 2.4)
+    oval(c, -110 * br, -120 * br, 110 * br, 0, '#E8A04A', 4.4)
+    for k in range(3): c.drawLine(-60 + k * 40, -112, -50 + k * 40, -70, ink(5, '#C87A2A'))
+    q = skia.Path(); q.moveTo(-100, -30); q.cubicTo(-170, -20, -170, -90, -130, -110); c.drawPath(q, ink(14, '#E8A04A')); c.drawPath(q, ink(2.4))
+    circ(c, 100, -70, 50, '#E8A04A', 4.4); poly(c, [(70, -104), (74, -146), (98, -114)], '#E8A04A', 3.4); poly(c, [(108, -114), (130, -146), (138, -100)], '#E8A04A', 3.4)
+    if sleep:
+        for ex in (84, 116): c.drawArc(skia.Rect(ex - 10, -84, ex + 10, -68), 0, 180, False, ink(3.4))
+    else:
+        for ex in (84, 116): circ(c, ex, -78, 6, INK, .1)
+    c.drawLine(140, -60, 172, -64, ink(2)); c.drawLine(140, -54, 172, -48, ink(2)); circ(c, 100, -62, 5, '#E05A7A', 1)
+    c.restore()
+    if sleep: zzz(c, x + 120 * s, y - 140 * s, t)
+
+def billi(c, x, y, s=1.0, t=0.0, walk=False, face=1, scared=False):
+    """thin, quick grey cat (Tenali's); face=1 looks right, -1 left; scared = fur up, wide eyes"""
+    c.save(); c.translate(x, y + (-14 * s * abs(math.sin(t * 12)) if walk else 0)); c.scale(s * face, s)
+    for k, lx in enumerate((-40, -20, 20, 40)): c.drawLine(lx, -30, lx + (14 * math.sin(t * 16 + k * 2) if walk else 0), 0, ink(7))
+    if scared:
+        for k in range(9): c.drawLine(-50 + k * 13, -66, -54 + k * 13, -90, ink(4, '#8A8A90'))
+    oval(c, -60, -72, 60, -24, '#9A9AA0', 4)
+    q = skia.Path(); q.moveTo(-58, -50); q.cubicTo(-110, -60, -100, -140 if scared else -130, -80, -150 + 8 * math.sin(t * 3)); c.drawPath(q, ink(10, '#9A9AA0')); c.drawPath(q, ink(2))
+    circ(c, 66, -90, 36, '#9A9AA0', 4); poly(c, [(42, -116), (48, -148), (66, -122)], '#9A9AA0', 3); poly(c, [(72, -122), (88, -148), (96, -112)], '#9A9AA0', 3)
+    if scared:
+        for ex in (56, 82): circ(c, ex, -94, 10, '#FFFFFF', 2.4); circ(c, ex + 2, -94, 4, INK, .1)
+        oval(c, 70, -76, 84, -62, '#3A1A1A', 2)
+    else:
+        circ(c, 58, -94, 4.5, INK, .1); circ(c, 82, -94, 4.5, INK, .1); c.drawArc(skia.Rect(62, -82, 80, -70), 0, 180, False, ink(2.4))
+    c.drawLine(100, -84, 124, -88, ink(2)); c.drawLine(100, -78, 124, -74, ink(2))
+    c.restore()
+
+def chuha(c, x, y, s=1.0, t=0.0, face=1, run=True):
+    """little grey mouse"""
+    c.save(); c.translate(x, y - (6 * s * abs(math.sin(t * 18)) if run else 0)); c.scale(s * face, s)
+    oval(c, -40, -40, 30, 0, '#B8B0B0', 3.4); circ(c, 34, -24, 18, '#B8B0B0', 3); circ(c, 22, -44, 13, '#F2B8C0', 2.4)
+    circ(c, 40, -28, 3.5, INK, .1); circ(c, 52, -22, 4, '#E05A7A', 1)
+    q = skia.Path(); q.moveTo(-40, -16); q.cubicTo(-80, -10, -80, -50, -100, -40 + 8 * math.sin(t * 9)); c.drawPath(q, ink(3, '#8A7A7A'))
+    c.restore()
+
+def bhaap(c, x, y, t, n=3, a=200):
+    """steam curls rising from hot milk at x,y"""
+    for k in range(n):
+        ph = (t * .8 + k / n) % 1
+        p = skia.Path(); x0 = x + (k - 1) * 26
+        p.moveTo(x0, y); p.cubicTo(x0 + 20, y - 40 - 60 * ph, x0 - 20, y - 70 - 60 * ph, x0 + 6, y - 110 - 80 * ph)
+        c.drawPath(p, ink(5, '#FFFFFF', a * (1 - ph)))

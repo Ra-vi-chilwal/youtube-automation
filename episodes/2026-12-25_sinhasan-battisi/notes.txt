@@ -1,0 +1,34 @@
+2026-12-25 (Fri) — unattended run decisions
+- CURRENT MODE rotation: last KAHANI = विक्रम-बेताल कहानी 2 (2026-12-24) → today राजा-महाराजा. queue/ had nothing new.
+  Next run: पंचतंत्र (next in list: खरगोश और शेर — `sher()` lion is ready in cartoon.py). Next राजा day: सिंहासन बत्तीसी कहानी 2 (दूसरी पुतली
+  चित्रलेखा) or another Tenali किस्सा. Next Vikram-Betaal day = कहानी 3.
+- daily_style.py 2026-12-25 raja: video voice kk2, Short voice kk3 (other gender); music sitar (video) / marimba (Short), seed 20261225;
+  Short look "classic"; narration = storyteller talking to the kids (asks "बताओ बच्चों…" 3 times); Short hook = funniest moment first, then rewind.
+- Trend check (★★★ OWNER 2026-12-24): the web-fetch tool refused vidIQ / NexLev / YouTube / Wikipedia this run (PROVENANCE_REQUIRED = a permission
+  prompt nobody could answer; YouTube RATE_LIMIT). Used the vidIQ numbers recorded yesterday (magic tales top: "जादुई बकरी" 113.54M, "रॅपन्ज़ेल" 213.67M)
+  + WebSearch (सिंहासन बत्तीसी runs as long multi-part series on YouTube). → "जादू in every series": picked सिंहासन बत्तीसी कहानी 1 (magic throne,
+  a statue that comes alive, Indra's heaven, flying chariot). Details in sources.md. Owner: if you want the live vidIQ check to work in scheduled runs,
+  the web-fetch permission for vidiq.com / nexlev.io has to be allowed for this task.
+- Story: frame story (cowherd चंदू judges wisely on the mound — the calf finds its own mother; Bhoj sits there too, orders digging; golden throne with
+  32 putlis rises) + first putli रत्नमंजरी's tale (Indra, Rambha vs Urvashi, a friendly bee hidden in the garlands, Urvashi keeps dancing → Indra gifts
+  the throne) + Vikram's big heart (gives his bangles to an old woman whose hut broke, rebuilds it — our own small example) → Bhoj steps back:
+  "पहले विक्रमादित्य जैसा बनूँगा". सीख: बड़ा पद नहीं, बड़ा दिल किसी को सच्चा राजा बनाता है. Opening = cold open + "चलो, शुरू से सुनते हैं…" (not "आज की कहानी है").
+  Folk versions use a scorpion/bee in the bouquets; I used a smiling bee that only buzzes (nothing scary).
+- Script 990 words → voice 7:28 + 12 s end-screen tail = 7:41. 96 scenes (~4.8 s each), close-ups every few scenes, a wow per chapter
+  (mound glow burst, Bhoj on the mound, the golden light + throne rising, the putli flying out, flying chariot + throne appearing in Indra's sabha,
+  the putli flying back). Stills checked for every scene; fixed: crowding when Bhoj walked through the courtiers, two cut-off close-ups,
+  the procession throne stuck at the frame edge, name labels over faces, pop words outside the zoomed frame.
+- Short = separate famous Tenali tale "तेनाली की बिल्ली": hook = the cat bolting from the milk bowl, "ये हुआ कैसे? चलो, एक महीना पीछे".
+  Kid-friendly: the cat only goes "ऊई गरम!" (no burn), and my gentle twist on the classic: the cow's milk went to the village kids every day and the
+  quick hungry cat caught all the palace mice while the fat cats slept. सीख: जो चीज़ जिसे सच में चाहिए, उसे वही दो.
+  212 words, kk3 at speed 1.1 → 86.3 s voice, short.mp4 = 87.0 s (inside 50–90 s). Pull line "अब बोलने वाली पुतली और राजा भोज की पूरी कहानी देखो,
+  नीचे लिंक पर! किस्सा-कोठरी." + end card with thumbnail.jpg; last scene = the throne + putli. Our own marimba music only.
+  Instagram-safe: feet on GS, characters within cx ± 280 (moved the king/cat/cow after the first stills), stills checked with the 420..1500 box.
+- Platform check: WebSearch "YouTube Shorts views issue December 2026" → TeamYouTube's Dec 21 "Known Issue" (Shorts 0 views / drops) still the latest;
+  no "fixed" news found. Mentioned in the delivery message.
+- New in tools/cartoon.py (committed): BHOJ, CHANDU, RAMU_K, SHYAMU_K, MANTRI, PANDIT, MAZDOOR, PUTLI, INDRA, RAMBHA, URVASHI, BUDHIYA;
+  simhasan() golden throne with 16 visible putlis (glow, first putli gone/lit, mud), putli() living golden statue, tila_khet() fields + mound
+  (dug / glow), kudal(), lathi(), bachhda(), titli(), bhanwra() bee, phool_mala(), phool_barsat() petal rain, indra_sabha(), kangan(),
+  moti_billi() fat sleeping cat, billi() quick cat (walk/scared), chuha() mouse, bhaap() steam.
+- Thumbnails: thumbnail.jpg (1280x720: glowing throne, the putli flying out, Bhoj shocked; "पुतली बोली!" / "सिंहासन बत्तीसी");
+  short_thumbnail.jpg (1080x1920: scared cat, steaming milk, laughing Tenali; "दूध से डरी / बिल्ली?" inside 420..1500).
