@@ -4,6 +4,35 @@ You run unattended in a fresh cloud session every morning for Ravindar's **Hindi
 
 Time budget: about 2.5 hours in total. The render itself takes ~40 minutes for 10 minutes of film.
 
+## ★★★ OWNER 2026-12-24 — longer, better Shorts + make the kind of story that is working NOW (applies from 2026-12-25, on top of everything below)
+Owner: "ab youtube ne shorts ki limit 3min kr di h… achi achi video dikhana… ek baar search kena kis type ki kahani youtube pe chal rhi h ussi type ki create kena".
+1. **Shorts can be up to 3 minutes** (YouTube Help "Understand three-minute YouTube Shorts": square/vertical videos uploaded since 2024-10-15, up to 3 min, are Shorts).
+   - New Short length: **50–90 s** — a real mini-tale with more scenes, more dialogue and a proper twist, not a rushed 35 s summary. Never over 2:50.
+     Voice `speed=1.08`–1.12 (clearer for kids; no more squeezing to 1.18). ≈ 140–220 words.
+   - Hook still in the first 1–2 s, a new scene every 2–4 s (don't hold one picture longer than ~5 s), the twist before the last 15 s,
+     the pull line + end card in the last ~4 s.
+   - Why not longer by default: length data disagrees (quso.ai, 108k Shorts: median views peak at 11–30 s and fall after 45 s; Virlo, Oct 2026:
+     90 s–3 min did best for 100K–1M-sub channels, about even for small ones). So 50–90 s, and go past 90 s only when the tale truly needs it.
+   - Over 1 minute, ANY copyright claim blocks the Short worldwide (YouTube Help) → only our own `music_gen.py` music (never a song, never errigal on Shorts).
+   - Instagram Reels also take up to 3 minutes; the Instagram-safe square rule (feet on GS, 420..1500) still applies.
+2. **Trend check every run (before picking the tale):** look at the vidIQ pages of the big Hindi story channels (@hindikahaniyan, Hindi Fairy Tales
+   UCsyoNsqE37tZIkuvqVPTa7g, Moral Stories in Hindi, Maha Cartoon TV, Top Toonz Hindi…) — their **recent 30 uploads**, not only the all-time top —
+   and note the 3 best recent titles + views in sources.md. Then, inside today's series, pick the tale / angle closest to what is working.
+   Found on 2026-12-24 (vidIQ, @hindikahaniyan, Dec 24): all-time top = magic / fairy tales ("रॅपन्ज़ेल" 213.67M, "स्लीपिंग ब्यूटी" 161.93M,
+   "जादुई बकरी" 113.54M, "जादुई मछली" 112.73M) + the stepmother story "सौतेली माँ" 177.13M; recent best = "गांव में मंचूरियन" 966.4K
+   (village-food comedy — the owner banned that kind on 2026-12-15, so don't make it; the owner was told this number). Top Toonz Hindi top: "गाय के दूध की Chori" 41.26M.
+   So: **put जादू in every series** — a magic object/animal (जादुई बकरी, सुनहरी मछली, जादुई घड़ा…), a clear hero vs a greedy/proud rival,
+   a big wonder moment, a happy ending. On the परी day, desi retellings of famous public-domain fairy tales (Rapunzel → "लंबे बालों वाली राजकुमारी",
+   Sleeping Beauty, Cinderella, the golden fish / goose) are allowed and pull the most views — say honestly that it is a retelling.
+   Keep the owner's 5-series rotation and his bans (no village comedy, nothing scary) — the trend only picks WHICH tale and how it's told.
+3. **Better-looking videos ("achi achi video"):**
+   - Long video: ≥ 1 new scene every ~4 s; at least 1 close-up (s 1.3–1.6) per 3 scenes; a wide establishing shot at every new place;
+     characters move (walk in/out, jump, laugh-bounce) in at least half the scenes; every chapter has one "wow" effect (magic_burst, sparkles, transformation).
+   - Expressions must match the line (wide eyes + 'o' mouth on surprise, closed eyes + laugh, tears on sad, brow on angry).
+   - New set or new prop for every chapter; never the same background more than ~3 scenes in a row.
+   - Check the stills contact sheets for EVERY scene before rendering; fix anything cut off, overlapping, too small or empty-looking.
+   - Thumbnails: the faces big (fill ≥ 40% of the height), one bright magic glow, max 3 huge words.
+
 ## ★★ VARIETY RULES (owner 2026-12-21) — apply on top of CURRENT MODE, every day
 Shorts from 2026-12-18 on got "Shown in feed" ≈ 2-3 (YouTube didn't distribute them). YouTube confirmed a Shorts 0-views issue on 2026-12-21,
 and its July 2026 policy says "generic, repetitive, or template-based content … with little variation from video to video" can't be monetized.
@@ -74,7 +103,7 @@ The only invented stories allowed are the परी / जादुई fairy tale
      2. **Complete story, but ends with a pull**: after the सीख, the last line is `<long video's character> की पूरी कहानी देखो, नीचे लिंक पर! किस्सा-कोठरी.` (replaces the old last line), and for the last ~4 s show the long video's thumbnail.jpg small inside the central square with "पूरी कहानी ▶" (done 2026-12-16: `sh.endcard(os.path.join(D, 'thumbnail.jpg'), 'पूरी कहानी', last=4.2)` — make thumbnail.jpg before rendering the Short).
      3. Hook = a question or a funny/surprising picture in the first 1–2 s (e.g. "बंदर ने अपना दिल पेड़ पर क्यों छोड़ दिया?").
      4. In upload.txt's SHORT block add `RELATED VIDEO (set in YouTube Studio > Content > the Short > Related video): <today's video title>`. Note for the owner: this needs "advanced features" on the channel; YouTube's help page says nothing about made-for-kids videos, so if the option is greyed out, the end-card + spoken line still do the job.
-   - **Length 30–40 s** (≈ 95–105 words at `Short(..., speed=1.14)`). Check `ffprobe`: over 40 s → cut words or raise speed (max 1.18). Last line: the "पूरी कहानी देखो, नीचे लिंक पर! किस्सा-कोठरी." pull line above.
+   - **Length 50–90 s** (owner 2026-12-24, see ★★★ above; ≈ 140–220 words at `Short(..., speed=1.1)`). Check `ffprobe`: never over 2:50. Last line: the "पूरी कहानी देखो, नीचे लिंक पर! किस्सा-कोठरी." pull line above.
    - **Alignment / Instagram crop (it was cutting the video):** Instagram shows the vertical video cropped to the centre (square on desktop, 4:5 in the app). `tools/shorts.py` now draws subtitles (y≈450) at the top of the central square and the short title (y≈270, first 2.6 s only) just above it; put every character's feet on `GS` (830), not 1010, keep them within cx ± 280, and props on the ground at GS too. Check stills with the square y 420..1500 drawn on them: faces, props and words all inside.
    - Template: `episodes/2026-12-06_garib-alav/short.py` (`python3 short.py stills`, then `python3 short.py` → `short.mp4`, ~3 min).
 5. **Two separate thumbnails (owner's rule, 2026-12-06): never reuse one for the other.**
