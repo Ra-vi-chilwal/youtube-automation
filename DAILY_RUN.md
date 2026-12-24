@@ -39,7 +39,8 @@ and its July 2026 policy says "generic, repetitive, or template-based content �
 Owner agreed: **never look templated — change voice, music and the Short's look every day. Keep the same 5 series (owner's answer 2026-12-21: "5 hi rakho").**
 1. First run `python3 ~/yt/tools/daily_style.py <today> <series>` (series = panchatantra | akbar | pari | betaal | raja). Follow its plan exactly:
    - **Voice:** video `--voice <video_voice>`, Short `Short(..., voice=<short_voice>)` — the Short always uses the other gender.
-     4 Kokoro Hindi voices rotate: hf_alpha (F), hm_psi (M), hf_beta (F), hm_omega (M). (This replaces the old "only hf_alpha" rule.)
+     **Owner 2026-12-24: our own 4 voices kk1..kk4** (mixes of Kokoro styles, made by `tools/kk_voices.py`, which setup.sh runs) rotate one per day:
+     24 Dec kk1 → 25 kk2 → 26 kk3 → 27 kk4 → kk1 … (kk3 = male; the Short gets kk3, or kk2 on kk3 days). Use exactly what daily_style.py prints.
    - **Music:** `python3 ~/yt/tools/music_gen.py <style> music/bg.mp3 --seed <music_seed>` (original, synthesized in code: bansuri, marimba,
      musicbox, sitar, rahasya, ukulele) or `errigal` when the plan says so. Put only ONE track in the episode's `music/`; the Short gets its own
      (`short_music`) passed to `sh.render(music=...)`. Credit line in upload.txt: "Music: original background music made for Kissa-Kothri."

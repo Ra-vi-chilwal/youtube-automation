@@ -24,5 +24,6 @@ done
 echo "▸ voice test"
 printf 'नमस्ते. ये एक टेस्ट है.\n' > /tmp/vt.txt
 python3 "$ST/complete-history-studio/scripts/voice.py" /tmp/vt.txt /tmp/vt.wav --voice hm_omega --lang hi --flat | tail -1
+python3 "$ROOT/tools/kk_voices.py"            # Kissa-Kothri's own 4 mixed voices (kk1..kk4)
 echo "export CHS_ENGINE=$ST/complete-history-studio/engine DEVA_FONTS=$HOME/fonts PYTHONUTF8=1" > "$ROOT/.studio/env.sh"
 echo "✓ studio ready. Run: source .studio/env.sh"
