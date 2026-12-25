@@ -4544,6 +4544,8 @@ def sher(c, x, y, s=1.0, t=0.0, face=1.0, talk=False, eyes='dot', mouth=None, st
     elif mouth in ('open', 'mid', 'o'):
         h = {'open': 30, 'mid': 16, 'o': 22}[mouth]; oval(c, hx - 10, my, hx + 40, my + h, '#7A2A2A', 3)
     elif mouth == 'flat': c.drawLine(hx - 10, my + 6, hx + 40, my + 6, ink(4))
+    elif mouth == 'sad':
+        q = skia.Path(); q.moveTo(hx - 12, my + 14); q.quadTo(hx + 15, my - 4, hx + 42, my + 14); c.drawPath(q, ink(4.5))
     else:
         q = skia.Path(); q.moveTo(hx - 16, my); q.quadTo(hx, my + 14, hx + 14, my); q.quadTo(hx + 28, my + 14, hx + 44, my); c.drawPath(q, ink(4))
     for j in (-1, 1): c.drawLine(hx + 40, hy + 30 + j * 8, hx + 100, hy + 22 + j * 18, ink(2.6))
@@ -4794,3 +4796,259 @@ def bhaap(c, x, y, t, n=3, a=200):
         p = skia.Path(); x0 = x + (k - 1) * 26
         p.moveTo(x0, y); p.cubicTo(x0 + 20, y - 40 - 60 * ph, x0 - 20, y - 70 - 60 * ph, x0 + 6, y - 110 - 80 * ph)
         c.drawPath(p, ink(5, '#FFFFFF', a * (1 - ph)))
+
+
+# ---------------------------------------------------------------- पंचतंत्र: खरगोश और शेर (2026-12-26): the talking magic well (narrator), deer, elephant,
+# the lion's cave, looking down into the well (reflection), inside the well (wet lion)  +  Short "प्यासा कौआ" (clay pot with water level + pebbles)
+def khargosh_maa(c, x, y, s=1.0, t=0.0, **kw):
+    """Chintu's mother: a light-brown rabbit with a pink ear-bow (same drawing as khargosh, other colours)"""
+    g = globals(); old = g['RAB'], g['RAB_D']
+    g['RAB'], g['RAB_D'] = '#E2CDB0', '#C2A888'
+    try: khargosh(c, x, y, s, t, **kw)
+    finally: g['RAB'], g['RAB_D'] = old
+    d = 1 if kw.get('face', 1.0) >= 0 else -1
+    if kw.get('pose', 'stand') == 'stand':
+        bx, by = x + d * (14 - 26) * s, y + (-262 - 40 - 60) * s
+        for k in (-1, 1): poly(c, [(bx, by), (bx + k * 34 * s, by - 20 * s), (bx + k * 34 * s, by + 20 * s)], '#F06AA0', 3)
+        circ(c, bx, by, 9 * s, '#E8457A', 2)
+
+DEER, DEER_D = '#C8864A', '#A8682E'
+def hiran(c, x, y, s=1.0, t=0.0, face=1.0, talk=False, eyes='dot', mouth=None, jump=False, horns=False, phase=0.0, scared=False):
+    """cartoon deer (हिरन / हिरनी). x,y = feet, faces right if face>=0. ~470 px tall at s=1. jump=True: leaping arc pose."""
+    d = 1 if face >= 0 else -1
+    if mouth is None: mouth = ('open', 'mid', 'smile', 'mid')[int(t * 9) % 4] if talk else ('o' if scared else 'smile')
+    if blink(t, 3.1, phase) and eyes == 'dot': eyes = 'closed'
+    if scared: x += 3 * math.sin(t * 40)
+    c.save(); c.translate(x, y); c.scale(s * d, s)
+    bob = 4 * math.sin(t * 2.3 + phase)
+    if jump: c.rotate(-12)
+    by = -bob
+    legs = ((-120, 1), (-80, -1), (90, 1), (130, -1))
+    for i, (lx, k) in enumerate(legs):
+        if i % 2 == 0: continue
+        dx = (40 * k if jump else 0)
+        c.drawLine(lx, -150 + by, lx + dx, -8, ink(16, INK)); c.drawLine(lx, -150 + by, lx + dx, -8, ink(10, DEER_D)); oval(c, lx + dx - 12, -14, lx + dx + 12, 2, '#3A2A1E', 2)
+    tl = skia.Path(); tl.addOval(skia.Rect(-190, -260 + by, -140, -210 + by)); shape(c, tl, '#FFFFFF', 3)
+    oval(c, -180, -270 + by, 170, -130 + by, DEER, 5); oval(c, -120, -200 + by, 120, -140 + by, '#F4E2C8', .1)
+    for (sx, sy) in ((-110, -235), (-50, -245), (10, -238), (70, -246), (-80, -210), (40, -214)): circ(c, sx, sy + by, 9, '#FFF4E0', .1)
+    for i, (lx, k) in enumerate(legs):
+        if i % 2 == 1: continue
+        dx = (-40 * k if jump else 0)
+        c.drawLine(lx, -150 + by, lx + dx, -8, ink(16, INK)); c.drawLine(lx, -150 + by, lx + dx, -8, ink(10, DEER)); oval(c, lx + dx - 12, -14, lx + dx + 12, 2, '#3A2A1E', 2)
+    nk = skia.Path(); nk.moveTo(110, -250 + by); nk.lineTo(150, -370 + by); nk.lineTo(200, -360 + by); nk.lineTo(170, -220 + by); nk.close(); shape(c, nk, DEER, 4.5)
+    hx, hy = 180, -400 + by
+    for k, rr in ((-1, -30), (1, 30)):
+        c.save(); c.translate(hx + k * 40, hy - 40); c.rotate(rr + 6 * math.sin(t * 2.6 + phase))
+        ep = skia.Path(); ep.addOval(skia.Rect(-16, -70, 16, 0)); shape(c, ep, DEER, 4); oval(c, -8, -60, 8, -10, '#F4B4A4', .1); c.restore()
+    if horns:
+        for k in (-1, 1):
+            hp = skia.Path(); hp.moveTo(hx + k * 18, hy - 50); hp.lineTo(hx + k * 30, hy - 120); hp.moveTo(hx + k * 26, hy - 95); hp.lineTo(hx + k * 52, hy - 110)
+            c.drawPath(hp, ink(9, '#7A5A3A'))
+    oval(c, hx - 58, hy - 58, hx + 58, hy + 52, DEER, 5)
+    oval(c, hx + 10, hy, hx + 90, hy + 56, '#F4E2C8', 4)
+    circ(c, hx + 82, hy + 18, 11, '#2A1D12', .1)
+    for k in (-1, 1): _toon_eye(c, hx + k * 26, hy - 14, 15, eyes, DEER, 3)
+    for k in (-1, 1): c.drawLine(hx + k * 26 - 12, hy - 34, hx + k * 26 + 4, hy - 38, ink(3))
+    my = hy + 40
+    if mouth in ('open', 'mid', 'o'):
+        hh = {'open': 16, 'mid': 8, 'o': 14}[mouth]; oval(c, hx + 44, my - 4, hx + 70, my + hh, '#7A2A2A', 2.5)
+    elif mouth == 'sad':
+        q = skia.Path(); q.moveTo(hx + 40, my + 8); q.quadTo(hx + 56, my - 4, hx + 72, my + 8); c.drawPath(q, ink(3.5))
+    else:
+        q = skia.Path(); q.moveTo(hx + 40, my); q.quadTo(hx + 56, my + 12, hx + 72, my); c.drawPath(q, ink(3.5))
+    c.restore()
+
+ELE, ELE_D, ELE_IN = '#9AA4B4', '#7E8898', '#E8B4C0'
+def hathi(c, x, y, s=1.0, t=0.0, face=1.0, talk=False, eyes='dot', mouth=None, trunk='down', reach=0.0, phase=0.0, hat=True, walk=False):
+    """cartoon elephant (हाथी दादा) with a little red cap. x,y = feet, faces right if face>=0. ~620 px tall at s=1.
+    trunk: 'down' | 'up' (raised, trumpeting) | 'reach' (long trunk going down by `reach` px, for pulling the lion out)"""
+    d = 1 if face >= 0 else -1
+    if mouth is None: mouth = ('open', 'mid', 'smile', 'mid')[int(t * 9) % 4] if talk else 'smile'
+    if blink(t, 3.4, phase) and eyes == 'dot': eyes = 'closed'
+    c.save(); c.translate(x, y); c.scale(s * d, s)
+    bob = 4 * math.sin(t * 1.8 + phase); by = -bob
+    lx_ = (-200, -110, 90, 180)
+    for i, lx in enumerate(lx_):
+        if i % 2: continue
+        sw = 20 * math.sin(t * 9 + i + phase) if walk else 0
+        rect(c, lx - 40 + sw, -220 + by, lx + 40 + sw, 0, ELE_D, 5, r=26)
+    tl = skia.Path(); tl.moveTo(-250, -330 + by); tl.quadTo(-300, -280, -290, -200 + 10 * math.sin(t * 3)); c.drawPath(tl, ink(10, INK)); c.drawPath(tl, ink(5, ELE))
+    oval(c, -280, -460 + by, 230, -150 + by, ELE, 6)
+    for i, lx in enumerate(lx_):
+        if not i % 2: continue
+        sw = -20 * math.sin(t * 9 + i + phase) if walk else 0
+        rect(c, lx - 42 + sw, -220 + by, lx + 42 + sw, 0, ELE, 5, r=26)
+        for k in (-1, 0, 1): circ(c, lx + sw + k * 18, -10, 8, '#F4F0E8', 1.5)
+    hx, hy = 250, -430 + by
+    flap = 10 * math.sin(t * 2.5 + phase)
+    ep = skia.Path(); ep.moveTo(hx - 40, hy - 100); ep.cubicTo(hx - 260 - flap, hy - 160, hx - 280 - flap, hy + 120, hx - 40, hy + 80); ep.close(); shape(c, ep, ELE_D, 5)
+    ip = skia.Path(); ip.moveTo(hx - 60, hy - 70); ip.cubicTo(hx - 220 - flap, hy - 110, hx - 230 - flap, hy + 90, hx - 60, hy + 50); ip.close(); shape(c, ip, ELE_IN, .1)
+    circ(c, hx, hy, 130, ELE, 6)
+    # trunk
+    tp = skia.Path(); sx, sy = hx + 90, hy + 30
+    if trunk == 'up':
+        tp.moveTo(sx, sy); tp.cubicTo(sx + 120, sy + 20, sx + 140, sy - 160, sx + 90, sy - 230 + 10 * math.sin(t * 4))
+    elif trunk == 'reach':
+        tp.moveTo(sx, sy); tp.cubicTo(sx + 90, sy + 40, sx + 120, sy + 140, sx + 110, sy + 160 + reach)
+    else:
+        tp.moveTo(sx, sy); tp.cubicTo(sx + 70, sy + 60, sx + 60, sy + 200, sx + 100 + 8 * math.sin(t * 2), sy + 260)
+    c.drawPath(tp, ink(70, INK)); c.drawPath(tp, ink(60, ELE))
+    for k in (-1, 1):
+        tk = skia.Path(); tk.moveTo(hx + 40 + k * 20, hy + 80); tk.quadTo(hx + 110 + k * 10, hy + 130, hx + 150 + k * 6, hy + 90); c.drawPath(tk, ink(18, INK)); c.drawPath(tk, ink(12, '#FFFDF2'))
+    for k in (-1, 1): _toon_eye(c, hx + 30 + k * 40, hy - 20, 18, eyes, ELE, 3)
+    for k in (-1, 1): c.drawLine(hx + 30 + k * 40 - 18, hy - 54, hx + 30 + k * 40 + 14, hy - 58 + k * 2, ink(4))
+    if mouth in ('open', 'mid', 'o'):
+        hh = {'open': 28, 'mid': 14, 'o': 22}[mouth]; oval(c, hx + 20, hy + 70, hx + 70, hy + 70 + hh, '#7A2A2A', 3)
+    else:
+        q = skia.Path(); q.moveTo(hx + 10, hy + 72); q.quadTo(hx + 40, hy + 94, hx + 72, hy + 72); c.drawPath(q, ink(4))
+    if hat:
+        hp = skia.Path(); hp.addOval(skia.Rect(hx - 70, hy - 160, hx + 70, hy - 100)); shape(c, hp, '#D94F4A', 4)
+        circ(c, hx, hy - 160, 14, '#F2C84A', 3)
+    c.restore()
+
+def bolta_kuan(c, x, y, s=1.0, t=0.0, talk=False, eyes='dot', mouth=None, glow=0.0, ripple=0.0):
+    """the old magic jungle well (narrator, कुएँ दादा): round stone wall with moss and vines and a friendly face on its bricks,
+    shimmering water on top. x,y = bottom centre. ~260 px tall at s=1; the rim (mundher) top ≈ y - 230*s."""
+    if mouth is None: mouth = ('open', 'mid', 'smile', 'mid')[int(t * 8) % 4] if talk else 'smile'
+    if blink(t, 3.6) and eyes == 'dot': eyes = 'closed'
+    c.save(); c.translate(x, y); c.scale(s, s)
+    if glow > 0: c.drawCircle(0, -230, 260, fp('#BFF4FF', 150 * glow, blur=60))
+    rect(c, -230, -210, 230, 0, '#A89C8A', 6, r=16)
+    for row in range(5):
+        yy = -190 + row * 40; off = 40 if row % 2 else 0
+        c.drawLine(-230, yy + 20, 230, yy + 20, ink(2.5, INK, 80))
+        for k in range(-3, 4): c.drawLine(k * 80 + off, yy - 20, k * 80 + off, yy + 20, ink(2.5, INK, 80))
+    for (mx, my, r) in ((-200, -30, 40), (190, -20, 46), (-150, -205, 30), (160, -200, 26)): circ(c, mx, my, r, '#6EA85A', 3)
+    vp = skia.Path(); vp.moveTo(-210, -210); vp.cubicTo(-240, -140, -180, -100, -220, -40); c.drawPath(vp, ink(6, '#3E8A44'))
+    for k in range(4): circ(c, -215 + 8 * (k % 2), -190 + k * 45, 13, '#4E9A4E', 2)
+    oval(c, -250, -250, 250, -190, '#8A7E6C', 6)
+    oval(c, -215, -240, 215, -200, '#2E5E8E', 3)
+    sh_ = 120 + 60 * math.sin(t * 2.4)
+    oval(c, -160, -232, 160, -210, '#5AA8D8', .1)
+    for k in range(3):
+        rr = ((t * .6 + k / 3 + ripple) % 1)
+        p = skia.Path(); p.addOval(skia.Rect(-200 * rr, -221 - 16 * rr, 200 * rr, -221 + 16 * rr)); c.drawPath(p, ink(2.5, '#E8FAFF', int(200 * (1 - rr))))
+    twinkle(c, -90 + 40 * math.sin(t), -226, 14, '#FFFFFF', sh_); twinkle(c, 100, -222 + 3 * math.sin(t * 2), 10, '#FFFFFF', 255 - sh_)
+    # face on the bricks
+    for k in (-1, 1): _toon_eye(c, k * 62, -125, 26, eyes, '#A89C8A', 3)
+    for k in (-1, 1): c.drawLine(k * 62 - 26, -168, k * 62 + 22, -172 + k * 3, ink(6, '#6A5A48'))
+    oval(c, -120, -86, -80, -66, '#E8A09A', .1); oval(c, 80, -86, 120, -66, '#E8A09A', .1)
+    my = -70
+    if mouth in ('open', 'mid', 'o'):
+        hh = {'open': 40, 'mid': 22, 'o': 30}[mouth]; oval(c, -34, my - 6, 34, my + hh, '#5A2A2A', 4)
+    else:
+        q = skia.Path(); q.moveTo(-44, my); q.quadTo(0, my + 36, 44, my); c.drawPath(q, ink(6))
+    if glow > 0: sparkles_around(c, t, 0, -260, 260, 80, 8, '#FFFFFF', 14)
+    c.restore()
+
+def kuan_jungle(c, t=0.0, mode='day', well_x=1220, well_s=1.0, face=True, **kw):
+    """jungle clearing with the old talking well. mode 'day' | 'noon' (hot, bright) | 'eve' | 'night' (moon on the water)"""
+    if mode == 'night':
+        _grad(c, '#101C40', '#2A3A6A', 0, 760); _stars(c, t); _moon(c, 1650, 150)
+    elif mode == 'eve': _grad(c, '#F29A5A', '#FBE0B0', 0, 760); circ(c, 1500, 560, 90, '#FFC86A', 4)
+    elif mode == 'noon': _grad(c, '#7EC8F2', '#FFF4C8', 0, 760); c.drawCircle(960, 110, 140, fp('#FFF2A0', 160, blur=40)); circ(c, 960, 110, 80, '#FFE45A', 4)
+    else: _grad(c, '#8FD0EC', '#E4F6FA', 0, 760); circ(c, 1700, 140, 66, '#FFE08A', 4); cloud(c, 420 + (t * 8) % 300, 150, .9)
+    dark = mode == 'night'
+    for k, tx in enumerate((110, 430, 1560, 1840)):
+        rect(c, tx - 34, 260, tx + 34, 800, '#5A3E26' if dark else '#6A4A2A', 4)
+        for (cx, cy, r) in ((tx - 100, 290, 150), (tx + 100, 270, 150), (tx, 170, 160)): circ(c, cx, cy, r, ('#1E4A2E', '#24563A')[k % 2] if dark else ('#3E8A44', '#4E9A4E')[k % 2], 4)
+    rect(c, 0, 780, 1920, 1080, '#3E6A3A' if dark else '#8EC46A', 0); c.drawLine(0, 780, 1920, 780, ink(4))
+    for (bx, by_) in ((260, 820), (760, 800), (1700, 830)): jhadi(c, bx, by_, .7, t, night=dark)
+    for k in range(9): c.drawLine(60 + k * 210, 1000, 70 + k * 210, 960, ink(4, '#2E6A30'))
+    if well_x is not None:
+        if face: bolta_kuan(c, well_x, 900, well_s, t, **kw)
+        else:
+            c.save(); bolta_kuan(c, well_x, 900, well_s, t, eyes='closed', mouth='smile'); c.restore()
+    if dark: c.drawRect(skia.Rect(0, 0, 1920, 1080), fp('#0A1030', 60))
+
+KUAN_RIM = 900 - 230      # feet of a character standing on the well's rim (kuan_jungle, well_s=1)
+
+def sher_gufa(c, t=0.0, mode='day'):
+    """the lion's rocky cave on a hill: big dark mouth at right, bones nowhere (kids!), a flat rock at the entrance"""
+    _grad(c, '#F7C37A' if mode == 'noon' else '#9AD2EE', '#FFF0C8' if mode == 'noon' else '#EAF6FA', 0, 700)
+    if mode == 'noon': c.drawCircle(400, 120, 130, fp('#FFF2A0', 170, blur=40)); circ(c, 400, 120, 76, '#FFE45A', 4)
+    p = skia.Path(); p.moveTo(700, 1080); p.lineTo(900, 380); p.quadTo(1200, 160, 1500, 260); p.quadTo(1800, 300, 1920, 420); p.lineTo(1920, 1080); p.close(); shape(c, p, '#A88A6A', 6)
+    for (rx, ry, r) in ((1050, 520, 70), (1700, 480, 60), (1320, 330, 50)): circ(c, rx, ry, r, '#B89A7A', 3)
+    cave = skia.Path(); cave.moveTo(1150, 820); cave.quadTo(1160, 470, 1400, 450); cave.quadTo(1640, 470, 1650, 820); cave.close(); shape(c, cave, '#2A1E1A', 6)
+    rect(c, 0, 800, 1920, 1080, '#C8B07A', 0); c.drawLine(0, 800, 1920, 800, ink(4))
+    oval(c, 1060, 780, 1740, 840, '#9A8466', 4)
+    for (bx, by_) in ((180, 820), (520, 830)): jhadi(c, bx, by_, .8, t)
+    rect(c, 300, 300, 350, 810, '#7A5A3A', 4); circ(c, 260, 300, 130, '#4E9A4E', 4); circ(c, 400, 260, 120, '#3E8A44', 4)
+
+def kuan_jhaank(c, t=0.0, who='sher', angry=False, roar=False, ripple=0.0, echo=0.0, magic=0.0):
+    """looking DOWN into the well: brick ring, round water mirror with `who`'s reflection (sher | khargosh | None).
+    the face fills the frame centre (~ 960, 560)"""
+    _grad(c, '#1A2230', '#3A4A5A', 0, 1080)
+    for r in range(9):
+        rr = 760 - r * 40
+        circ(c, 960, 560, rr, ('#8A7E6C', '#7A6E5C')[r % 2], 3)
+    circ(c, 960, 560, 400, '#1E4E7E', 6)
+    c.save(); c.clipPath(skia.Path().addCircle(960, 560, 396))
+    _grad(c, '#2E6E9E', '#1A3E6E', 160, 960)
+    wob = 6 * math.sin(t * 3) + ripple * 30 * math.sin(t * 9)
+    c.save(); c.translate(960, 560); c.scale(1, -1 if False else 1); c.translate(-960, -560)
+    if who == 'sher':
+        c.save(); c.translate(wob, 0); sher(c, 960 - 250 * 1.9 + 0, 560 + 340 * 1.9, 1.9, t, face=1, eyes='wide' if (angry or roar) else 'dot', brow=1 if angry else 0, roar=roar, phase=1.3); c.restore()
+    elif who == 'khargosh':
+        c.save(); c.translate(wob, 0); khargosh(c, 945, 560 + 262 * 2.0, 2.0, t, face=1, eyes='happy' if magic > .3 else 'wide', mouth='grin' if magic > .3 else 'o'); c.restore()
+    c.restore()
+    c.drawRect(skia.Rect(0, 0, 1920, 1080), fp('#4AA0D0', 70))
+    for k in range(3):
+        rr = ((t * .5 + k / 3) % 1) * 400
+        c.drawCircle(960, 560, rr, ink(3, '#E8FAFF', int(140 * (1 - rr / 400))))
+    if magic > 0:
+        c.drawCircle(960, 560, 400, fp('#E8FFFF', 120 * magic, blur=60)); sparkles_around(c, t, 960, 560, 330, 300, 10, '#FFFFFF', 18)
+    c.restore()
+    if echo > 0: roar_lines(c, 960, 560, t, 1, echo); roar_lines(c, 960, 560, t + .5, -1, echo)
+
+def kuan_andar(c, t=0.0, lion=True, wet=True, peek=True, shiver=True, splash_t=None, trunk=0.0):
+    """INSIDE the well, looking from the side: tall stone walls, the sky circle up top, water to the lion's waist at the bottom.
+    peek: Chintu's head over the rim at the top. trunk: 0..1 the elephant's trunk coming down."""
+    _grad(c, '#3A3A48', '#5A5A6A', 0, 1080)
+    for row in range(14):
+        yy = row * 80; off = 60 if row % 2 else 0
+        c.drawLine(0, yy, 1920, yy, ink(3, '#2A2A34'))
+        for k in range(-1, 18): c.drawLine(k * 120 + off, yy, k * 120 + off, yy + 80, ink(3, '#2A2A34'))
+    c.drawRect(skia.Rect(0, 0, 1920, 1080), fp('#8A7E6C', 120))
+    p = skia.Path(); p.addOval(skia.Rect(560, -120, 1360, 140)); c.drawPath(p, fp('#9AD2EE')); c.drawPath(p, ink(6))
+    if peek:
+        khargosh(c, 960, 190, .5, t, face=1, eyes='dot', mouth='grin', arms='down')
+        rect(c, 560, 110, 1360, 190, '#8A7E6C', 5)
+    if trunk > 0:
+        tp = skia.Path(); tp.moveTo(1180, 60); tp.cubicTo(1200, 300, 1160, 500, 1120, 120 + trunk * 640)
+        c.drawPath(tp, ink(70, INK)); c.drawPath(tp, ink(60, ELE))
+    if lion:
+        lx = 860 + (3 * math.sin(t * 40) if shiver else 0)
+        sher(c, lx, 1040, .95, t, face=1, eyes='half' if wet else 'dot', mouth='sad', phase=.4)
+        if wet:
+            for k in range(6): oval(c, lx - 200 + k * 90, 650 + (t * 200 + k * 40) % 300, lx - 188 + k * 90, 670 + (t * 200 + k * 40) % 300, '#9AD4F4', 2)
+    _water(c, t, 880, '#4A90C0', '#2A5E8E', 230) if '_water' in globals() else rect(c, 0, 880, 1920, 1080, '#3A80B0', 0)
+    if splash_t is not None: splash(c, 960, 880, t, splash_t, 2.0)
+
+def gajar(c, x, y, s=1.0, rot=0.0):
+    """carrot"""
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
+    for k in (-1, 0, 1): oval(c, k * 14 - 10, -110, k * 14 + 10, -50, '#3E9A4A', 3)
+    poly(c, [(-26, -60), (26, -60), (0, 60)], '#F28A1A', 4)
+    for k in range(3): c.drawLine(-14 + k * 6, -30 + k * 26, 4 + k * 4, -32 + k * 26, ink(3))
+    c.restore()
+
+def ghada(c, x, y, s=1.0, t=0.0, level=.2, stones=0, xray=True, shake=0.0):
+    """clay pot (घड़ा) for प्यासा कौआ. x,y = bottom. xray=True shows a cut-away window with the water level (0..1) and `stones` pebbles.
+    neck/mouth top ≈ y - 330*s."""
+    c.save(); c.translate(x + shake * 6 * math.sin(t * 30), y); c.scale(s, s)
+    body = skia.Path(); body.moveTo(-70, -300); body.cubicTo(-80, -260, -200, -250, -200, -140); body.cubicTo(-200, -40, -110, 0, 0, 0)
+    body.cubicTo(110, 0, 200, -40, 200, -140); body.cubicTo(200, -250, 80, -260, 70, -300); body.close()
+    shape(c, body, '#C8683A', 6)
+    oval(c, -90, -340, 90, -290, '#B0582E', 5); oval(c, -64, -330, 64, -302, '#3A1E12', 2)
+    c.drawLine(-190, -160, 190, -160, ink(4, '#F2C890'))
+    if xray:
+        c.save(); c.clipPath(body)
+        rect(c, -200, -300, 200, 0, '#F2D4B0', 0)
+        wy = lerp(-20, -300, level) + 4 * math.sin(t * 3)
+        rect(c, -200, wy, 200, 0, '#4AA0D8', 0); c.drawLine(-200, wy, 200, wy, ink(4, '#E8FAFF'))
+        for k in range(stones):
+            row, col = divmod(k, 4)
+            pathar(c, -110 + col * 72 + (row % 2) * 30, -22 - row * 40, .5, k) if 'pathar' in globals() else circ(c, -110 + col * 72, -22 - row * 40, 22, '#9A9AA0', 3)
+        c.restore(); c.drawPath(body, ink(6))
+    c.restore()

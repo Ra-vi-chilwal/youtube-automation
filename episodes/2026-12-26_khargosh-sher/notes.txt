@@ -1,0 +1,36 @@
+2026-12-26 (Sat) — unattended run decisions
+- CURRENT MODE rotation: last KAHANI = राजा-महाराजा (सिंहासन बत्तीसी 1, 2026-12-25) → today पंचतंत्र. queue/ had nothing new.
+  Next in the पंचतंत्र list = खरगोश और शेर (कुएँ वाली) → used. Next पंचतंत्र day: नीला सियार (then बगुला और केकड़ा). Next अकबर-बीरबल day (tomorrow):
+  बैंगन की तारीफ़ / कुएँ का पानी किसका. Next Vikram-Betaal = कहानी 3. Next raja day = सिंहासन बत्तीसी 2 or a Tenali किस्सा.
+- daily_style.py 2026-12-26 panchatantra: video voice kk3, Short voice kk2 (other gender); music bansuri (video) / marimba (Short), seed 20261226;
+  Short look "karaoke"; narration = "कहानी की कोई चीज़ सुनाती है" → the old jungle well (कुएँ दादा) narrates in first person;
+  Short hook = गिनती/रेस → a 10-pebble countdown on screen.
+- Trend check (★★★ OWNER 2026-12-24): live vidIQ pages for the big channels were refused again by the web-fetch permission gate
+  (PROVENANCE_REQUIRED, nobody to approve in a scheduled run). Stored vidIQ copies of Moral Stories Hindi Kahaniya and Masti Tv loaded
+  (magic tales top: "गरीब Jalpari माँ और जादुई मशीन" 35.53M) + recorded animal-tale demand ("बुद्धिमान ऊंट खरगोश और दुष्ट शेर" 19.34M).
+  → खरगोश और शेर with a magic talking well narrator ("जादू in every series"). Details in sources.md. Owner: allow web-fetch for vidiq.com
+  in this scheduled task if you want the live recent-30 check to work.
+- Story: Panchatantra's lion Bhasuraka + the clever hare (named चिंटू by us). Cold open at the well (lion roars at his reflection), then the
+  well introduces itself ("मेरा पानी जादुई है, जो भी झाँके, उसे अपना चेहरा साफ़ दिखाता है") and "चलो, शुरू से सुनाता हूँ" (not "आज की कहानी है").
+  Animals' meeting under the बरगद (हाथी दादा, हिरनी, बंदर, कछुआ), the daily-one-animal deal (no eating shown), Chintu's turn, he sees his
+  face in the well = the idea, arrives late, "हम पाँच खरगोश थे… दूसरा शेर", the well, reflection + echo-roar, छपाक.
+  Kid-friendly change (said honestly in the video): in the old tale the lion drowns; here the well keeps the water waist-deep, Haathi Dada
+  pulls him out on the condition that he leaves the jungle, and he walks off to the far mountains. 3 सीख + question + outro.
+- Script 1015 words → voice 7:42 + 12 s end-screen tail. 113 scenes (~4.1 s each), close-ups every few scenes, one wow per chapter
+  (well's magic glow burst, roar shock lines, elephant trumpet, reflection sparkle + magic burst, lion's rage close-ups, echo-roar + big splash,
+  trunk rescue burst, petal rain + sparkles at the night party). Stills checked for every scene; fixed: lion standing in front of the well in
+  the cold open, characters cut at the cave edge, pop words pushed out of zoomed frames, bubble over the trunk, empty celebration/mountain shots,
+  long holds (added 8 extra shots so no picture holds > ~7 s except chapter cards).
+- Short = separate famous tale "प्यासा कौआ" (Kalu the crow): hook "एक प्यासा कौआ, और सिर्फ़ दस कंकड़! … गिनती शुरू!", pebble counter (10 → 0)
+  and an x-ray pot whose water rises with each pebble, wow burst when it reaches the top, small kind twist: shares the water with a sparrow.
+  सीख: मेहनत और सूझ बूझ से हर मुश्किल हल हो जाती है. 201 words, kk2 at speed 1.1 → ~79 s (inside 50–90 s). Pull line "अब चतुर खरगोश और घमंडी शेर
+  की पूरी कहानी देखो, नीचे लिंक पर! किस्सा-कोठरी." + end card with thumbnail.jpg over the magic well with Chintu + the lion. Our own marimba music only.
+  Instagram-safe: feet on GS, counter + pot + crow within the 420..1500 box (moved the counter off the subtitles after the first stills;
+  Devanagari digits).
+- Platform check: WebSearch "YouTube Shorts views issue December 2026" → TeamYouTube's Dec 21 "Known Issue" (Shorts 0 views) still the latest.
+- New in tools/cartoon.py (committed): khargosh_maa() (Chintu's mother, pink bow), hiran() deer, hathi() elephant with red cap (trunk down/up/
+  reach), bolta_kuan() talking magic jungle well (glow, ripples), kuan_jungle() clearing set (day/noon/eve/night), KUAN_RIM, sher_gufa() lion's
+  cave, kuan_jhaank() view down into the well with a reflection (lion/rabbit, roar, echo, magic), kuan_andar() inside the well (wet lion, rabbit
+  peeking, trunk coming down), gajar() carrot, ghada() clay pot with x-ray water level + pebbles (Short); sher() got mouth='sad'.
+- Thumbnails: thumbnail.jpg (1280x720: grinning Chintu, the glowing well with the angry reflection lion in a magic circle, the real lion roaring;
+  "दूसरा शेर?"); short_thumbnail.jpg (1080x1920: crow with a pebble on the x-ray pot; "प्यासा कौआ / १० कंकड़!" inside 420..1500).
