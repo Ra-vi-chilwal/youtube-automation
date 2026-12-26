@@ -5052,3 +5052,186 @@ def ghada(c, x, y, s=1.0, t=0.0, level=.2, stones=0, xray=True, shake=0.0):
             pathar(c, -110 + col * 72 + (row % 2) * 30, -22 - row * 40, .5, k) if 'pathar' in globals() else circ(c, -110 + col * 72, -22 - row * 40, 22, '#9A9AA0', 3)
         c.restore(); c.drawPath(body, ink(6))
     c.restore()
+
+
+# ---------------------------------------------------------------- अकबर-बीरबल: कुएँ का पानी किसका? (2026-12-27) + Short: बैंगन की तारीफ़
+MADHAV = dict(KISAN, **_c('#5A9AD0'), pagdi='#F2F0E8', dhoti='#F4F0E4')                      # the kind farmer
+GOVARDHAN = dict(SETH, **_c('#8E4AA8'), pagdi='#F2C84A', pagdi_band='#D94F4A', jama='#EEDCF6', sash='#F2C84A',
+                 fat=True, pearls=True)                                                            # the clever-crooked well owner
+GOVARDHAN_KIND = dict(GOVARDHAN, pagdi='#F2F0E8', pearls=False)                                    # after he changes
+GAON1 = dict(FARMER, **_c('#E8783A'), pagdi='#D94F4A')
+GAON2 = dict(WOMAN, **_c('#C84A7A'), jama='#E87AA8', hat_col='#F2C84A')
+
+def meetha_kuan(c, x, y, s=1.0, t=0.0, glow=0.0, tiles=True, flowers=True):
+    """the 'magic sweet well': painted stone well with a little tiled roof and a pulley (same pulley / rim geometry as kuan(),
+    so kuan_balti works with it). glow 0..1 = blue-gold shimmer rising from the water. x,y = bottom centre"""
+    if glow > 0:
+        c.drawCircle(x, y - 200 * s, 330 * s, fp('#9AE0FF', 90 * glow + 30 * glow * math.sin(t * 3), blur=60))
+    c.save(); c.translate(x, y); c.scale(s, s)
+    rect(c, -190, -160, 190, 0, '#C8BCA8', 5, r=14)
+    r = random.Random(3)
+    for row in range(4):
+        yy = -150 + row * 38
+        c.drawLine(-190, yy + 36, 190, yy + 36, ink(2, INK, 70))
+        for k in range(6):
+            xx = -190 + ((k + (row % 2) * .5) * 76) % 380
+            c.drawLine(xx, yy, xx, yy + 36, ink(2, INK, 60))
+    rect(c, -194, -104, 194, -82, '#D94F4A', 3, r=4)                      # painted band
+    for k in range(9): circ(c, -168 + k * 42, -93, 7, '#F2C84A', 2)
+    oval(c, -195, -188, 195, -134, '#C8BCA8', 5); oval(c, -165, -180, 165, -142, '#2E5E8E', 4)
+    if glow > 0:
+        oval(c, -140, -174, 140, -148, '#BFF0FF', 0)
+        for k in range(3): circ(c, -80 + k * 80 + 10 * math.sin(t * 2 + k), -162, 6, '#FFFFFF', 0)
+    for sx in (-1, 1):
+        rect(c, sx * 165 - 13, -470, sx * 165 + 13, -170, '#8A5A30', 4)
+        if flowers:
+            for k in range(5): circ(c, sx * 165, -440 + k * 60, 11, ('#F28A1A', '#F2C84A')[k % 2], 2)
+    rect(c, -185, -440, 185, -410, '#8A5A30', 4); circ(c, 0, -400, 26, '#8A8A90', 4); circ(c, 0, -400, 8, '#5A5A60', 2)
+    if tiles:
+        poly(c, [(-250, -460), (0, -600), (250, -460)], '#C8502A', 5)
+        for k in range(1, 5): c.drawLine(-250 + k * 50, -460 - k * 28, 250 - k * 50, -460 - k * 28, ink(2.5, INK, 90))
+        circ(c, 0, -605, 14, '#F2C84A', 3)
+    if flowers:
+        for k, fx in enumerate((-235, -215, 215, 238)):
+            circ(c, fx, -12, 26, '#4E8E44', 3); circ(c, fx, -32, 13, ('#E8343A', '#F28A1A', '#F2C84A', '#E86AB0')[k], 2)
+    c.restore()
+    if glow > 0: sparkles_around(c, t, x, y - 260 * s, 200 * s, 120 * s, 7, '#FFFFFF', 14 * s, 9)
+
+def fasal(c, x0, x1, y, t=0.0, kind='green', rows=3, s=1.0):
+    """rows of wheat in a field from x0..x1 starting at ground y. kind: dry | green | gold (gold glows + sparkles)"""
+    col, ear = {'dry': ('#B8945A', '#A07A40'), 'green': ('#5AAE48', '#7AC85A'), 'gold': ('#D8A838', '#F2C84A')}[kind]
+    r = random.Random(int(x0) + rows)
+    if kind == 'gold': c.drawRect(skia.Rect(x0, y - 120 * s, x1, y + rows * 40 * s), fp('#FFE08A', 70 + 20 * math.sin(t * 2), blur=40))
+    for row in range(rows):
+        yy = y + row * 42 * s; n = int((x1 - x0) / (26 * s))
+        for k in range(n):
+            if kind == 'dry' and r.random() < .45: continue
+            xx = x0 + k * 26 * s + r.uniform(-6, 6); h = (70 if kind != 'dry' else 40) * s * (1 + .25 * row) * r.uniform(.8, 1.15)
+            sway = 6 * s * math.sin(t * 1.6 + xx * .02)
+            c.drawLine(xx, yy, xx + sway, yy - h, ink(4.2 * s, col))
+            if kind != 'dry': oval(c, xx + sway - 6 * s, yy - h - 22 * s, xx + sway + 6 * s, yy - h + 4 * s, ear, 1.6)
+    if kind == 'gold': sparkles_around(c, t, (x0 + x1) / 2, y - 40, (x1 - x0) / 2, 50, 9, '#FFF6C8', 13, 4)
+
+def haripur_khet(c, t=0.0, mode='day', crop='green', well_x=1300, well_s=.95, glow=0.0, tree=True, huts=True):
+    """Madhav's fields with the magic sweet well (ground line 1010; well at well_x). mode: day | dawn | eve | night;
+    crop: dry | green | gold | None (bare)."""
+    sky = {'day': ('#8FCBE8', '#EAF4E0'), 'dawn': ('#F6B07A', '#FBE6C0'), 'eve': ('#E88A5A', '#F6D09A'), 'night': ('#0E1838', '#2E3E6A')}[mode]
+    _grad(c, sky[0], sky[1], 0, 760)
+    if mode == 'night': _stars(c, t); _moon(c, 1600, 140)
+    elif mode == 'dawn': c.drawCircle(300, 640, 150, fp('#FFD27A', 160, blur=40)); circ(c, 300, 640, 90, '#FFC85A', 4)
+    elif mode == 'eve': circ(c, 1600, 560, 90, '#F8A050', 4)
+    else: circ(c, 1650, 150, 70, '#FFE08A', 4); cloud(c, 420 + 20 * math.sin(t * .2), 170, .8); cloud(c, 1150, 120, .6)
+    for x0, h, col in ((200, 220, '#9AB88A'), (800, 260, '#8AAE7A'), (1500, 200, '#9AB88A')):
+        p = skia.Path(); p.moveTo(x0 - 500, 760); p.quadTo(x0, 760 - h * 2, x0 + 500, 760); p.close(); shape(c, p, col, 4)
+    if huts:
+        for i, hxp in enumerate((560, 700, 1720)):
+            rect(c, hxp - 55, 660, hxp + 55, 760, '#C89A64', 4); poly(c, [(hxp - 72, 666), (hxp, 600), (hxp + 72, 666)], '#B8863E', 4)
+            rect(c, hxp - 14, 710, hxp + 14, 760, '#5A3A1E', 3)
+    rect(c, 0, 760, 1920, 1080, '#B89A62' if crop == 'dry' else '#9AB86A', 0)
+    rect(c, 0, 760, 1920, 790, '#8AA85A' if crop != 'dry' else '#A88A52', 0)
+    if crop:
+        fasal(c, 20, well_x - 260, 800, t, crop, 3); fasal(c, well_x + 260, 1920, 800, t, crop, 3)
+    rect(c, 0, 960, 1920, 1080, '#C8A468', 0); c.drawLine(0, 960, 1920, 960, ink(4, '#8E7448'))   # मेड़ / path
+    if tree: mango_tree(c, 180, 965, .8, t, fruit=True)
+    meetha_kuan(c, well_x, 1000, well_s, t, glow)
+    if mode == 'night': c.drawRect(skia.Rect(0, 0, 1920, 1080), fp('#0A1030', 90))
+
+def kuan_neeche(c, t=0.0, level=1.0, bucket=0.0, face=None, shimmer=True):
+    """looking DOWN into the well: stone rings narrowing to a round shimmering water surface.
+    level 0..1 (1 = full, lots of water); bucket 0..1 = a bucket on a rope going down (0 none); face = spec reflected in the water"""
+    _grad(c, '#2A2018', '#120C08', 0, 1080)
+    for k in range(7):
+        r = 900 - k * 95; circ(c, 960, 540, r, ('#8A7E6A', '#7A6E5A')[k % 2], 5)
+        for a in range(0, 360, 30):
+            ang = math.radians(a + k * 15); c.drawLine(960 + (r - 95) * math.cos(ang), 540 + (r - 95) * math.sin(ang),
+                                                         960 + r * math.cos(ang), 540 + r * math.sin(ang), ink(2, INK, 80))
+    wr = 240 + 60 * level
+    circ(c, 960, 540, wr, '#2E6E9E', 5)
+    c.drawCircle(960, 540, wr - 10, fp('#4AA0D0', 160))
+    if face: actor(c, 960, 540 + 380 * .55, .55, face, t, eyes='wide', mouth='o')
+    for k in range(3):
+        rr = (t * 60 + k * 70) % (wr - 20); c.drawCircle(960, 540, rr, ink(3, '#BFE8FF', 140 * (1 - rr / wr)))
+    if shimmer: sparkles_around(c, t, 960, 540, wr * .7, wr * .7, 8, '#FFFFFF', 14, 2)
+    if bucket > 0:
+        by = lerp(-100, 540, bucket); c.drawLine(960, -10, 960, by - 40, ink(4, '#C8A060'))
+        circ(c, 960, by, 70, '#8A9AA8', 5); circ(c, 960, by, 50, '#3A6A98', 3)
+
+def patta(c, x, y, s=1.0, t=0.0, thumbs=0, glow=False, water=False, rot=0.0):
+    """the sale deed (पट्टा): a paper scroll 'आज से ये कुआँ माधव का है' with up to 2 thumb prints. x,y = centre.
+    water=True circles the empty space where 'पानी' is NOT written (with a red '?')."""
+    from doc import text as dtext, SERIF
+    if glow: c.drawCircle(x, y, 300 * s, fp('#FFE08A', 120, blur=50))
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
+    rect(c, -260, -170, 260, 170, '#F6E8C4', 5, r=8)
+    for sy in (-1, 1): rect(c, -285, sy * 170 - 22, 285, sy * 170 + 22, '#D8C08A', 4, r=20)
+    dtext(c, 'पट्टा', 0, -95, 54, SERIF, '#7A3E1E', 'center', 255, wght=700)
+    dtext(c, 'आज से ये कुआँ', 0, -25, 46, SERIF, '#2A1D12', 'center', 255)
+    dtext(c, 'माधव का है', 0, 35, 46, SERIF, '#2A1D12', 'center', 255)
+    for k in range(min(thumbs, 2)):
+        tx = -195 + k * 390; oval(c, tx - 26, 80, tx + 26, 140, '#5A6AB8', 0)
+        for j in range(4): oval(c, tx - 20 + j * 4, 86 + j * 6, tx + 20 - j * 4, 134 - j * 6, None, 1.5) if False else c.drawOval(skia.Rect(tx - 20 + j * 4, 86 + j * 6, tx + 20 - j * 4, 134 - j * 6), ink(1.6, '#2A2A6A', 160))
+    if water:
+        c.drawOval(skia.Rect(-120, 66, 120, 146), ink(6, '#D94F4A')); dtext(c, 'पानी?', 0, 122, 44, SERIF, '#D94F4A', 'center', 255, wght=700)
+    c.restore()
+
+def ashrafi_rain(c, t, t0, x, y0, y1, n=12, dur=1.4, spread=260, seed=6):
+    """gold coins falling into a hand / heap between t0 and t0+dur"""
+    r = random.Random(seed)
+    for k in range(n):
+        d = r.uniform(0, dur * .6); k_ = (t - t0 - d) / (dur * .4)
+        if 0 <= k_ <= 1:
+            xx = x + r.uniform(-spread / 2, spread / 2) * (1 - k_ * .7); yy = lerp(y0, y1, k_ * k_)
+            coin(c, xx, yy, .8, t)
+
+def murga(c, x, y, s=1.0, t=0.0, crow=False, face=1):
+    """a rooster (मुर्ग़ा) on a wall / ground; crow=True opens the beak with 'कुकड़ूँ कूँ'"""
+    from doc import text as dtext, SERIF
+    c.save(); c.translate(x, y); c.scale(s * face, s)
+    for lx in (-14, 14): c.drawLine(lx, -50, lx, 0, ink(5, '#E8A020'))
+    for k, col in enumerate(('#2E6E4A', '#D94F4A', '#3A3A8A')):
+        p = skia.Path(); p.moveTo(-60, -110); p.quadTo(-150 - k * 10, -200 + k * 30, -120 + k * 15, -60 + k * 6); p.close(); shape(c, p, col, 4)
+    oval(c, -75, -140, 70, -45, '#E8783A', 5)
+    circ(c, 60, -170, 42, '#F2A04A', 5)
+    for k in range(3): circ(c, 45 + k * 16, -215 - (k == 1) * 8, 14, '#E8343A', 3)
+    oval(c, 70, -150, 86, -118, '#E8343A', 2.5)
+    circ(c, 72, -178, 7, INK, 0)
+    if crow:
+        poly(c, [(98, -180), (138, -186), (100, -168)], '#F2C84A', 3); poly(c, [(98, -166), (134, -150), (100, -160)], '#F2C84A', 3)
+    else: poly(c, [(98, -180), (132, -170), (98, -160)], '#F2C84A', 3)
+    c.restore()
+    if crow: dtext(c, 'कुकड़ूँ कूँ!', x + 160 * s * face, y - 260 * s + 8 * math.sin(t * 9), 54 * s / .8, SERIF, '#D94F4A', 'center', 255, wght=700)
+
+def baingan(c, x, y, s=1.0, t=0.0, rot=0.0, crown=False, face=False, sad=False, bharva=False):
+    """a big purple brinjal (बैंगन) with its green cap. x,y = centre. crown=True turns the green cap into a glowing little crown,
+    face=True gives it eyes + a smile (sad=True a frown); bharva = split and stuffed (on a plate)"""
+    if crown: c.drawCircle(x, y - 120 * s, 90 * s, fp('#FFE08A', 120 + 40 * math.sin(t * 4), blur=30))
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
+    p = skia.Path(); p.moveTo(0, -110); p.cubicTo(70, -110, 95, 40, 55, 95); p.cubicTo(25, 135, -25, 135, -55, 95); p.cubicTo(-95, 40, -70, -110, 0, -110); p.close()
+    shape(c, p, '#6A2E8A', 5)
+    c.drawOval(skia.Rect(-38, -70, -14, 20), fp('#A86AC8', 160))
+    if bharva: c.drawLine(0, -60, 0, 100, ink(8, '#C8502A')); c.drawLine(0, -60, 0, 100, ink(3, '#F2A04A'))
+    if crown:
+        poly(c, [(-60, -100), (-60, -150), (-32, -125), (0, -165), (32, -125), (60, -150), (60, -100)], '#F2C84A', 4)
+        for k in (-60, 0, 60): circ(c, k, -152 - (k == 0) * 14, 9, '#E8343A', 2)
+    else:
+        for k in (-1, 0, 1):
+            q = skia.Path(); q.moveTo(0, -112); q.quadTo(k * 55, -125, k * 70 + (0 if k else 6), -80 if k else -70); q.quadTo(k * 25, -100, 0, -112); shape(c, q, '#4E8E44', 3.5)
+        rect(c, -9, -150, 9, -112, '#4E8E44', 3, r=4)
+    if face:
+        for ex in (-24, 24): circ(c, ex, -10, 13, '#FFFFFF', 3); circ(c, ex + 2, -8, 6, INK, 0)
+        m = skia.Path()
+        if sad: m.moveTo(-26, 50); m.quadTo(0, 28, 26, 50)
+        else: m.moveTo(-26, 34); m.quadTo(0, 60, 26, 34)
+        c.drawPath(m, ink(5))
+    c.restore()
+
+def thali(c, x, y, s=1.0, t=0.0, n=1, steam=True, empty=False):
+    """a brass thali with roti, a katori and (n) bharva baingan; x,y = centre of the plate (seen slightly from above)"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    oval(c, -230, -60, 230, 60, '#D8A838', 5); oval(c, -200, -46, 200, 46, '#F2C84A', 3)
+    if not empty:
+        oval(c, -170, -30, -60, 20, '#E8C88A', 3); circ(c, 120, -6, 40, '#C8502A', 4)
+    c.restore()
+    if not empty:
+        for k in range(n): baingan(c, x - 10 + k * 50, y - 20, .42 * s, t, rot=80, bharva=True)
+        if steam: bhaap(c, x, y - 60 * s, t, 3, 160)

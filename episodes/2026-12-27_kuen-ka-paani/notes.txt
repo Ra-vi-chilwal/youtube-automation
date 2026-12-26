@@ -1,0 +1,32 @@
+2026-12-27 (Sun) — unattended run decisions
+- CURRENT MODE rotation: last KAHANI = पंचतंत्र (खरगोश और शेर, 2026-12-26) → today अकबर-बीरबल. queue/ had nothing new.
+- daily_style.py 2026-12-27 akbar: video voice kk4, Short voice kk3 (male); music sitar (video) / ukulele (Short), seed 20261227;
+  Short look "pill"; narration = सीधा कथावाचक; Short hook = character speaks to the camera (Birbal: "नमस्ते बच्चो! मैं बीरबल.").
+- Trend check: vidIQ @hindikahaniyakids live (Dec 26: 284,570 views/day, best recent upload 176.8K); vidIQ @hindikahaniyan stored copy
+  (Dec 7: magic tales on top — "Jadui Baas Ka Ghar" 16.34M; latest "गांव में चाइनीज" 44.38K = banned village comedy, not used). The vidIQ
+  /videos/ (recent-30) pages were refused again by the fetch permission gate (no one to approve in a scheduled run). Details in sources.md.
+  → magic + hero vs cheat: today's tale "कुएँ का पानी किसका?" told around a "जादुई मीठा कुआँ" whose water turns the wheat gold.
+- Topic: list order after जादुई छड़ी = कुएँ का पानी किसका (बैंगन की तारीफ़ is a one-joke किस्सा → it became the Short, it is very famous = Shorts rule 2).
+  Next अकबर-बीरबल day: मुर्गी पहले या अंडा / रेत और चीनी / बादशाह की मूँछ किसने खींची.
+- Plot told faithfully (well sold, "कुआँ बेचा था, पानी नहीं", Birbal: take your water out by evening or pay rent; cheat gives up, Akbar fines him).
+  Ours, said in the description: names माधव / गोवर्धन / हरिपुर, the "magic sweet" well, Madhav asks for the fine to build a प्याऊ and lets
+  Govardhan's cow drink too; Govardhan changes. Akbar rides in on an elephant (wow). Opening line not "आज की कहानी है" but
+  "तो चलो सुनते हैं, अकबर बीरबल का मज़ेदार किस्सा, कुएँ का पानी किसका."
+- Script 1003 words, 6 chapters → voice 7:20 + 12 s end-screen tail ≈ 7:32. 127 scenes (~3.6 s each), close-ups every few scenes, wide shot at each
+  new place, one wow per chapter (well magic burst + gold crops; coin rain; splash + "धड़ाम"; Birbal's idea burst; elephant ride + verdict burst;
+  green→gold transformation + petal rain festival). Stills checked for every scene; fixed: Govardhan standing in front of the well, empty first
+  shot of ch.1 (added crows, cow, Madhav), coins falling on Govardhan's face, Madhav sleeping "standing" (now lying on a khaat), rooster text
+  behind the tree, "→" glyph missing in the font, sign overlapping the pyaau's own sign, dhol over Dadi, Akbar floating above the elephant,
+  Birbal overlapping Govardhan in the crowd shot.
+- Short = separate famous tale "बैंगन की तारीफ़" (Birbal to camera; crowned brinjal; Mon/Tue/Wed brinjal; 7-day brinjal rain; "बे-गुन!" pun;
+  twist "मैं आपका नौकर हूँ, बैंगन का नहीं!"); सीख: कोई भी चीज़ हद से ज़्यादा अच्छी नहीं होती, बैंगन भी नहीं. 173 words, kk3 at speed 1.1 →
+  72.7 s voice (inside 50–90 s). Pull line "अब बीरबल और कुएँ के पानी की पूरी कहानी देखो, नीचे लिंक पर! किस्सा-कोठरी." + end card with thumbnail.jpg.
+  Our own ukulele music only. Instagram-safe: feet on GS, pops/cards moved out from under the subtitles and inside cx ± 300 after the first stills.
+- Platform check: WebSearch "YouTube Shorts views issue December 2026" → the Dec 21 "Shorts at 0 views" glitch; cut.pro (stored Dec 26) says
+  no fix announced yet.
+- New in tools/cartoon.py (committed): MADHAV, GOVARDHAN (+ GOVARDHAN_KIND), GAON1, GAON2; meetha_kuan() painted magic well with roof + glow
+  (same pulley geometry as kuan(), so kuan_balti works); fasal() wheat rows (dry/green/gold); haripur_khet() fields + well set (day/dawn/eve/night);
+  kuan_neeche() view down into a well (bucket, reflection); patta() sale deed with thumb prints + "पानी?" circle; ashrafi_rain(); murga() rooster;
+  baingan() brinjal (crown / face / bharva); thali().
+- Thumbnails: thumbnail.jpg (1280x720: smug Birbal, the glowing magic well, shocked Govardhan; "पानी किसका?");
+  short_thumbnail.jpg (1080x1920: Birbal + crowned smiling brinjal + shocked Akbar; "बैंगन / राजा? बेकार?" inside 420..1500).
