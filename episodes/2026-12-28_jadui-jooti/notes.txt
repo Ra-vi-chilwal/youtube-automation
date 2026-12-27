@@ -1,0 +1,35 @@
+2026-12-28 (Mon) — unattended run decisions
+- CURRENT MODE rotation: last KAHANI = अकबर-बीरबल (2026-12-27) → today परी / जादुई कहानी (fairy day 3). queue/ had nothing new.
+  Next run: विक्रम-बेताल कहानी 3.
+- daily_style.py 2026-12-28 pari: video voice kk1, Short voice kk3 (male); music bansuri (video) / ukulele (Short), seed 20261228;
+  Short look "sticker"; narration = दादी/नानी सुनाती है (dadi_frame: 3 kids under a quilt, opens + closes the film);
+  Short hook = पहेली ("बताओ बच्चो, आगे क्या होगा? सोचो!" then the twist). Opening line is not "आज की कहानी है" but दादी's
+  "आओ बच्चो, आज सुनो, गौरी और जादुई जूती की कहानी" after a cold open on the clock striking twelve.
+- Trend check (sources.md): vidIQ Hindi Kahaniya live Dec 27 — all-time top = retold famous fairy tales (Rapunzel 213.75M, सौतेली माँ 177.13M,
+  Sleeping Beauty 161.98M, जादुई मछली 112.74M); recent best = village comedy (banned, not used). Hindi Fairy Tales top = अमीर माँ और गरीब माँ
+  21.41M, अमीर राजकुमारी और ग़रीब राजकुमारी 13.78M. DAILY_RUN ★★★ allows desi retellings of public-domain fairy tales on the परी day.
+  → Cinderella desi retelling (stepmother + fairy + poor girl → princess), said honestly in the video and the description.
+- Kid-friendly choices: stepmother/sisters are proud and comic, not cruel (a rice-and-pebbles task, sent to the roof to dry chillies);
+  no wedding — the prince calls her "मेरी दोस्त"; everyone says sorry and is forgiven; nothing scary.
+- Script 1,043 words, 6 chapters → voice 7:02 (first take was 917 words = 6:12, under the 7-min floor, so I added dialogue beats and re-voiced)
+  + 12 s end-screen tail ≈ 7:14. ~105 scenes (~4 s each), close-ups often, a wide shot at each new place, one wow per chapter
+  (cold open: clock 12 + slipper falls; ch1 ash puff; ch2 sparrows sort the rice; ch3 pumpkin → golden chariot, mice → horses, Gauri's
+  transformation; ch4 the flower swing + sisters fall into the sweets; ch5 chariot → pumpkin; ch6 the fit + fairy returns + petal rain/rainbow).
+- Stills checked for every scene; fixed: Gauri overlapping the big pumpkin (moved the pumpkin to the edge) and the rice sack, dhol over the
+  soldier's face, ghada floating beside Gauri (now on her head), the carriage leaving too fast to be seen, the sisters' fall (tiny legs →
+  sitting in the laddoos), the clock top cut off, the prince too small at the top of the stairs, the jooti over the prince's face, the foot
+  insert (toes + payal added), the rainbow drawn over the cast, a duplicated pumpkin, the blue fairy light washing out the scene.
+- Short = separate famous tale "सुनहरी मछली" (Pushkin's fisherman and the fish, public domain; "जादुई मछली" is 112.74M on Hindi Kahaniya):
+  wishes tub → house → palace + crown → queen of the river with the fish as servant → wave, all gone; happy ending: the two are happy together.
+  सीख: जो है उसमें ख़ुश रहो, लालच का कोई अंत नहीं. kk3 at speed 1.1 → 78.9 s voice (inside 50–90 s). Pull line "अब गौरी और जादुई जूती
+  की पूरी कहानी देखो, नीचे लिंक पर! किस्सा-कोठरी." + end card with thumbnail.jpg; last scene shows Gauri + परी माँ + the slipper.
+  Our own ukulele music only. Instagram-safe: feet on GS, within cx ± 280; sound-effect words moved below the subtitles after the first stills.
+- Platform check: WebSearch "YouTube Shorts views issue December 2026" → still only the Dec 21 "Shorts at 0 views" glitch coverage;
+  no fix announced in any article found.
+- New in tools/cartoon.py (committed): GAURI, GAURI_RANI, SAUTELI_MAA, PINKI, TINKI, RAJKUMAR, PARI_MAA (+ PM kwargs for pari()), MACHHUARA,
+  AMMA, AMMA_RANI; raakh() ash smudges, joora() tall hairdo, kaddu() pumpkin (face/gold), kaddu_bel() vine, rath() golden pumpkin chariot,
+  ghoda() cartoon horse, chooha() standing mouse, jooti() glass mojari, jhadu(), jhoomar() chandelier, rang_mahal() festival hall,
+  mahal_bahar() palace front with clock tower + stairs (seedhi_y/seedhi_s), sonpur_ghar() house + yard (glow=), nyota() scroll,
+  mirchi_chhat() roof with chillies, lehar() big wave.
+- Thumbnails: thumbnail.jpg (1280x720: amazed Gauri in her lehenga, glowing slipper, golden chariot, परी माँ; "जादुई जूती!");
+  short_thumbnail.jpg (1080x1920: shocked fisherman, talking golden fish, smug crowned Amma; "सुनहरी मछली / क्या माँगोगे?" inside 420..1500).
