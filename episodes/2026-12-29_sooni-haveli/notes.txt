@@ -1,0 +1,37 @@
+2026-12-29 (Tue) — unattended run decisions — HORROR DAY 1 of 2 (DAILY_RUN ★★★★ OWNER 2026-12-28)
+- Rotation paused (horror days). Next normal run 2026-12-31 = विक्रम-बेताल कहानी 3. Tomorrow (2026-12-30) = horror day 2: use a different setting
+  (not a haveli, not a train): e.g. a purana kuan / a doll / a village where nobody's shadow falls.
+- Owner's correction applied: ONE complete ORIGINAL story (no Part 1/2), not a copy of the reference (पिशाचों का गाँव / 40 plates not used).
+- Story plan: hook = 3:33 knock in mother's voice (first 10 s) · 3 clues = 12 clocks stuck at 3:33 + the key on Amma's neck, the second plate
+  "for the one who comes at night", Amma has no shadow + a 1986 photo where she looks the same · mid-point shock = the chudail with backward feet
+  imitating his mother, Amma right behind him with glowing eyes · twist = Amma is a ghost stuck since the night she opened the door to her son's
+  voice; she protects travellers; the second plate is for her son Madan · ending = the chudail calls in Madan's voice, Arjun stops Amma, winds the
+  big clock with the key to 3:34, time runs, dawn dissolves the chudail, Madan's spirit takes Amma home; morning: a ruin, villagers say empty
+  for 40 years; last chilling line: Arjun's wrist-watch stopped at 3:33. Question: "क्या आप दरवाज़ा खोलेंगे?" + outro line.
+- Safety: cartoon only; nothing happens on screen to anyone (Madan "never came home" — no death shown), no blood, no gore, no self-harm,
+  no harm to children (the little sister's voice is only the chudail imitating it), no religion/caste/black magic, fictional places.
+- daily_style.py 2026-12-29 betaal: used only its Short look (pill) + narration device (a character narrates in first person = Arjun / Meera).
+  Voices per the horror rule: video hm_omega --speed 0.92 --doc-speed 0.86; Short hf_alpha speed 1.0. Music: music_gen rahasya, video seed 20261229,
+  Short seed 20261230; music turned down ~4 dB under the voice (episode.py wraps audio.track ×0.62).
+- Voice check: words.json — fastest sentences ≈3 words/s ("ही ही ही ही" laugh), average 1.88 words/s; no garbled words spotted in the timings.
+  Script 1,255 words → voice 10:42 (+12 s end tail ≈ 10:54). That's above the ~7–9 min guide; kept it because the pace is slow and clear by the
+  owner's voice rule and every chapter carries a clue (cutting would weaken the reveal). Note for the owner: >8 min also allows mid-roll ads.
+- 150 scenes (~4.4 s each), huge close-ups (s 2.0) with glowing eyes, slow pushes, one scare per chapter (lightning reveal of the haveli; the door
+  opening by itself; the second plate + lightning; the doll turning its head with red eyes / Amma without a shadow; the chudail's face + backward
+  feet + Amma behind him; the door opening on the chudail in the flashback; the clocks starting / the chudail screaming and dissolving at dawn).
+- Stills checked for every scene; fixed: close-ups cut off at the bottom (moved CU / HUGE up), Arjun hidden behind the table, the key over
+  Amma's face, the daylight ruin still showing a lit lantern window, the 3:33 caption cut off in the cold open, bats drawn as cricket bats.
+- New in tools/cartoon.py (committed): horror section — ARJUN, AMMA_BHOOT, MADAN, CONDUCTOR, DRIVER, GAON_BABA, MEERA, TRAIN_BABA, TT;
+  flicker(), glow_eyes(), parchhai() (wall shadows/silhouettes), faded(), bijli() lightning, lalten(), jaala() cobweb, chamgadad() bats,
+  sukha_ped(), sooni_haveli_building(), haveli_bahar(night/dawn/day), bus(), jungle_sadak(), ghadi_333() (4 clock styles), bada_ghadi(),
+  chabi(), tasveer() (1986 photo), gudiya() (head-turning doll), chudail() (long hair, backward feet, red eyes, smoke dissolve), ulte_pair(),
+  haveli_hall() (12 clocks, ruin/dawn modes), darwaza_andar(), darwaza_bahar(), jhiri() (peek through the crack), thali(), kursi(), khana_kamra(),
+  seedhi_andhera(), kalai_ghadi(), thaila(), torch(), dhuan(), subah_kiran(), train_bahar(), train_dibba(), bench_front(), bhoolpur() station, tikat().
+- Short "भूलपुर स्टेशन" (own complete horror mini-tale, 88.7 s voice + end card, under 90 s): question hook → Meera alone with an old man on the
+  last train, his 1975 ticket → 12 o'clock stop at a station on no map, silent people with green eyes calling her name → the old man holds her
+  back → morning: the TT says an old man got off at भूलपुर 50 years ago and was never found → the 1975 ticket is in her hand. Pull line
+  "अब सूनी हवेली की पूरी कहानी देखो, नीचे लिंक पर! किस्सा-कोठरी." + end card. Instagram-safe (stills checked with the 420..1500 square).
+- Thumbnails: thumbnail.jpg = Amma's huge face with glowing yellow eyes + the clock at 3:33 in red, "3:33 / मत खोलना!";
+  short_thumbnail.jpg = shocked Meera, the भूलपुर board and the green-eyed crowd, "मत उतरना!".
+- TEST (owner decides whether horror stays): after 2–3 days compare in YouTube Studio for this video + tomorrow's vs the last kahani videos
+  (2026-12-26..28): views in the first 48 h, impressions CTR, average view duration (and % viewed), and the Shorts' views/"shown in feed".
