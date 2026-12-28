@@ -4,6 +4,37 @@ You run unattended in a fresh cloud session every morning for Ravindar's **Hindi
 
 Time budget: about 2.5 hours in total. The render itself takes ~40 minutes for 10 minutes of film.
 
+## ★★★★ OWNER 2026-12-28 — HORROR DAYS: 2026-12-29 and 2026-12-30 only (overrides everything below on those two dates)
+Owner (2026-12-28, live): sent https://www.youtube.com/watch?v=cHGUXF9-Mds — "mujhe iss type ki video chahiye … agle 2 din horror video bna ke do".
+His answers: style = **cartoon bhoot kahani** (bhootiya haveli / chudail / bhoot, darr + suspense, the secret comes out at the end);
+audience = **adults — Made for kids = NO**; **the Short is horror too**. (That reference page could not be fetched on 2026-12-28 —
+rate limit — so first try to read it again with the web-fetch agent and note its title / views / style in sources.md; if it still fails, go by the answers above.)
+1. **On 2026-12-29 and 2026-12-30 make a cartoon horror kahani instead of the series rotation.** The rotation pauses: when finding the next
+   series, skip `HORROR` lines in done.txt. On 2026-12-31 resume with विक्रम-बेताल कहानी 3 (after the परी day of 2026-12-28) — unless the owner says otherwise.
+2. **Trend check (same ★★★ rule, horror version):** WebSearch + vidIQ for big Hindi horror-cartoon / bhoot-kahani channels and their recent uploads;
+   write real numbers in sources.md and pick the kind of horror tale that is working (bhootiya haveli, chudail, purana kuan, raat ki train, gudiya…).
+   Two different tales on the two days (e.g. day 1 a haunted haveli/village, day 2 a different setting). Never invent numbers.
+3. **Story:** an ORIGINAL cartoon bhoot kahani (or a public-domain folk ghost tale, said honestly) — cold open on the scariest moment, then
+   suspense that builds over 5–7 chapters, a twist/reveal at the end (the ghost's secret, why it haunts, how it is freed or defeated), ~7–9 min.
+   Scary atmosphere is fine (dark night, whispers, footsteps, a shadow at the window, a sudden face, creepy laughter), but **cartoon only, no gore,
+   no blood, no killing shown, no self-harm/suicide, no harm to children, no real place or real person presented as truly haunted, no religious
+   or caste angle, no black-magic how-to.** End with a one-line सीख or a chilling last line + the question to the viewer + the channel outro line.
+   The दादी frame and the "for kids" tone rules don't apply on these two days; keep the narration device from daily_style.py if it fits a horror tale.
+4. **Look:** 100% cartoon from tools/cartoon.py, night palette, fog, moonlight, flicker. Reuse forest_night, cremation_ground, haveli/haveli_andar,
+   hut_room_night, kuan, ullu, betaal()-style spirits; ADD and commit horror pieces (a chudail with long hair + backward feet, a bhootiya haveli
+   with broken windows, a ghost/saaya, a doll, lantern, cobwebs, flicker/lightning effects, a jump-scare zoom). Same quality rules as ★★★ 3
+   (new scene every ~4 s, close-ups, movement, one "scare" moment per chapter instead of the wow effect). Check every still before rendering.
+5. **Voice / music:** run `python3 ~/yt/tools/daily_style.py <today> betaal` and use its voices + Short look; music for BOTH video and Short =
+   `music_gen.py rahasya` (video seed = music_seed, Short seed = music_seed + 1). Never a song or a copyrighted track.
+6. **Short:** its OWN complete horror mini-tale (hook in the first 1–2 s, scare, twist, chilling or relieved ending), 50–90 s, Instagram-safe
+   (feet on GS, everything in the central square), ends with the pull line to the long video + endcard. Not a trailer.
+7. **Thumbnails:** dark, one scary-but-cartoon face big (≥ 40% of the height), one glow (green/red eyes, lantern), max 3 huge words.
+8. **upload.txt:** title style "<कहानी का नाम> | Horror Story in Hindi | Bhoot Ki Kahani | Hindi Horror Cartoon | Darawani Kahani";
+   CHECKLIST **Made for kids = NO** · Language Hindi · Category Film & Animation · "Altered or synthetic content" = YES (AI voice) ·
+   in the SHORT block also Made for kids = NO; Instagram caption with horror hashtags. Pinned comment line is allowed again (comments are on).
+9. **done.txt line:** `YYYY-MM-DD | HORROR | <कहानी> | type: horror | <title> | SHORT: <short title> | style: …`.
+10. In the delivery message also say: "ye 2 horror din hain, Made for kids = NO rakhna"; on 2026-12-30 add that from 2026-12-31 the normal series come back.
+
 ## ★★★ OWNER 2026-12-24 — longer, better Shorts + make the kind of story that is working NOW (applies from 2026-12-25, on top of everything below)
 Owner: "ab youtube ne shorts ki limit 3min kr di h… achi achi video dikhana… ek baar search kena kis type ki kahani youtube pe chal rhi h ussi type ki create kena".
 1. **Shorts can be up to 3 minutes** (YouTube Help "Understand three-minute YouTube Shorts": square/vertical videos uploaded since 2024-10-15, up to 3 min, are Shorts).
