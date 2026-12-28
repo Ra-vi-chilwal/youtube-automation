@@ -7,8 +7,24 @@ Time budget: about 2.5 hours in total. The render itself takes ~40 minutes for 1
 ## ★★★★ OWNER 2026-12-28 — HORROR DAYS: 2026-12-29 and 2026-12-30 only (overrides everything below on those two dates)
 Owner (2026-12-28, live): sent https://www.youtube.com/watch?v=cHGUXF9-Mds — "mujhe iss type ki video chahiye … agle 2 din horror video bna ke do".
 His answers: style = **cartoon bhoot kahani** (bhootiya haveli / chudail / bhoot, darr + suspense, the secret comes out at the end);
-audience = **adults — Made for kids = NO**; **the Short is horror too**. (That reference page could not be fetched on 2026-12-28 —
-rate limit — so first try to read it again with the web-fetch agent and note its title / views / style in sources.md; if it still fails, go by the answers above.)
+audience = **adults — Made for kids = NO**; **the Short is horror too**.
+**The reference (from the owner's screenshot, 2026-12-28; the page itself can't be fetched — rate limit / youtube.com blocked):**
+"40 थालियों में मांस, सिर्फ़ 1 में रोटी! 😨 | पिशाचों के गाँव का रहस्य | | Hindi Horror Story-Part 1" — channel **Kyu Gatha** (@kyugatha),
+**1.1M views, 9.8K likes, uploaded 23 Dec 2026** (a 5-day-old video at 1.1M = what is working right now). Description opens: "इस गाँव में 10 साल से
+किसी ने पलक नहीं झपकाई… क्योंकि पिशाच पलक नहीं झपकाते।" and "पूरे गाँव में इंसान सिर्फ़ एक है: एक बच्चा…". What makes it work (copy the
+FORMAT, never its story, title wording or characters):
+   - **Title hook = one strange, specific, countable detail + a mystery**: "<number> <ordinary things>, सिर्फ़ 1 <odd one out>! 😨 | <जगह> का रहस्य | Hindi Horror Story-Part 1".
+   - **A creepy RULE of a place** (nobody blinks, everyone eats meat but one plate has roti…) that the viewer slowly decodes; the "normal-looking"
+     people are the monsters; the hero is the only human and doesn't know it at first.
+   - **First-person narration** by the hero ("मैंने पूछा, अम्मा तुमने मुझे खाया क्यों नहीं?") with quoted dialogue; short sentences; cliff-lines like "क्योंकि…".
+   - **Huge face close-ups**: a wrinkled old woman with a dark shawl, bindi, **glowing yellow eyes**, the moon behind; dark blue-black palette;
+     slow push-ins; big Hindi subtitles with the key word highlighted in yellow.
+   - **Part 1 / Part 2 series with a cliffhanger.** → Decision for our 2 horror days: ONE original story in two parts — 2026-12-29 = Part 1
+     (ends on a cliffhanger), 2026-12-30 = Part 2 (the full reveal + ending). Title both "…| Hindi Horror Story-Part 1 / Part 2". Our story must be
+     our own (not पिशाचों का गाँव, not the 40-plates idea): e.g. a village where nobody's shadow falls / every clock stops at 3:33 / every house
+     has one extra plate. Our look stays 2D cartoon (tools/cartoon.py), but push it toward the reference: dark night palette, giant close-ups
+     (s 1.6–2.4) of the creepy old woman / villagers with glowing eyes, slow zooms, few but long-held stares, whispers and silence in the mix.
+   - Day 2 starts with a 20–30 s "पिछले भाग में…" recap, and its Short is a different mini-tale, not a Part-1 recap.
 1. **On 2026-12-29 and 2026-12-30 make a cartoon horror kahani instead of the series rotation.** The rotation pauses: when finding the next
    series, skip `HORROR` lines in done.txt. On 2026-12-31 resume with विक्रम-बेताल कहानी 3 (after the परी day of 2026-12-28) — unless the owner says otherwise.
 2. **Trend check (same ★★★ rule, horror version):** WebSearch + vidIQ for big Hindi horror-cartoon / bhoot-kahani channels and their recent uploads;
