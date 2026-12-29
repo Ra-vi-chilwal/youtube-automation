@@ -6111,3 +6111,331 @@ def tikat(c, x, y, s=1.0, t=0.0, glow=0.0):
     dtext(c, 'भूलपुर', 0, -32, 30, SERIF, '#4A3A1A', 'center', 255, wght=700)
     dtext(c, '1975', 0, 40, 52, SERIF, '#8A2A1A', 'center', 255, wght=700)
     c.restore()
+
+
+# ================================================================== HORROR DAY 2 (2026-12-30): पुराने कुएँ का रहस्य
+# A village with 100 houses and not one mirror, every pot covered, an old well with a cut rope; wet footprints; the
+# "कुएँ वाली" who wears other people's faces (no reflection, wet hem); a pocket mirror shows her real face. Cartoon, no gore.
+NEHA = dict(_c('#2A6A7A'), skin=SKIN, skin_d=SKIN_D, hair='long', hair_col='#1E1610', jama='#3A8A9A', sash='#E8B04A', bindi=True)
+NEHA_JAL = dict(NEHA, skin='#A8BEC2', skin_d='#86A0A6', sash='#6A8A7A', jama='#2A5A62')          # the water double
+KAKI = dict(DADI_NOSPECS, **_c('#5A2A3A'), jama='#7A3A4A', sash='#3A5A3A', hat_col='#3E6A4A', bindi=True)
+KAKI_JAL = dict(KAKI, skin='#A8BEC2', skin_d='#86A0A6', hat_col='#2A4A3E', jama='#3A4A54')
+BHOLA = dict(OLD_MAN, **_c('#6A5A44'), dhoti='#D8D0B8', jama='#8A7A5A')
+NEHA_MAA = dict(WOMAN, **_c('#8A4A6A'), hat_col='#D8A0B8', jama='#A85A7A', glasses=True)
+KAMLA_DULHAN = dict(GIRL, **_c('#B3262A'), jama='#D94F4A', hat='veil', hat_col='#E8343A', bindi=True)
+BHOLA_JAWAN = dict(_c('#E8E2D0'), skin=SKIN2, skin_d=SKIN2_D, hair='slick', hair_col='#1E1610', moustache=True, pagdi='#E8A020', dhoti='#F2ECDC', jama='#F2ECDC')
+BUS_DRIVER = DRIVER
+
+def geela_haath(c, x, y, s=1.0, ang=-90.0, t=0.0, a=1.0):
+    """a pale, wet hand with long thin fingers reaching (x,y = wrist; ang = direction in degrees, -90 = up)"""
+    def body(cc):
+        cc.save(); cc.translate(x, y); cc.rotate(ang + 90); cc.scale(s, s)
+        p = skia.Path(); p.moveTo(-34, 260); p.lineTo(-30, 0); p.lineTo(30, 0); p.lineTo(34, 260); p.close(); shape(cc, p, '#9EB4B8', 4, '#2A3A40')
+        oval(cc, -52, -90, 52, 20, '#A8BEC2', 4, v='#2A3A40')
+        for k, (fx, L) in enumerate(((-42, 120), (-16, 150), (12, 150), (38, 125))):
+            cc.drawLine(fx, -70, fx * 1.25, -70 - L, ink(15, '#2A3A40')); cc.drawLine(fx, -70, fx * 1.25, -70 - L, ink(10, '#A8BEC2'))
+            cc.drawLine(fx * 1.25, -70 - L, fx * 1.25 + 4, -70 - L - 16, ink(4, '#1A2428'))
+        cc.drawLine(48, -20, 90, -80, ink(15, '#2A3A40')); cc.drawLine(48, -20, 90, -80, ink(10, '#A8BEC2'))
+        for k in range(4):
+            dy = ((t * 120 + k * 70) % 260)
+            circ(cc, -20 + k * 14, 20 + dy, 6, '#BFE0F0', 1.5)
+        cc.restore()
+    faded(c, a, body)
+
+def geele_nishan(c, pts, t=0.0, k=1.0, s=1.0, a=220):
+    """wet bare footprints along a list of points (alternating left/right), the first k (0..1) of them visible"""
+    n = len(pts)
+    for i, (px, py) in enumerate(pts):
+        if i >= n * k: break
+        side = -1 if i % 2 else 1
+        if i + 1 < n: ang = math.degrees(math.atan2(pts[i + 1][1] - py, pts[i + 1][0] - px))
+        else: ang = math.degrees(math.atan2(py - pts[i - 1][1], px - pts[i - 1][0])) if i else 0
+        sc = s * (.55 + .45 * (py - 700) / 380) if py > 700 else s * .5
+        c.save(); c.translate(px, py + side * 14 * sc); c.rotate(ang + 90); c.scale(sc, sc * .55)
+        sh = .7 + .3 * math.sin(t * 3 + i)
+        c.drawOval(skia.Rect(-22, -40, 22, 40), fp('#1E3440', a))
+        c.drawOval(skia.Rect(-14, -30, 6, 10), fp('#9AD0E8', 90 * sh))
+        for j in range(5): c.drawCircle(-16 + j * 8, -50 - (3 - abs(j - 1.5)) * 3, 6, fp('#1E3440', a))
+        c.restore()
+
+def purana_kuan(c, x, y, s=1.0, t=0.0, lid=0.0, bells=False, glow=0.0, moon=0.0, rope=True, night=True):
+    """the old village well: dark stones + moss, a broken wooden frame with a CUT rope; lid 0 = the round stone lid leans
+    against it, 1 = the lid sits on top (bells = bells tied on it); glow = green light from inside. x,y = bottom centre"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    if glow: c.drawCircle(0, -200, 420, fp('#5AFF9A', 70 * glow, blur=80))
+    for sx in (-1, 1):
+        rect(c, sx * 170 - 14, -470, sx * 170 + 14, -170, '#4A3622', 4)
+    p = skia.Path(); p.moveTo(-200, -480); p.lineTo(60, -470); p.lineTo(110, -500); p.lineTo(200, -476); p.lineTo(200, -450); p.lineTo(-200, -452); p.close(); shape(c, p, '#4A3622', 4)
+    circ(c, 0, -440, 24, '#5A5A60', 4)
+    if rope:
+        rp = skia.Path(); rp.moveTo(0, -416); rp.quadTo(8 * math.sin(t * 1.3), -330, 4 * math.sin(t * 1.3), -300); c.drawPath(rp, ink(5, '#8A6A3A'))
+        for k in range(3): c.drawLine(4 * math.sin(t * 1.3), -300, -10 + k * 10, -282, ink(2.5, '#8A6A3A'))
+    stone = '#5A5650' if night else '#8A8478'
+    rect(c, -200, -180, 200, 0, stone, 5, r=12)
+    for row in range(4):
+        yy = -180 + row * 45; off = 50 if row % 2 else 0
+        c.drawLine(-200, yy, 200, yy, ink(2.5, INK, 110))
+        for k in range(5): c.drawLine(-200 + off + k * 100, yy, -200 + off + k * 100, yy + 45, ink(2.5, INK, 110))
+    for (mx, my, r) in ((-150, -20, 34), (-60, -150, 24), (120, -60, 30), (170, -160, 20)): c.drawCircle(mx, my, r, fp('#3E5A34', 200))
+    oval(c, -200, -205, 200, -155, '#1A1A22' if lid < .99 else stone, 5)
+    if moon: c.drawOval(skia.Rect(-40, -195, 40, -168), fp('#FFF6C8', 230 * moon)); c.drawCircle(0, -182, 60, fp('#FFF6C8', 90 * moon, blur=20))
+    if glow: c.drawOval(skia.Rect(-180, -200, 180, -160), fp('#7AFFB0', 160 * glow, blur=6))
+    if lid > 0:
+        ly = lerp(-60, -200, lid); lx = lerp(260, 0, lid)
+        if lid < .99:
+            c.save(); c.translate(lx, ly + 60 * (1 - lid)); c.rotate(70 * (1 - lid)); oval(c, -190, -30, 190, 30, '#6A665E', 5); c.restore()
+        else:
+            oval(c, -210, -235, 210, -170, '#6A665E', 5); oval(c, -150, -222, 150, -186, '#7A766E', 2)
+            if bells:
+                for k in range(5):
+                    bx = -160 + k * 80; sw = 6 * math.sin(t * 4 + k)
+                    c.drawLine(bx, -200, bx + sw, -140, ink(2.5, '#D8C08A'))
+                    poly(c, [(bx + sw - 14, -120), (bx + sw - 9, -146), (bx + sw + 9, -146), (bx + sw + 14, -120)], '#E8C040', 2.5)
+    elif rope is not None:                       # the heavy round stone lid lying flat on the ground beside the well
+        oval(c, 200, -40, 520, 26, '#4A4640', 5); oval(c, 200, -56, 520, 10, '#6A665E', 5); oval(c, 270, -40, 450, -6, '#7A766E', 2)
+    c.restore()
+
+def _hut_n(c, x, y, s, lit=False, cloth=True, door=True, col='#7A5A40'):
+    c.save(); c.translate(x, y); c.scale(s, s)
+    rect(c, -150, -230, 150, 0, col, 5); poly(c, [(-185, -220), (0, -360), (185, -220)], '#5A4028', 5)
+    if door: rect(c, -40, -150, 40, 0, '#2A1A10', 4)
+    rect(c, 70, -170, 130, -110, '#FFD27A' if lit else '#141418', 3)
+    if lit: c.drawCircle(100, -140, 70, fp('#FFB040', 60, blur=20))
+    if cloth:                                    # a covered matka at the door
+        poly(c, [(-120, 0), (-128, -40), (-110, -76), (-70, -76), (-52, -40), (-60, 0)], '#9A5A36', 3)
+        oval(c, -126, -96, -54, -70, '#D8D0C0', 3)
+    c.restore()
+
+def dhundhpur(c, t=0.0, mode='night', well=True, well_x=980, well_s=1.0, prints=0.0, path='peepal', lid=0.0, bells=False,
+              glow=0.0, moon_sky=True, moon_well=0.0, fog=1.0, lit=True):
+    """the village square of धुंधपुर: huts with covered pots (no mirrors anywhere), a peepal at the left, the old well in the
+    middle. mode 'eve' | 'night' | 'amavas' (no moon, darker) | 'dawn' | 'day'. prints 0..1 wet footprints from the well along
+    path 'peepal' (to the tree) | 'lane' (to the right, towards Kaki's door) | 'kaki'"""
+    if mode == 'day': _grad(c, '#9AD0E8', '#F2EAD0', 0, 760)
+    elif mode == 'dawn': _grad(c, '#F2A86A', '#FBE6B8', 0, 760); c.drawCircle(1500, 640, 200, fp('#FFE08A', 160, blur=50))
+    elif mode == 'eve': _grad(c, '#3A2A4A', '#D8805A', 0, 760); circ(c, 1500, 600, 80, '#FFB86A', 3)
+    else:
+        _grad(c, '#02030A' if mode == 'amavas' else NIGHT_TOP, '#141C30', 0, 760); _stars(c, t, 40, 400)
+        if mode == 'night' and moon_sky: _moon(c, 1650, 150)
+    dark = mode in ('night', 'amavas')
+    for i, (hx, hy, hs) in enumerate(((150, 760, .9), (560, 720, .7), (1380, 720, .7), (1780, 760, .9), (980, 680, .5))):
+        _hut_n(c, hx, hy, hs, lit=dark and lit and i in (1, 3), col='#4A3A30' if dark else '#B88A5A')
+    rect(c, 0, 760, 1920, 1080, '#2A2A26' if dark else '#B8986A', 0); c.drawLine(0, 760, 1920, 760, ink(4))
+    # peepal (bare-ish at night)
+    c.save(); c.translate(330, 1000); rect(c, -40, -520, 40, 0, '#3A2A1A' if dark else '#6A4A2A', 5)
+    for (cx, cy, r) in ((-170, -540, 160), (170, -550, 160), (0, -700, 190), (-60, -480, 120), (90, -470, 120)):
+        circ(c, cx, cy, r, '#1A2E22' if dark else '#4E8E44', 5)
+    c.restore()
+    if prints > 0:
+        if path == 'peepal': pts = [(lerp(well_x - 120, 420, j / 13), 1000 + 30 * math.sin(j * .7)) for j in range(14)]
+        else: pts = [(lerp(well_x + 160, 1840, j / 13), 1000 - 10 * j + 30 * math.sin(j * .7)) for j in range(14)]
+        geele_nishan(c, pts, t, prints, 1.1, 200 if dark else 150)
+    if well: purana_kuan(c, well_x, 990, well_s, t, lid=lid, bells=bells, glow=glow, moon=moon_well, night=dark)
+    if fog and dark: _mist(c, t, 900, 40 * fog); _mist(c, t * .7 + 30, 1000, 30 * fog)
+    if dark: c.drawRect(skia.Rect(0, 0, 1920, 1080), fp('#05060E', 110 if mode == 'amavas' else 60))
+    if mode == 'dawn': c.drawRect(skia.Rect(0, 0, 1920, 1080), fp('#FFB860', 40))
+
+def kaki_ghar(c, t=0.0, lamp=1.0, mode='night', niche=True, window=True):
+    """inside Kaki's mud house: covered matkas, a pale square on the wall where a mirror used to hang (2 nails), a charpai,
+    a small window (night / day), the lantern"""
+    day = mode == 'day'
+    _grad(c, '#8A6A4A' if day else '#3A2A22', '#6A5038' if day else '#1E1612', 0, 880)
+    rect(c, 0, 860, 1920, 1080, '#7A5A3A' if day else '#2A1E16', 0); c.drawLine(0, 860, 1920, 860, ink(4))
+    if window:
+        rect(c, 1360, 260, 1660, 520, '#BFE0F0' if day else '#0A0E1C', 6, r=6)
+        if not day: _moon(c, 1560, 330) if False else c.drawCircle(1560, 330, 30, fp('#F4F0DC', 200))
+        c.drawLine(1510, 260, 1510, 520, ink(5, '#3A2A1A')); c.drawLine(1360, 390, 1660, 390, ink(5, '#3A2A1A'))
+    if niche:
+        rect(c, 520, 250, 760, 470, '#A88A6A' if day else '#4A3A2E', 0, r=4)
+        for nx in (560, 720): circ(c, nx, 262, 6, '#2A2A2A', 2)
+        c.drawLine(560, 262, 640, 230, ink(2, '#5A4A3A')); c.drawLine(720, 262, 640, 230, ink(2, '#5A4A3A'))
+    for k, mx in enumerate((200, 330, 1800)):
+        poly(c, [(mx - 70, 880), (mx - 85, 820), (mx - 60, 760), (mx + 60, 760), (mx + 85, 820), (mx + 70, 880)], '#9A5A36', 4)
+        oval(c, mx - 80, 740, mx + 80, 780, '#D8D0C0', 4); c.drawLine(mx - 70, 766, mx + 70, 766, ink(3, '#B8402A'))
+    khaat(c, 1050, 980, 1.0)
+    if lamp: lalten(c, 880, 870, .6, t, lit=lamp)
+    if not day: c.drawRect(skia.Rect(0, 0, 1920, 1080), fp('#05030A', 255 * .22 * (1 - flicker(t)) + 40 * (1 - lamp)))
+
+def aaina(c, x, y, s=1.0, t=0.0, spec=None, face_kw=None, real=False, glow=0.0, crack=False):
+    """Neha's mother's small round pocket mirror (open, brass case); inside: spec's face (or the कुएँ वाली's real face if real)"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    if glow: c.drawCircle(0, 0, 260, fp('#E8F4FF', 120 * glow, blur=50))
+    circ(c, 0, 0, 150, '#C9A227', 6); circ(c, 0, 0, 128, '#D8E4EC', 4)
+    c.save(); c.clipPath(skia.Path().addCircle(0, 0, 124), doAntiAlias=True)
+    _grad(c, '#B8C8D4', '#7A8A98', -130, 130)
+    if real: bina_chehra(c, 0, 40, .55, t)
+    elif spec: actor(c, 0, 0 + 419 * .55 + 10, .55, spec, t, bob=0, **(face_kw or {}))
+    c.drawLine(-90, -60, -30, -110, ink(10, '#FFFFFF', 90)); c.drawLine(-100, -20, -60, -50, ink(6, '#FFFFFF', 70))
+    if crack:
+        for a_ in (20, 80, 150, 230, 300): c.drawLine(10, -10, 10 + 140 * math.cos(math.radians(a_)), -10 + 140 * math.sin(math.radians(a_)), ink(3, '#FFFFFF', 180))
+    c.restore()
+    c.restore()
+
+def bina_chehra(c, x, y, s=1.0, t=0.0, a=1.0, scream=False):
+    """the कुएँ वाली's real face: a white, wet, eyeless face (dark hollows), dripping wet hair. x,y = chin"""
+    def body(cc):
+        cc.save(); cc.translate(x, y); cc.scale(s, s)
+        hb = skia.Path(); hb.moveTo(-170, -380); hb.cubicTo(-260, -200, -250, 40, -220, 220); hb.lineTo(220, 220); hb.cubicTo(250, 40, 260, -200, 170, -380)
+        hb.quadTo(0, -470, -170, -380); hb.close(); shape(cc, hb, '#06080A', 4, '#000000')
+        fc = skia.Path(); fc.addOval(skia.Rect(-130, -360, 130, 10)); shape(cc, fc, '#E4ECEC', 4)
+        for ex in (-50, 50):
+            cc.drawOval(skia.Rect(ex - 34, -230, ex + 34, -170), fp('#0A0E12')); cc.drawCircle(ex, -200, 44, fp('#0A0E12', 120, blur=14))
+        if scream:
+            cc.drawOval(skia.Rect(-40, -120, 40, -10), fp('#0A0E12'))
+        else:
+            m = skia.Path(); m.moveTo(-40, -70); m.quadTo(0, -60, 40, -74); cc.drawPath(m, ink(5, '#1A2024'))
+        for sx in (-1, 1):
+            st = skia.Path(); st.moveTo(sx * 20, -370); st.cubicTo(sx * 110, -350, sx * 140, -200, sx * 120, 60); st.lineTo(sx * 160, 60); st.cubicTo(sx * 180, -200, sx * 150, -360, sx * 20, -370); st.close()
+            shape(cc, st, '#06080A', 3, '#000000')
+        for k in range(6):
+            dy = ((t * 90 + k * 50) % 200)
+            circ(cc, -120 + k * 48, -10 + dy, 7, '#BFE0F0', 1.5)
+        cc.restore()
+    faded(c, a, body)
+
+def kuan_jhaank2(c, t=0.0, spec=None, smile=0.0, glow=0.0, hand=0.0, moon=0.0, ripple=0.0, empty=False, real=False, dark=1.0):
+    """looking DOWN into the old well at night: dark stone rings to a round black-green water mirror. spec = the reflected face
+    (it may smile when the real person doesn't: smile 0..1, glow = green eyes); hand 0..1 = a wet hand rising out of the water"""
+    _grad(c, '#0A0C10', '#1A1E24', 0, 1080)
+    for k in range(7):
+        r = 900 - k * 85; circ(c, 960, 540, r, ('#3A3A36', '#2E2E2A')[k % 2], 4)
+        for a_ in range(0, 360, 30):
+            ang = math.radians(a_ + k * 15); c.drawLine(960 + (r - 85) * math.cos(ang), 540 + (r - 85) * math.sin(ang), 960 + r * math.cos(ang), 540 + r * math.sin(ang), ink(2, INK, 90))
+    for (mx, my) in ((640, 300), (1300, 760), (700, 820), (1250, 260)): c.drawCircle(mx, my, 40, fp('#2E4A2A', 180))
+    wr = 380
+    circ(c, 960, 540, wr, '#0E2A2A', 6)
+    c.save(); c.clipPath(skia.Path().addCircle(960, 540, wr - 4), doAntiAlias=True)
+    _grad(c, '#12343A', '#06181C', 160, 920)
+    if moon: c.drawCircle(1100, 360, 70, fp('#FFF6C8', 230 * moon)); c.drawCircle(1100, 360, 130, fp('#FFF6C8', 80 * moon, blur=30))
+    wob = 5 * math.sin(t * 2.3) + ripple * 25 * math.sin(t * 9)
+    if spec and not empty:
+        c.save(); c.translate(wob, 0)
+        mouth = 'smile' if smile > .5 else 'flat'
+        actor(c, 960, 540 + 419 * 1.5 + 40, 1.5, spec, t, bob=0, eyes='dot' if glow < .3 else 'half', mouth=mouth)
+        if smile > .5:
+            m = skia.Path(); m.moveTo(960 - 60, 540 + 60); m.quadTo(960, 540 + 110 + 30 * smile, 960 + 60, 540 + 60); c.drawPath(m, ink(7, '#1A0A10'))
+        if glow: glow_eyes(c, 960, 540 + 419 * 1.5 + 40, 1.5, 0, '#5AFF8A', glow, bob=0)
+        c.restore()
+    if real: bina_chehra(c, 960 + wob, 820, 1.0, t)
+    c.drawRect(skia.Rect(0, 0, 1920, 1080), fp('#2A6A6A', 50))
+    for k in range(3):
+        rr = ((t * .4 + k / 3) % 1) * wr; c.drawCircle(960, 540, rr, ink(3, '#BFF0E8', int(110 * (1 - rr / wr))))
+    c.restore()
+    if hand > 0:
+        geela_haath(c, 960 + 300, lerp(980, 560, ease(hand)), 1.6, -70, t)
+    c.drawRect(skia.Rect(0, 0, 1920, 1080), fp('#000000', 60 * dark * (1 - flicker(t, 2))))
+
+def parat(c, t=0.0, kaki_hand=True, ripple=0.0, shock=0.0):
+    """close-up from above: the brass परात full of water. Neha's face is reflected on the left; on the right, where Kaki leans
+    over (her hand on the rim), the water shows NOTHING"""
+    _grad(c, '#7A5A3A', '#5A4028', 0, 1080)
+    circ(c, 960, 560, 520, '#C9A227', 7); circ(c, 960, 560, 470, '#B8901E', 4)
+    c.save(); c.clipPath(skia.Path().addCircle(960, 560, 466), doAntiAlias=True)
+    _grad(c, '#8AB4C8', '#5A88A0', 100, 1020)
+    wob = 4 * math.sin(t * 2) + ripple * 20 * math.sin(t * 8)
+    c.save(); c.translate(wob, 0); actor(c, 700, 560 + 419 * 1.1 + 30, 1.1, NEHA, t, bob=0, face=.3, eyes='wide' if shock > .5 else 'dot', mouth='o' if shock > .5 else 'flat'); c.restore()
+    for k in range(3):
+        rr = ((t * .35 + k / 3) % 1) * 300; c.drawCircle(1230, 560, rr, ink(3, '#E8FAFF', int(120 * (1 - rr / 300))))
+    c.drawLine(560, 260, 760, 180, ink(12, '#FFFFFF', 60))
+    c.restore()
+    if kaki_hand:
+        hx, hy = 1440, 330
+        p = skia.Path(); p.moveTo(1920, 140); p.quadTo(1660, 220, hx + 40, hy); c.drawPath(p, ink(70, KAKI['jama'])); c.drawPath(p, ink(4, INK))
+        oval(c, hx - 50, hy - 36, hx + 60, hy + 40, KAKI['skin'], 4)
+        for j in range(4): c.drawLine(hx - 40 + j * 22, hy + 20, hx - 50 + j * 22, hy + 70, ink(14, KAKI['skin'])); c.drawLine(hx - 40 + j * 22, hy + 20, hx - 50 + j * 22, hy + 70, ink(2, INK, 120))
+        for k in range(3):
+            dy = ((t * 80 + k * 40) % 120); circ(c, 1560 + k * 30, 200 + dy, 7, '#BFE0F0', 1.5)
+
+def kalai_nishan(c, t=0.0, k=1.0):
+    """close-up: Neha's wrist on the pillow with a cold, wet, blue-grey handprint (fingers) around it"""
+    _grad(c, '#3A2E2A', '#1E1814', 0, 1080)
+    oval(c, 200, 600, 1800, 1150, '#D8D0C0', 5)
+    p = skia.Path(); p.moveTo(-40, 520); p.lineTo(1300, 600); p.lineTo(1300, 820); p.lineTo(-40, 860); p.close(); shape(c, p, NEHA['jama'], 5)
+    rect(c, 1260, 560, 1700, 840, SKIN, 5, r=110)
+    for j in range(4): oval(c, 1640, 560 + j * 66, 1820, 620 + j * 66, SKIN, 4)
+    if k > 0:
+        for j in range(4): c.drawRoundRect(skia.Rect(1340 + j * 70, 540, 1376 + j * 70, 860), 18, 18, fp('#4A7A9A', 150 * k))
+        c.drawRoundRect(skia.Rect(1330, 760, 1600, 830), 30, 30, fp('#4A7A9A', 120 * k))
+        for j in range(5):
+            dy = ((t * 50 + j * 30) % 140); circ(c, 1360 + j * 60, 860 + dy, 8, '#BFE0F0', 1.5)
+
+def bus_khidki(c, t=0.0, mode='day'):
+    """inside a moving bus: a window with fields/trees sliding past, a seat back in front"""
+    _grad(c, '#3A4A5A', '#24303C', 0, 1080)
+    rect(c, 300, 140, 1620, 700, '#9AD0E8' if mode == 'day' else '#1A2A3A', 8, r=30)
+    c.save(); c.clipRect(skia.Rect(306, 146, 1614, 694))
+    _grad(c, '#9AD0E8', '#E8F0D8', 146, 600); rect(c, 300, 560, 1620, 700, '#7AB45A', 0)
+    for k in range(6):
+        tx = (1700 - (t * 260 + k * 320) % 1800)
+        rect(c, tx - 14, 380, tx + 14, 580, '#6A4A2A', 3); circ(c, tx, 360, 80, '#3E8A44', 4)
+    c.restore()
+    c.drawLine(960, 140, 960, 700, ink(10, '#5A6A7A'))
+    rect(c, 0, 760, 1920, 1080, '#7A2A2A', 6, r=40)
+
+def neha_haath_aaina(c, t, x=960, y=620, s=1.6, **kw):
+    """Neha's hand holding the open pocket mirror up (insert)"""
+    p = skia.Path(); p.moveTo(x + 600, 1200); p.quadTo(x + 300, y + 400, x + 40, y + 150 * s / 1.6); c.drawPath(p, ink(110, NEHA['jama'])); c.drawPath(p, ink(5, INK))
+    oval(c, x - 40, y + 90 * s / 1.6, x + 120, y + 230 * s / 1.6, SKIN, 5)
+    aaina(c, x, y, s, t, **kw)
+
+# ---- Short 2026-12-30 "खिड़की वाली गुड़िया": Riya's room with the window, the kabadi shop (shorts coordinates around cx)
+RIYA = dict(_c('#6A3A8A'), skin=SKIN, skin_d=SKIN_D, hair='long', hair_col='#1E1610', jama='#8A5AAA', sash='#F2A0C8', bindi=True)
+KABADI = dict(OLD_MAN, **_c('#7A6A4A'), dhoti='#E0D8C4', topi='#F2EEE4', glasses=True)
+
+def gudiya_wink(c, x, y, s=1.0, t=0.0, k=1.0):
+    """gudiya(..., turn=1) plus her right eye closing in a wink (k 0..1)"""
+    gudiya(c, x, y, s, t, 1.0)
+    if k <= 0: return
+    ex, ey = x + 22 * s, y - 175 * s + 8 * s
+    c.drawCircle(ex, ey, 16 * s * k, fp('#EAD2B4'))
+    p = skia.Path(); p.moveTo(ex - 14 * s, ey); p.quadTo(ex, ey + 9 * s, ex + 14 * s, ey); c.drawPath(p, ink(3 * s, '#1A1A1E'))
+
+def riya_kamra(c, t=0.0, cx=650, mode='night', doll=True, turn=0.0, wall=False, glow=0.0, blue=0.0, outside=None, shake=0.0, chair=True):
+    """Riya's small room: a window on the LEFT (cx-150), a chair on the right (cx+140) with the old doll on it.
+    turn: doll looks 0 = at the window, 1 = at the viewer; wall=True: turned towards the wall (right). outside(c, t) draws in the window"""
+    night = mode == 'night'
+    _grad(c, '#2A2236' if night else '#E8D8C0', '#120E18' if night else '#C8B494', 0, 1080)
+    rect(c, 0, 830, 1920, 1080, '#1E1820' if night else '#9A7A5A', 0); c.drawLine(0, 830, 1920, 830, ink(4))
+    wx0, wy0, wx1, wy1 = cx - 280, 270, cx - 40, 560
+    jx = 6 * math.sin(t * 50) * shake
+    rect(c, wx0 - 16 + jx, wy0 - 16, wx1 + 16 + jx, wy1 + 16, '#4A3424', 6, r=6)
+    rect(c, wx0 + jx, wy0, wx1 + jx, wy1, '#0A1020' if night else '#A8D8F0', 4)
+    c.save(); c.clipRect(skia.Rect(wx0 + jx, wy0, wx1 + jx, wy1))
+    if night:
+        _stars(c, t, 12, wy1); c.drawCircle(wx0 + 60, wy0 + 60, 26, fp('#F4F0DC', 180))
+    else:
+        circ(c, wx1 - 60, wy0 + 70, 34, '#FFE08A', 3)
+    if outside: outside(c, t)
+    c.restore()
+    c.drawLine((wx0 + wx1) / 2 + jx, wy0, (wx0 + wx1) / 2 + jx, wy1, ink(6, '#4A3424')); c.drawLine(wx0 + jx, (wy0 + wy1) / 2, wx1 + jx, (wy0 + wy1) / 2, ink(6, '#4A3424'))
+    if chair:
+        x = cx + 150
+        rect(c, x - 70, 560, x + 70, 600, '#6A4428', 4); rect(c, x - 70, 380, x - 50, 600, '#6A4428', 4); rect(c, x + 50, 380, x + 70, 600, '#6A4428', 4)
+        rect(c, x - 70, 380, x + 70, 400, '#6A4428', 4)
+        for xx in (x - 62, x + 62): c.drawLine(xx, 600, xx, 830, ink(12, '#4A2E18'))
+        if doll:
+            c.save()
+            if wall: c.translate(x, 0); c.scale(-1, 1); c.translate(-x, 0)
+            gudiya(c, x, 570, 1.05, t, turn, glow)
+            c.restore()
+            if blue:
+                for ex in (-22, 22): c.drawCircle(x + (ex + 26 * (turn - 1)) * 1.05, 570 - 175 * 1.05 + 8 * 1.05, 34 * blue, fp('#5AB4FF', 230 * blue, blur=10))
+                c.drawCircle(x, 420, 200 * blue, fp('#5AB4FF', 50 * blue, blur=40))
+    if night: c.drawRect(skia.Rect(0, 0, 1920, 1080), fp('#05030A', 50))
+
+def kabadi_dukaan(c, t=0.0, cx=650, doll=True):
+    """the junk shop (कबाड़ी की दुकान) by day: shelves of old things, a cycle wheel, pots, a lamp, the doll on the shelf"""
+    _grad(c, '#E8C890', '#C8A060', 0, 1080)
+    rect(c, 0, 830, 1920, 1080, '#8A6A42', 0); c.drawLine(0, 830, 1920, 830, ink(4))
+    for k, yy in enumerate((330, 520, 700)):
+        rect(c, cx - 300, yy, cx + 300, yy + 18, '#6A4428', 4)
+    for (px, py, r) in ((cx - 230, 330, 36), (cx - 120, 330, 30), (cx + 220, 330, 34)):
+        poly(c, [(px - r, py), (px - r - 8, py - r), (px - r * .6, py - 2 * r), (px + r * .6, py - 2 * r), (px + r + 8, py - r), (px + r, py)], '#9A5A36', 3)
+    circ(c, cx + 60, 450, 60, None, 5) if False else c.drawCircle(cx + 60, 455, 60, ink(8, '#3A3A40'))
+    for a_ in range(0, 360, 45): c.drawLine(cx + 60, 455, cx + 60 + 60 * math.cos(math.radians(a_)), 455 + 60 * math.sin(math.radians(a_)), ink(2, '#3A3A40'))
+    lalten(c, cx - 200, 520, .45, t, lit=0)
+    rect(c, cx + 150, 620, cx + 260, 700, '#5A6A7A', 4, r=6)
+    if doll: gudiya(c, cx - 60, 520, .6, t, .5)
+    rect(c, cx - 300, 40, cx + 300, 140, '#B3262A', 5, r=8)
+    from doc import text as dtext, SERIF
+    dtext(c, 'कबाड़ी', cx, 115, 64, SERIF, '#FFF2C8', 'center', 255, wght=700)

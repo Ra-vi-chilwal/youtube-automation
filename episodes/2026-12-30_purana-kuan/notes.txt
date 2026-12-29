@@ -1,0 +1,38 @@
+2026-12-30 (Wed) — unattended run decisions — HORROR DAY 2 of 2 (DAILY_RUN ★★★★ OWNER 2026-12-28)
+- Rotation paused (horror day). Next normal run 2026-12-31 = विक्रम-बेताल कहानी 3 (normal kids rules + Made for kids = YES come back).
+- Different setting from day 1 (haveli/train): a village well + mirrors. ONE complete ORIGINAL story; not the reference's story.
+- Written to the "NEW WAY OF TELLING" rules: present-tense cold open on the scariest moment (mother's voice from the well, the reflection smiles
+  and Neha doesn't), open question "पानी में कौन था?" + 1-line promise, then the title card. Place rule: 100 houses, not one mirror, every pot
+  covered, the well's rope cut; "रात को कुएँ से कोई भी पुकारे, झाँकना मत. पानी में जो दिखे, वो तुम नहीं हो."
+  Recurring anomaly: wet footprints from the well, closer every night (peepal → Kaki's door) + Kaki's "टप. टप." wet hem.
+  Clues seen → heard → touched: the full moon in the well on a moonless night → a lullaby from the well in Neha's own voice → a cold wet
+  handprint on her wrist. Hero doubts once ("शायद मेरा वहम है"). Ticking clock: amavas in three nights.
+  Mid-point shock: Neha looks in; the reflection smiles with green eyes, a wet hand grabs her wrist; Bhola baba pulls her back; Kaki stands
+  behind, soaked, green eyes, speaking in Neha's voice. Reveal (half-explained, set up by the clues): 50 years ago Bhola's bride Kamla looked
+  in; what came back wore her face (no reflection, the sari never dried); the real Kamla is in the water; the thing wants a new face.
+  Climax with the planted object: mother's pocket mirror (Kaki turned her face away from it in ch2) shows its real eyeless face; it screams
+  and falls back into the well; they seal the stone lid; a tired "धन्यवाद" from inside = the real Kamla. Aftermath + one chilling last image:
+  on the bus Neha's reflection blinks a moment late. Viewer question + outro. Narration device (daily_style): a storyteller who talks to the
+  viewer ("सोचिए…", "आप होते, तो क्या करते?").
+- Safety: cartoon only; no gore, no blood, nobody hurt on screen (the creature falls back into its own well; nobody dies or jumps), no
+  self-harm, no harm to children (the only child is little Neha in a lullaby flashback), no religion/caste/black magic, fictional places.
+- Voices per the ★★★★★ 2026-12-29 rule (daily_style.py 2026-12-30): video hm_omega --speed 0.92 --doc-speed 0.86; Short hf_beta speed 1.0.
+  Short look karaoke. Music: music_gen rahasya, video seed 20261230, Short seed 20261231 (daily_style printed sitar for the video, but the
+  horror rule says rahasya for both); music ~4 dB lower under the voice (episode.py wraps audio.track ×0.62).
+- Voice check (words.json): 1,021-word script → 8:43 voice (+12 s end tail); average 2.2 words/s, fastest sentences ≈ 2.9 words/s; no garbled words seen.
+- ~146 scenes (~3.7 s each); close-ups/huge faces with green glowing eyes, slow pushes, one scare per chapter (the smiling reflection, Kaki
+  turning from the mirror, the moon in the well, the voice + handprint, the empty reflection in the parat, the hand from the water + Kaki
+  behind, the eyeless face, the late blink).
+- Stills checked for every scene; fixed: actors' arm 'reach' (not a pose), the hem close-ups showing faces instead of feet, pops cut off at
+  the top, the rule caption overlapping the chapter card, the leaning well lid looking like a blade (now lying flat), Neha's veil.
+- New in tools/cartoon.py (committed): HORROR DAY 2 section — NEHA, NEHA_JAL, KAKI, KAKI_JAL, BHOLA, NEHA_MAA, KAMLA_DULHAN, BHOLA_JAWAN,
+  geela_haath(), geele_nishan() (wet footprints), purana_kuan() (cut rope, stone lid, bells, glow), dhundhpur() village square,
+  kaki_ghar() (covered pots, the empty mirror niche), aaina() pocket mirror, bina_chehra() (the eyeless face), kuan_jhaank2() (reflection
+  that smiles / hand), parat(), kalai_nishan(), bus_khidki(), neha_haath_aaina(); for the Short RIYA, KABADI, gudiya_wink(), riya_kamra(),
+  kabadi_dukaan().
+- Short "खिड़की वाली गुड़िया" (own complete horror mini-tale, ~75 s voice + end card): scariest moment first (the doll says Riya's name at
+  3 AM), "ये कैसे हुआ?", rewind: ₹10 doll from the junk shop, "always keep her face to the window", Riya turns it to the wall, it turns back,
+  scratching on the glass, the doll speaks, a chudail is at the window, Riya turns the doll back, its eyes glow blue, the chudail vanishes;
+  twist: the doll guards windows for 50 years; it winks. Pull line + end card. Instagram-safe (stills checked with the 420..1500 square).
+- TEST (owner decides whether horror stays): after 2–3 days compare in YouTube Studio for this video + yesterday's vs the last kahani videos
+  (2026-12-26..28): views in the first 48 h, impressions CTR, average view duration (and % viewed), and the Shorts' views / "shown in feed".
