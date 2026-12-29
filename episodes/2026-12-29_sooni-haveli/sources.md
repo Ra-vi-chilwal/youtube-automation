@@ -32,3 +32,17 @@ Numbers as shown on the pages (third-party estimates, copied as shown; never inv
 ## The tales
 - Video "सूनी हवेली": an original Kissa-Kothri horror story (fictional village सूनगढ़, fictional people). No real place presented as haunted.
 - Short "भूलपुर स्टेशन": an original Kissa-Kothri horror mini-tale (fictional station).
+
+## Narration research (2026-12-29, owner asked for a new way of telling the kahani → DAILY_RUN "NEW WAY OF TELLING")
+- Monique Snyman, "How to Build Dread Without Gore" (Goodreads, Apr 2025): make the ordinary unsettling; short clipped sentences; silence as a beat;
+  "Less is more. Precision is everything."; don't explain it yet; the cutaway is more brutal than the blood.
+  https://www.goodreads.com/author_blog_posts/25698654-writing-tip-how-to-build-dread-without-gore
+- Jessica Page Morrell, "Scare Tactics" (Writer's Digest): introduce the frightening elements early; delay answers; escalate with reversals and a
+  second threat; the monster appears to have the upper hand. https://writersdigest.com/write-better-fiction/scare-tactics-7-tricks-for-writing-terrifying-horror-fiction-monster-stories
+- Christopher Golden (CrimeReads, Jul 2026): set the mood early; one small recurring anomaly; suspense vs dread vs the unknown; ticking clock;
+  "Dread may make you hold your breath, but momentum keeps you out of breath." https://crimereads.com/christopher-goldens-secrets-to-creating-dread-and-writing-great-horror-thrillers/
+- Reedsy, "How to Write a Horror Story" (Oct 2025): first person + present tense keeps the ending open; small subtle twists; avoid the beaten-path
+  twists; balance suspense with relief. https://reedsy.com/blog/how-to-write-a-horror-story/
+- vidIQ, "YouTube hooks" (Dec 2025): drop into the action; open loops; raise the stakes in the first 30 s. https://vidiq.com/blog/post/youtube-intros/
+- Narration Box (Feb 2026, a voice vendor; its % figures unverified, not used): no greeting/branding before value; micro-sentences in the first
+  seconds; pause after tension phrases; avoid monotone; don't overuse shock. https://narrationbox.com/blog/hook-pacing-templates-for-youtube

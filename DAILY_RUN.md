@@ -9,6 +9,37 @@ Only the 3 pure Kokoro voices the owner picked: **hf_beta (female), hm_omega, hm
 (video voice + a different Short voice; video `--speed 0.92 --doc-speed 0.86`, Short `speed=1.0`). This replaces the kk1..kk4 rotation below.
 No kk mixes, no hf_alpha, no Chatterbox. Don't install other TTS models without the owner asking.
 
+## ★★★★★ OWNER 2026-12-29 — NEW WAY OF TELLING THE KAHANI (researched 2026-12-29; horror days first, the general rules every day)
+Owner (live): "kahani sunane ka tarika bhi change karo… horror kahani start kaise hoti hai, kaise sunayi jaati hai, poora flow". Research
+(sources in episodes/2026-12-29_sooni-haveli/sources.md, "Narration research") turned into rules. Write the script to THIS flow, then read it
+aloud once in your head as a listener and cut whatever slows it.
+**A. Opening (first 10–30 s) — no greeting, no "आज की कहानी है", no channel name before the hook.**
+   1. Drop into the scariest moment already happening, in the PRESENT tense ("दरवाज़े पर दस्तक हो रही है…"), in 3–5 very short sentences.
+   2. Before the monster: one small, ordinary thing that is WRONG (a clock that doesn't tick, a neighbour standing still in the rain at 2 AM).
+   3. End the hook on an open question the video answers only at the end ("तो फिर… बाहर कौन था?"). Then a 1-line promise, e.g.
+      "इस रात का सच, कहानी के आख़िर में पता चलेगा." Only after that the title card / narrator name (≤ 1 line).
+**B. Middle — dread, not shocks.**
+   4. One creepy RULE of the place + ONE recurring small anomaly that comes back every chapter, a little worse each time.
+   5. Clues in threes, each stronger (seen → heard → touched); the viewer should guess a sliver before the hero does (that's dread).
+   6. Escalate by ADDING a new threat or a ticking clock ("सुबह होने में अभी तीन घंटे बाक़ी थे"), never by repeating the same scare.
+   7. Silence beats: after every scare line a "…" pause line, then a quiet, ordinary sentence (relief) before the next build.
+   8. Sound and touch over sight: name one specific sound/smell per scene (पायल की छम, गीली मिट्टी की गंध, ठंडी हवा) — sparse, precise.
+   9. Hide the monster: show parts first (shadow, feet, hair, eyes in the dark); the full look only at the mid-point shock.
+   10. The hero doubts himself once ("शायद मेरा वहम था…") — then the next clue proves it wasn't.
+**C. Reveal + ending.**
+   11. Explain late and only half: the twist must be set up by the clues (re-watchable), small and personal beats big and loud.
+   12. Never "it was all a dream / in his head", never "the narrator was dead all along" (overused).
+   13. Climax: the hero beats it with something planted early (yesterday: the key + the stopped clocks). Violence always off screen.
+   14. Last 15 s: a quiet aftermath, then ONE chilling final image/line (yesterday: the watch stopped at 3:33), then the viewer question.
+**D. Narration / voice (write it for the ear).**
+   15. Sentences ≤ 10 words in the hook and at every scare; longer, calm sentences only in the relief beats.
+   16. Climaxes in the present tense even in a past-tense story ("मैं कुंडी छूता हूँ… और तभी…").
+   17. Speak to the listener 2–3 times ("सोचिए, आप उस वक़्त वहाँ होते…", "आप होते तो क्या करते?") — open loops keep them watching.
+   18. Every chapter ends on a cliff line ("और तब मैंने देखा… उसकी कोई परछाईं नहीं थी."), and the next chapter's first line answers it.
+   19. Max 1–2 jump scares per video; the rest is build-up. Put "…" before every reveal word so the voice pauses.
+   20. Normal (non-horror) days: rules 1, 3, 15, 17, 18 apply to every kahani too (hook in present tense, open question, short lines, talk to
+       the viewer, cliff line at each chapter end) — keep the kids' tone and happy ending there.
+
 ## ★★★★ OWNER 2026-12-28 — HORROR DAYS: 2026-12-29 and 2026-12-30 only (overrides everything below on those two dates)
 Owner (2026-12-28, live): "kyunki kahani wali videos chal nahi rahi" (the kids-kahani videos aren't getting views) — so try horror. Sent https://www.youtube.com/watch?v=cHGUXF9-Mds — "mujhe iss type ki video chahiye … agle 2 din horror video bna ke do".
 His answers: style = **cartoon bhoot kahani** (bhootiya haveli / chudail / bhoot, darr + suspense, the secret comes out at the end);
