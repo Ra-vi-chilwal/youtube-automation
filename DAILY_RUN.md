@@ -4,6 +4,11 @@ You run unattended in a fresh cloud session every morning for Ravindar's **Hindi
 
 Time budget: about 2.5 hours in total. The render itself takes ~40 minutes for 10 minutes of film.
 
+## ★★★★★ OWNER 2026-12-29 — VOICES (every day from 2026-12-30, horror days and normal days)
+Only the 3 pure Kokoro voices the owner picked: **hf_beta (female), hm_omega, hm_psi (male)** — `tools/daily_style.py` rotates them
+(video voice + a different Short voice; video `--speed 0.92 --doc-speed 0.86`, Short `speed=1.0`). This replaces the kk1..kk4 rotation below.
+No kk mixes, no hf_alpha, no Chatterbox. Don't install other TTS models without the owner asking.
+
 ## ★★★★ OWNER 2026-12-28 — HORROR DAYS: 2026-12-29 and 2026-12-30 only (overrides everything below on those two dates)
 Owner (2026-12-28, live): "kyunki kahani wali videos chal nahi rahi" (the kids-kahani videos aren't getting views) — so try horror. Sent https://www.youtube.com/watch?v=cHGUXF9-Mds — "mujhe iss type ki video chahiye … agle 2 din horror video bna ke do".
 His answers: style = **cartoon bhoot kahani** (bhootiya haveli / chudail / bhoot, darr + suspense, the secret comes out at the end);
@@ -28,8 +33,9 @@ FORMAT, never its story, title wording or characters):
    - **"Achi kahani":** plan it before writing — a hook in the first 10 s, 3 rising creepy clues the viewer can notice, a mid-point shock, a
      twist the clues fairly set up, and a satisfying ending (escape / the curse broken / a last chilling line). Read the script once as a viewer
      and cut anything confusing or slow.
-   - **"Clear and good voice" (overrides the daily_style.py voice on these 2 days):** use ONE pure Kokoro voice, not a kk mix (mixes sound
-     blurrier): video = `--voice hm_omega --speed 0.92 --doc-speed 0.86` (calm, deep storyteller); Short = `Short(..., voice='hf_alpha', speed=1.0)`.
+   - **"Clear and good voice":** ONE pure Kokoro voice, never a kk mix. **Owner 2026-12-29 (after samples): only hf_beta (female), hm_omega,
+     hm_psi (male)** — daily_style.py now rotates exactly these (video `--speed 0.92 --doc-speed 0.86`, Short `speed=1.0`); use what it prints.
+     Rejected by the owner: Chatterbox (Resemble AI), the kk1..kk4 mixes, hf_alpha.
      Write for the ear: short sentences, everyday Hindi words, numbers as words, a "." after every sentence, no long English words, "…" pauses
      before reveals. Keep the music low under the voice (rahasya, quieter than usual) so every word is clear. After voicing, check words.json:
      if any sentence is read too fast or a word is garbled, rewrite that sentence and re-voice.

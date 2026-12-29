@@ -11,6 +11,10 @@ import sys, json, datetime
 
 VOICES = ['kk1', 'kk2', 'kk3', 'kk4']      # owner 2026-12-24: our own 4 mixed voices (tools/kk_voices.py), one per day: 24 Dec kk1, 25 kk2, 26 kk3, 27 kk4, ...
 MALE = {'kk3'}
+# owner 2026-12-29 (live, after listening to samples): from 2026-12-30 use only the 3 pure Kokoro voices he liked —
+# hf_beta (female), hm_omega (male), hm_psi (male). Rejected: Chatterbox, the kk mixes, hf_alpha.
+PURE = ['hm_omega', 'hf_beta', 'hm_psi']
+PURE_FROM = datetime.date(2026, 12, 30)
 SHORT_LOOKS = ['pill', 'karaoke', 'sticker', 'classic', 'karaoke', 'pill', 'sticker']
 MUSIC = {
     'panchatantra': ['bansuri', 'marimba', 'ukulele', 'errigal'],
@@ -38,6 +42,8 @@ def plan(day, series):
     i = (day - datetime.date(2026, 12, 22)).days
     j = (day - datetime.date(2026, 12, 24)).days
     v = VOICES[j % 4]; sv = 'kk2' if v in MALE else 'kk3'      # the Short gets a voice of the other gender
+    if day >= PURE_FROM:
+        v = PURE[(day - PURE_FROM).days % 3]; sv = 'hf_beta' if v != 'hf_beta' else 'hm_psi'
     mus = MUSIC.get(series, MUSIC['panchatantra']); m = mus[(i // 5) % len(mus)]
     sm_opts = [x for x in mus if x != 'errigal' and x != m] or ['marimba']   # Shorts: never errigal (a claim blocks Shorts > 1 min)
     sm = sm_opts[(i // 5) % len(sm_opts)]
@@ -53,8 +59,8 @@ if __name__ == '__main__':
     if '--json' in sys.argv: print(json.dumps(p, ensure_ascii=False)); sys.exit()
     for k, v in p.items(): print(f'{k:12s} {v}')
     print('\nHow to use:')
-    print(f"  voice : python3 $CHS_ENGINE/../scripts/voice.py script.txt vo.wav --voice {p['video_voice']} --lang hi")
-    print(f"  short : Short(D, 'short_script.txt', voice='{p['short_voice']}', style='{p['short_look']}', speed=1.1)")
+    print(f"  voice : python3 $CHS_ENGINE/../scripts/voice.py script.txt vo.wav --voice {p['video_voice']} --lang hi --speed 0.92 --doc-speed 0.86")
+    print(f"  short : Short(D, 'short_script.txt', voice='{p['short_voice']}', style='{p['short_look']}', speed=1.0)")
     for kind, m in (('music/ (video)', p['video_music']), ('short music', p['short_music'])):
         if m == 'errigal': print(f'  {kind}: cp ~/yt/music/errigal.mp3   (credit: Kevin MacLeod, CC BY 4.0)')
         else: print(f"  {kind}: python3 ~/yt/tools/music_gen.py {m} <file>.mp3 --seed {p['music_seed']}   (credit: original music made for Kissa-Kothri)")
