@@ -1,0 +1,42 @@
+2026-12-31 (Thu) — unattended run decisions — normal kids rules are back after the 2 horror days
+- Rotation: last KAHANI = परी कथा (2026-12-28); HORROR lines (12-29, 12-30) skipped as DAILY_RUN says → today विक्रम-बेताल कहानी 3.
+  Next run (2027-01-01): राजा-महाराजा (तेनालीराम / सिंहासन बत्तीसी…). queue/ had nothing new. Made for kids = YES again.
+- daily_style.py 2026-12-31 betaal: video voice hf_beta (--speed 0.92 --doc-speed 0.86), Short voice hm_psi (speed 1.0); music sitar (video,
+  seed 20261231) / rahasya (Short, seed 20261232); Short look "sticker"; narration = an object of the story narrates; Short hook = countdown/race.
+- Narrator = the magic lamp itself, भाग्य-दीप ("मैं एक दीया हूँ…"), a friendly lamp with a face that talks. Written to the 2026-12-29 telling
+  rules for normal days: present-tense hook on the most exciting moment (storm, the lamp's flame dying, the soldier turning to stone), open
+  question ("पर क्यों? … राजा ने जो किया…"), 1-line promise ("इस रात का सच, कहानी के आख़िर में पता चलेगा"), only then the title card;
+  short lines, talks to the viewer ("सोचिए, आप राजा होते…", "आप होते, तो किसे बड़ा कहते?"), cliff lines at the chapter ends.
+- Story = बैताल पच्चीसी, the tale of वीरवर (राजा रूपसेन, वर्धमान). Family-friendly changes (as the rules ask): in the old text Veervar
+  sacrifices his son, then his wife, daughter and himself die, and the king offers his head; here nobody dies and no child is harmed —
+  the kingdom's fortune is a magic lamp whose flame is dying; whoever puts a hand on the flame gives it his light and turns to stone;
+  the son only offers to come ("बहादुर वो भी है, जो घर पर माँ का ख़्याल रखे"); the wife says "जाइए… हमें आप पर गर्व है"; Veervar turns
+  to stone at dawn; the king (who followed in a dark shawl) puts his hand on the flame too; the fairy says it was a test, Veervar breaks out
+  of the stone laughing, gets half the kingdom. Vikram's answer keeps the classic logic: the king's sacrifice is greater (the soldier did his
+  duty; a king giving himself for his soldier is beyond duty). सीख: जो दूसरों के लिए जीता है, वही सबसे बड़ा होता है.
+  The Betaal's old "your head will burst" threat was replaced by "जवाब जानते हो, तो बोलो!".
+- Trend (sources.md): vidIQ Hindi Kahaniya (Dec 30): all-time top = magic/fairy tales (Rapunzel 213,806,226; जादुई बकरी 113.55M;
+  जादुई मछली 112.75M) → the जादुई angle (talking lamp + fairy + stone magic) inside today's Betaal tale. No big Betaal-specific number found.
+- Voice check (words.json): 1,015 words → 7:50 voice (+12 s tail ≈ 8:03); average 2.16 words/s, fastest sentences ≈ 3.5 words/s (short
+  ones like "और वो उड़ कर, फिर से पेड़ पर जा लटका."); no garbled words seen.
+- 112 scenes (~4.2 s each); close-ups every few scenes; wow per chapter: the stone-turning glow (cold open), the golden lamp in the sky,
+  the coin heap, lightning + the fairy, the lamp blazing to 100 years, Veervar turning to stone feet-up, the golden burst + fairy rising +
+  the stone cracking with light, Betaal flying off.
+- Stills checked for every scene; fixed: the lamp missing on the hill pedestal in many scenes (now drawn automatically with the right
+  flame for the time), a second lamp in the close-up, Veervar's/the king's hand not reaching the flame (lamp smaller, hand raised),
+  6 same-room scenes in a row at home (close-ups moved into the warm hut interior), a tofu "✓" and "🪙" (emoji don't render), low-contrast pops,
+  the bright roof floor at night (darkened).
+- New in tools/cartoon.py (committed): "विक्रम-बेताल 3" section — ROOPSEN, ROOPSEN_CHADAR, VEERVAR, VEERVAR_PAHRA, DHARMAVATI,
+  SATYAVEER, JASOOS, BHAGYA_PARI(_DIM), patthar()/patthar_actor() (turn to stone from the feet up + crack open with light),
+  bhagya_deep() (talking brass lamp; flame/gold), deep_pahadi() (hill + pedestal: night storm / dawn / gold), jhaadi(), sikka_dher();
+  for the Short RAKSHAS + raakshas_seeng() (horns, tusks, arrow), CHANDA, JYOTISHI, BADHAI, TIRANDAAZ, dhanush(), udta_rath(), pahad_saat().
+- Short "मुकुट किसका?" (own complete Betaal riddle, ~90 s voice incl. pull line + end card): countdown hook "सूरज डूबने में, बस एक घंटा!"
+  with an on-screen clock 60 → 45 → 30 → 10 → 0 मिनट; astrologer finds her, carpenter builds a flying chariot, archer's whistle-arrow
+  sticks in the rakshas' horn and he runs; Vikram: the archer (courage). Prize = a golden crown (old text: marriage). First draft 93 s → cut
+  2 lines → 90.3 s voice. Slightly past the 90 s guideline because the countdown needs its 4 stops; well under 2:50.
+  Instagram-safe: feet on GS, everything within cx ± 280, timer moved below the subtitles; stills checked with the 420..1500 square.
+- Thumbnails: thumbnail.jpg (1280x720: Veervar's big half-stone face with wide eyes, the golden talking lamp, Betaal; "पत्थर / क्यों?");
+  short_thumbnail.jpg (1080x1920: the rakshas' big face with the arrow in his horn, the archer, the crown; "मुकुट / किसका?" inside 420..1500).
+- Platform check: still only the Dec 21 Shorts 0-views coverage (TeamYouTube "fix coming"); no new issue found.
+- Horror test reminder (from 12-29/12-30): after 2–3 days compare in YouTube Studio the 2 horror videos vs the last kahani videos —
+  views in the first 48 h, impressions CTR, average view duration (and % viewed), and the Shorts' views / "shown in feed".

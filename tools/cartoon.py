@@ -6439,3 +6439,185 @@ def kabadi_dukaan(c, t=0.0, cx=650, doll=True):
     rect(c, cx - 300, 40, cx + 300, 140, '#B3262A', 5, r=8)
     from doc import text as dtext, SERIF
     dtext(c, 'कबाड़ी', cx, 115, 64, SERIF, '#FFF2C8', 'center', 255, wght=700)
+
+
+# ================================================================ विक्रम-बेताल 3 (2026-12-31): वीरवर, राजा रूपसेन, भाग्य-दीप, भाग्य-परी, पत्थर बनना
+ROOPSEN = dict(skin=SKIN, skin_d=SKIN_D, **_c('#2E6E9E'), hair='slick', hair_col='#1E1610', moustache=True,
+               crown='#F2C84A', jama='#3A8AC8', sash='#F2C84A', pearls=True)
+ROOPSEN_CHADAR = dict(ROOPSEN, **_c('#2A2A3A'), jama='#34344A', sash='#4A4A60', pearls=False)       # in a dark shawl, following secretly
+VEERVAR = dict(skin=SKIN2, skin_d=SKIN2_D, **_c('#7A3A1A'), hair='slick', hair_col='#1E1610', moustache=True,
+               pagdi='#E8602A', pagdi_band='#F2C84A', jama='#D8B070', sash='#7A2A1A', sword=True)
+VEERVAR_PAHRA = dict(VEERVAR, spear=True)                                                            # on guard with a spear
+DHARMAVATI = dict(skin=SKIN, skin_d=SKIN_D, **_c('#8E3A6E'), hair='long', hair_col='#1E1610', hat='veil', hat_col='#E89AC0',
+                  jama='#B84A8A', bindi=True)
+SATYAVEER = dict(skin=SKIN2, skin_d=SKIN2_D, **_c('#E8902A'), hair='slick', hair_col='#1E1610', pagdi='#E8602A', dhoti='#F4ECD8')
+JASOOS = dict(skin=SKIN, skin_d=SKIN_D, **_c('#3A3A4A'), hair='slick', hair_col='#1E1610', moustache=True, pagdi='#2A2A36', jama='#5A5A6A')
+BHAGYA_PARI = dict(PARI_GOLD)
+BHAGYA_PARI_DIM = dict(GIRL, **_c('#9A9488'), jama='#C8C2B4', sash='#8A8478', bindi=False)          # her light almost gone
+
+def _grey(col):
+    if not isinstance(col, str) or not col.startswith('#') or len(col) != 7: return col
+    r, g, b = (int(col[i:i + 2], 16) for i in (1, 3, 5)); v = int(.3 * r + .59 * g + .11 * b); v = int(96 + v * .5)
+    return f'#{v:02x}{v:02x}{min(255, v + 8):02x}'
+def patthar(spec):
+    """the same costume, all in grey stone"""
+    return {k: _grey(v) for k, v in spec.items()}
+
+def patthar_actor(c, x, y, s, spec, t, k=1.0, cracks=0.0, **kw):
+    """actor turning to stone from the feet up: k = 0 normal .. 1 all stone (a golden glow line climbs up);
+    cracks 0..1 = the stone breaks open with golden light (when he comes back)."""
+    if k > 0: kw['bob'] = 0
+    top_y = y + (HEAD_CY - HEAD_R - 110) * s
+    if k < 1: actor(c, x, y, s, spec, t, **kw)
+    if k > 0:
+        cut = y + 30 * s - (y + 30 * s - top_y) * min(1, k)
+        c.save(); c.clipRect(skia.Rect(x - 420 * s, cut, x + 420 * s, y + 80 * s))
+        kws = dict(kw); kws['talk'] = False
+        if k >= 1: kws['eyes'] = 'closed'; kws['mouth'] = kws.get('mouth') or 'flat'
+        actor(c, x, y, s, patthar(spec), t, **kws)
+        for j in range(6):                                                      # little stone speckles
+            r_ = random.Random(j * 7 + 3); px, py = x + r_.uniform(-80, 80) * s, y + r_.uniform(-700, -60) * s
+            if py > cut: circ(c, px, py, 6 * s, '#8A8A90', 0.1)
+        c.restore()
+        if k < 1:
+            c.drawRect(skia.Rect(x - 240 * s, cut - 14 * s, x + 240 * s, cut + 14 * s), fp('#FFE08A', 190, blur=14 * s + 3))
+            sparkles_around(c, t, x, cut, 220 * s, 40 * s, n=5, col='#FFF4B0', size=12 * s + 4, seed=11)
+    if cracks > 0:
+        r_ = random.Random(5)
+        for j in range(5):
+            p = skia.Path(); px, py = x + r_.uniform(-60, 60) * s, y - 40 * s; p.moveTo(px, py)
+            for q in range(7): px += r_.uniform(-40, 40) * s; py -= r_.uniform(60, 110) * s * cracks; p.lineTo(px, py)
+            c.drawPath(p, ink(14 * s + 2, '#FFE08A', 120 * cracks)); c.drawPath(p, ink(4 * s + 1, '#FFFBE0', 255 * cracks))
+        c.drawCircle(x, y - 400 * s, 420 * s, fp('#FFE8A0', 140 * cracks, blur=60))
+
+def bhagya_deep(c, x, y, s=1.0, t=0.0, flame=1.0, gold=0.0, talk=False, eyes='dot', face=True, mouth=None):
+    """भाग्य-दीप: a tall brass lamp on a stand with a friendly face on its bowl (it narrates the story).
+    x,y = foot of the stand; flame 0 (out) .. 1 normal .. 2 huge; gold 0..1 = golden magic glow."""
+    fl = 1 + .12 * math.sin(t * 15) + .06 * math.sin(t * 37)
+    c.save(); c.translate(x, y); c.scale(s, s)
+    oval(c, -120, -40, 120, 10, '#B8841A', 5, '#6A4A10')                       # base
+    poly(c, [(-60, -30), (60, -30), (24, -300), (-24, -300)], '#D8A030', 5)
+    for yy in (-120, -210): oval(c, -46, yy - 14, 46, yy + 14, '#F2C84A', 4, '#6A4A10')
+    bowl = skia.Path(); bowl.moveTo(-150, -330); bowl.quadTo(-140, -230, 0, -230); bowl.quadTo(140, -230, 150, -330); bowl.close()
+    shape(c, bowl, '#F2C84A', 5); oval(c, -150, -350, 150, -310, '#8A5A10', 4)
+    if face:                                                                     # its face
+        ey = -290
+        if eyes == 'closed':
+            for ex in (-44, 44): c.drawLine(ex - 14, ey, ex + 14, ey, ink(6))
+        else:
+            for ex in (-44, 44):
+                circ(c, ex, ey, 17 if eyes == 'wide' else 13, '#FFFFFF', 3.4); circ(c, ex + 3, ey + 2, 7, INK, 0.1)
+        m = mouth or (('open', 'mid', 'smile', 'mid')[int(t * 9) % 4] if talk else 'smile')
+        if m == 'open': oval(c, -16, -262, 16, -238, '#7A2A1A', 3.4)
+        elif m == 'o': circ(c, 0, -252, 13, '#7A2A1A', 3.4)
+        elif m == 'mid': oval(c, -20, -258, 20, -244, '#7A2A1A', 3.2)
+        elif m == 'sad':
+            p = skia.Path(); p.moveTo(-22, -244); p.quadTo(0, -266, 22, -244); c.drawPath(p, ink(5))
+        else:
+            p = skia.Path(); p.moveTo(-24, -260); p.quadTo(0, -236, 24, -260); c.drawPath(p, ink(5))
+        for ex in (-70, 70): c.drawCircle(ex, -270, 14, fp('#F28A6A', 120))
+    c.restore()
+    fx, fy = x, y - 352 * s
+    if flame > 0:
+        f = flame * fl
+        glow_col = '#FFD66A' if gold <= 0 else '#FFE89A'
+        c.drawCircle(fx, fy - 80 * s * f, (150 + 260 * gold) * s * max(.4, flame), fp(glow_col, 120 + 100 * gold, blur=50 * s + 10))
+        p = skia.Path(); p.moveTo(fx - 40 * s * f, fy); p.cubicTo(fx - 60 * s * f, fy - 90 * s * f, fx, fy - 140 * s * f, fx + 4 * s, fy - 210 * s * f)
+        p.cubicTo(fx + 30 * s * f, fy - 140 * s * f, fx + 60 * s * f, fy - 80 * s * f, fx + 40 * s * f, fy); p.close()
+        shape(c, p, '#FFD23A' if gold > .3 else '#FFB43A', 3)
+        p2 = skia.Path(); p2.moveTo(fx - 18 * s * f, fy - 6 * s); p2.cubicTo(fx - 22 * s * f, fy - 60 * s * f, fx, fy - 90 * s * f, fx + 2 * s, fy - 120 * s * f)
+        p2.cubicTo(fx + 16 * s * f, fy - 70 * s * f, fx + 24 * s * f, fy - 40 * s * f, fx + 18 * s * f, fy - 6 * s); p2.close(); c.drawPath(p2, fp('#FFF6C8'))
+        if gold > 0: sparkles_around(c, t, fx, fy - 120 * s, 220 * s, 180 * s, n=9, col='#FFF8C8', size=14 * s + 4, seed=9)
+    else:
+        for k in range(3): c.drawCircle(fx + 10 * math.sin(t * 2 + k) * s, fy - (40 + 50 * k) * s - (t * 30 % 50) * s, (16 + 8 * k) * s, fp('#C8C8D0', 90 - 25 * k, blur=8))
+
+def deep_pahadi(c, t=0.0, mode='night', rain=True, seat=True, lamp_x=1180):
+    """the little hill outside Vardhaman with a stone pedestal for the lamp (draw bhagya_deep at (lamp_x, 760) after).
+    mode: night (storm) | dawn (pink sky) | gold (sunrise, everything bright)"""
+    top, bot = {'night': ('#0C1430', '#2A3458'), 'dawn': ('#3A3A6A', '#E8A08A'), 'gold': ('#F6C86A', '#FFF0C8')}[mode]
+    _grad(c, top, bot, 0, 800)
+    if mode == 'night': _stars(c, t, 30, 300)
+    if mode != 'night': c.drawCircle(400, 760, 260 if mode == 'gold' else 160, fp('#FFE08A', 200 if mode == 'gold' else 120, blur=60))
+    for (px, ph, col) in ((150, 300, '#1E2A48'), (700, 220, '#26324E'), (1700, 280, '#1E2A48')):
+        poly(c, [(px - 400, 820), (px, 820 - ph), (px + 400, 820)], col if mode == 'night' else ('#6A5A7A' if mode == 'dawn' else '#C8A070'), 0.1)
+    for k in range(8): rect(c, 300 + k * 70, 700 - (k % 3) * 30, 340 + k * 70, 800, '#3A3A5A' if mode == 'night' else '#8A6A6A', 2)   # far city roofs
+    p = skia.Path(); p.moveTo(0, 1080); p.lineTo(0, 860); p.quadTo(700, 740, 1300, 760); p.quadTo(1700, 770, 1920, 840); p.lineTo(1920, 1080); p.close()
+    shape(c, p, {'night': '#2E4A3A', 'dawn': '#4E6A4A', 'gold': '#7EAA5A'}[mode], 5)
+    for k in range(10): c.drawLine(60 + k * 190, 930 + (k % 3) * 40, 70 + k * 190, 900 + (k % 3) * 40, ink(4, '#1E3A2A' if mode == 'night' else '#3E6A2A'))
+    rect(c, lamp_x - 110, 700, lamp_x + 110, 770, '#8A8478' if mode != 'night' else '#5A5A64', 5, r=8)      # pedestal
+    rect(c, lamp_x - 140, 760, lamp_x + 140, 790, '#7A746A' if mode != 'night' else '#4A4A54', 5, r=6)
+    if seat: oval(c, 380, 820, 640, 900, '#6A6A74' if mode == 'night' else '#9A948A', 5)                  # stone where the fairy sits
+    for bx in (1650, 1800): circ(c, bx, 820, 90, '#24402E' if mode == 'night' else '#4E8A3E', 5)          # bushes (the king hides here)
+    if rain and mode == 'night':
+        globals()['rain'](c, t, 150, 120)
+
+def jhaadi(c, x, y, s=1.0, mode='night'):
+    """a big bush in front (to hide behind)"""
+    col = '#24402E' if mode == 'night' else '#4E8A3E'
+    for dx, dy, r in ((-120, 0, 110), (0, -50, 130), (120, 0, 110), (-60, 30, 100), (60, 30, 100)): circ(c, x + dx * s, y + dy * s, r * s, col, 5)
+
+def sikka_dher(c, x, y, s=1.0, t=0.0, n=20):
+    """a heap of shining gold coins (1000 सोने के सिक्के)"""
+    r_ = random.Random(4)
+    c.drawCircle(x, y - 60 * s, 200 * s, fp('#FFE08A', 120, blur=40))
+    for k in range(n):
+        row = int(math.sqrt(k)); px = x + (r_.uniform(-1, 1) * (160 - row * 30)) * s; py = y - row * 34 * s
+        oval(c, px - 34 * s, py - 14 * s, px + 34 * s, py + 14 * s, '#F2C84A', 3, '#8A5A10')
+    sparkles_around(c, t, x, y - 80 * s, 180 * s, 90 * s, n=6, col='#FFFFFF', size=14 * s + 3, seed=2)
+
+# ---- for the Short "मुकुट किसका?" (4 friends + the green rakshas, बैताल पच्चीसी)
+RAKSHAS = dict(skin='#5AA05A', skin_d='#3E7E3E', **_c('#6A3A8E'), hair='slick', hair_col='#1E2A16', moustache=True, dhoti='#8E3AA8', fat=True)
+CHANDA = dict(GIRL, **_c('#E05AA8'), jama='#F2A0C8', tiara='#F2C84A')
+JYOTISHI = dict(SAGE, **_c('#E8C84A'), dhoti='#F2D86A')
+BADHAI = dict(skin=SKIN2, skin_d=SKIN2_D, **_c('#8A5A3A'), hair='slick', hair_col='#1E1610', moustache=True, pagdi='#C8A060', dhoti='#E8DCC0')
+TIRANDAAZ = dict(skin=SKIN, skin_d=SKIN_D, **_c('#2E8A3E'), hair='slick', hair_col='#1E1610', pagdi='#2E6A2E', pagdi_band='#F2C84A', jama='#7EB86A', sash='#7A3A1A')
+
+def raakshas_seeng(c, x, y, s, face=0.0, bob=None, t=0.0, phase=0.0, arrow=False):
+    """horns + two little white tusks over actor(..., RAKSHAS); arrow = a whistle arrow stuck in the right horn"""
+    if bob is None: bob = 4 * math.sin(t * 2.2 + phase)
+    hxp, hyp = _head_xy(x, y, s, bob); hxp += face * 6 * s
+    for sd in (-1, 1):
+        p = skia.Path(); p.moveTo(hxp + sd * 50 * s, hyp - 80 * s); p.quadTo(hxp + sd * 120 * s, hyp - 130 * s, hxp + sd * 110 * s, hyp - 210 * s)
+        p.quadTo(hxp + sd * 80 * s, hyp - 130 * s, hxp + sd * 20 * s, hyp - 96 * s); p.close(); shape(c, p, '#F4ECD0', 4)
+    for sd in (-1, 1): poly(c, [(hxp + (face * 30 + sd * 22) * s, hyp + 46 * s), (hxp + (face * 30 + sd * 30) * s, hyp + 80 * s), (hxp + (face * 30 + sd * 38) * s, hyp + 46 * s)], '#FFFFFF', 2.4)
+    if arrow:
+        ax, ay = hxp + 112 * s, hyp - 190 * s
+        c.drawLine(ax - 200 * s, ay + 30 * s, ax, ay, ink(7 * s + 2, '#8A5A2A'))
+        poly(c, [(ax - 200 * s, ay + 30 * s), (ax - 240 * s, ay + 10 * s), (ax - 230 * s, ay + 50 * s)], '#E8402A', 2)
+
+def dhanush(c, x, y, s=1.0, pull=0.0):
+    """a bow held upright at the hand (x,y); pull 0..1 draws the string back"""
+    p = skia.Path(); p.moveTo(x, y - 170 * s); p.quadTo(x + 90 * s, y, x, y + 170 * s); c.drawPath(p, ink(12 * s + 2, '#8A5A2A'))
+    sx = x - 70 * s * pull
+    c.drawLine(x, y - 170 * s, sx, y, ink(3, '#F4ECD8')); c.drawLine(sx, y, x, y + 170 * s, ink(3, '#F4ECD8'))
+    if pull > 0:
+        c.drawLine(sx, y, sx + 230 * s, y, ink(7 * s + 2, '#8A5A2A')); poly(c, [(sx + 230 * s, y - 14 * s), (sx + 270 * s, y), (sx + 230 * s, y + 14 * s)], '#E8402A', 2)
+
+def udta_rath(c, x, y, s=1.0, t=0.0, fly=True):
+    """the carpenter's wooden flying chariot with flapping wings; x,y = bottom centre"""
+    fa = math.sin(t * 9) if fly else .2
+    for sd in (-1, 1):
+        c.save(); c.translate(x + sd * 150 * s, y - 230 * s); c.scale(sd * s, s); c.rotate(-20 * fa)
+        w = skia.Path(); w.moveTo(0, 0); w.cubicTo(120, -160, 300, -170, 330, -90); w.cubicTo(250, -60, 140, -20, 0, 20); w.close()
+        shape(c, w, '#F4ECD8', 4)
+        for k in range(3): c.drawLine(60 + k * 70, -20 - k * 20, 120 + k * 70, -100 - k * 10, ink(3, '#B8A27E'))
+        c.restore()
+    c.save(); c.translate(x, y); c.scale(s, s)
+    for wx in (-130, 130): circ(c, wx, -60, 60, '#C8903A', 5, '#5A3A1A'); circ(c, wx, -60, 12, '#5A3A1A', 2)
+    poly(c, [(-210, -110), (210, -110), (240, -290), (-240, -290)], '#B8783A', 5)
+    for k in range(5): c.drawLine(-200 + k * 100, -120, -220 + k * 110, -280, ink(3, '#7A4A22'))
+    rect(c, -250, -310, 250, -280, '#8A5A2A', 4, r=6)
+    p = skia.Path(); p.moveTo(240, -290); p.quadTo(330, -330, 300, -400); c.drawPath(p, ink(10, '#8A5A2A'))
+    c.restore()
+
+def pahad_saat(c, t=0.0, mode='day', rakshas_cave=True):
+    """the 7th mountain: rocky peak with the rakshas' cave (sky: day / evening)"""
+    _grad(c, '#8EC5E0' if mode == 'day' else '#E87A4A', '#F4E8C8' if mode == 'day' else '#F6C86A', 0, 760)
+    if mode != 'day': c.drawCircle(1600, 640, 150, fp('#FFD23A', 230, blur=30))
+    for k in range(7):
+        px = 100 + k * 300; ph = 300 + 60 * (k % 3)
+        poly(c, [(px - 260, 780), (px, 780 - ph), (px + 260, 780)], '#9A9AB0' if k % 2 else '#8A8AA0', 3)
+    p = skia.Path(); p.moveTo(0, 1080); p.lineTo(0, 830); p.quadTo(960, 760, 1920, 830); p.lineTo(1920, 1080); p.close(); shape(c, p, '#8A7A6A', 5)
+    if rakshas_cave:
+        oval(c, 1180, 520, 1560, 860, '#1A1410', 6)
+    for k in range(6): circ(c, 100 + k * 340, 880 + (k % 2) * 40, 40, '#6A5A4A', 3)
