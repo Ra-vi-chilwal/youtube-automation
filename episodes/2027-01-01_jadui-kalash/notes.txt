@@ -33,3 +33,4 @@
 - Thumbnails: thumbnail.jpg (1280x720: huge talking kalash, Vikram laughing, Chitralekha, laddoo stream; "जादुई कलश!" + "सिंहासन बत्तीसी 2");
   short_thumbnail.jpg (1080x1920: the painted bird dripping colours in its cage + Tenali grinning; "रंगी हुई / चिड़िया?" inside 420..1500).
 - Platform: still only the Dec 21 Shorts 0-views coverage; no fix news found.
+- Final: video.mp4 8:15 (72 MB, re-encoded crf 27 from 410 MB), short.mp4 81.9 s (1080x1920); 6 frames spot-checked from each.
