@@ -6621,3 +6621,127 @@ def pahad_saat(c, t=0.0, mode='day', rakshas_cave=True):
     if rakshas_cave:
         oval(c, 1180, 520, 1560, 860, '#1A1410', 6)
     for k in range(6): circ(c, 100 + k * 340, 880 + (k % 2) * 40, 40, '#6A5A4A', 3)
+
+
+# ================================================================ घमंडी हाथी और नटखट बंदर (2026-12-31b): जादुई आम का पेड़, नदी का टापू, मधुमक्खियाँ, तीतर
+def sona_aam(c, x, y, s=1.0, t=0.0, glow=1.0):
+    """the golden magic mango (सोने का आम) hanging from its stalk at x,y"""
+    if glow > 0: c.drawCircle(x, y + 40 * s, 110 * s, fp('#FFE45A', 150 * glow + 40 * math.sin(t * 5) * glow, blur=30 * s + 6))
+    c.drawLine(x, y - 10 * s, x, y + 6 * s, ink(5 * s + 1, '#5A3A1A'))
+    oval(c, x - 34 * s, y, x + 34 * s, y + 84 * s, '#FFCC22', 4, '#8A5A10')
+    oval(c, x - 18 * s, y + 12 * s, x - 2 * s, y + 40 * s, '#FFF6B0', 0.1)
+    p = skia.Path(); p.moveTo(x, y + 4 * s); p.quadTo(x + 40 * s, y - 20 * s, x + 54 * s, y + 2 * s); p.quadTo(x + 30 * s, y + 10 * s, x, y + 4 * s); p.close()
+    shape(c, p, '#4E9A3E', 3)
+    if glow > 0: sparkles_around(c, t, x, y + 40 * s, 90 * s, 80 * s, n=5, col='#FFFFFF', size=10 * s + 4, seed=13)
+
+def ped_chehra(c, x, y, s=1.0, t=0.0, talk=False, eyes='dot', mouth=None):
+    """a friendly face on a tree trunk (the narrator tree). x,y = centre of the face"""
+    m = mouth or (('open', 'mid', 'smile', 'mid')[int(t * 9) % 4] if talk else 'smile')
+    if blink(t, 3.7, 1.3) and eyes == 'dot': eyes = 'closed'
+    for ex in (-38, 38):
+        if eyes == 'closed': c.drawLine(x + (ex - 16) * s, y, x + (ex + 16) * s, y, ink(6 * s + 1))
+        else:
+            r = 22 if eyes == 'wide' else 18
+            circ(c, x + ex * s, y, r * s, '#FFFFFF', 4 * s + 1); circ(c, x + (ex + 3) * s, y + 3 * s, 9 * s, INK, 0.1)
+    for ex in (-46, 46): c.drawLine(x + (ex - 18) * s, y - 40 * s, x + (ex + 18) * s, y - 46 * s, ink(6 * s + 1, '#3A2414'))
+    my = y + 52 * s
+    if m == 'open': oval(c, x - 22 * s, my - 14 * s, x + 22 * s, my + 18 * s, '#5A2A1A', 4 * s + 1)
+    elif m == 'mid': oval(c, x - 24 * s, my - 8 * s, x + 24 * s, my + 10 * s, '#5A2A1A', 4 * s + 1)
+    elif m == 'o': circ(c, x, my, 16 * s, '#5A2A1A', 4 * s + 1)
+    else:
+        p = skia.Path(); p.moveTo(x - 30 * s, my - 8 * s); p.quadTo(x, my + 22 * s, x + 30 * s, my - 8 * s); c.drawPath(p, ink(6 * s + 1, '#3A2414'))
+    for ex in (-64, 64): c.drawCircle(x + ex * s, y + 30 * s, 16 * s, fp('#E87A5A', 90))
+
+AAM_TOP = (0, -830)            # golden mango (relative to the tree's foot, × s)
+AAM_HIVE = (-250, -520)        # beehive under the left branch
+def aam_ped(c, x, y, s=1.0, t=0.0, mango=True, glow=1.0, hive=True, talk=False, eyes='dot', mouth=None, shake=0.0, face=True, mangoes=0):
+    """the magic mango tree on the island: tall trunk with a face, round crown, the ONE golden mango at the very top,
+    a beehive on the left branch. shake 0..1 wobbles it. mangoes = n ordinary yellow mangoes (the happy ending)."""
+    wob = shake * 14 * math.sin(t * 30)
+    c.save(); c.translate(x, y); c.scale(s, s); c.rotate(wob * .2)
+    p = skia.Path(); p.moveTo(-70, 0); p.quadTo(-60, -300, -40, -520); p.lineTo(40, -520); p.quadTo(60, -300, 70, 0); p.close(); shape(c, p, '#7A5032', 5)
+    for k in range(4): c.drawLine(-30 + k * 20, -80 - k * 40, -26 + k * 20, -160 - k * 40, ink(3, '#5A3A22'))
+    c.drawLine(-30, -480, -260, -560, ink(30, '#7A5032')); c.drawLine(30, -480, 260, -580, ink(30, '#7A5032'))
+    for (cx, cy, r) in ((-260, -620, 170), (260, -640, 170), (-120, -760, 200), (120, -770, 200), (0, -700, 220)):
+        circ(c, cx, cy, r, '#3E8E3E', 5)
+    for (cx, cy, r) in ((-160, -700, 70), (160, -720, 70), (0, -800, 80)): c.drawCircle(cx, cy, r, fp('#5AAE4A', 200))
+    for k in range(mangoes):
+        r_ = random.Random(k * 3 + 1); mx, my = r_.uniform(-330, 330), r_.uniform(-860, -560)
+        oval(c, mx - 22, my, mx + 22, my + 54, '#F2B830', 3, '#8A5A10')
+    c.restore()
+    if face: ped_chehra(c, x + wob * s, y - 300 * s, 1.15 * s, t, talk=talk, eyes=eyes, mouth=mouth)
+    if hive: chhatta(c, x + AAM_HIVE[0] * s + wob * s, y + AAM_HIVE[1] * s, s, t)
+    if mango: sona_aam(c, x + AAM_TOP[0] * s + wob * s, y + AAM_TOP[1] * s, s, t, glow)
+
+def chhatta(c, x, y, s=1.0, t=0.0, bees=True):
+    """beehive (मधुमक्खियों का छत्ता) hanging at x,y (top)"""
+    c.drawLine(x, y - 10 * s, x, y + 10 * s, ink(5 * s + 1, '#5A3A1A'))
+    for k in range(5):
+        w = (40 + 18 * math.sin(math.pi * (k + .5) / 5)) * s; yy = y + 10 * s + k * 26 * s
+        oval(c, x - w, yy, x + w, yy + 34 * s, '#E8B040' if k % 2 else '#D89A2A', 3.4 * s + .6, '#7A4A10')
+    circ(c, x, y + 100 * s, 10 * s, '#3A2410', 0.1)
+    if bees: makkhi_jhund(c, x, y + 70 * s, t, n=4, r=80 * s, s=s * .8)
+
+def makkhi_jhund(c, x, y, t, n=10, r=160, s=1.0, seed=2):
+    """a swarm of cartoon bees buzzing around x,y"""
+    rr = random.Random(seed)
+    for k in range(n):
+        ph = rr.uniform(0, 6.28); sp = rr.uniform(2.2, 4.0)
+        bx = x + r * math.cos(t * sp + ph) * rr.uniform(.5, 1.0); by = y + r * .6 * math.sin(t * sp * 1.3 + ph) * rr.uniform(.5, 1.0)
+        for sd in (-1, 1): c.drawOval(skia.Rect(bx - 6 * s + sd * 8 * s, by - 22 * s, bx + 6 * s + sd * 8 * s, by - 4 * s), fp('#FFFFFF', 200))
+        oval(c, bx - 16 * s, by - 10 * s, bx + 16 * s, by + 10 * s, '#FFD23A', 2.4 * s + .4)
+        for j in (-5, 4): c.drawLine(bx + j * s, by - 9 * s, bx + j * s, by + 9 * s, ink(4 * s + .5, INK))
+
+def tapu_nadi(c, t=0.0, mode='day', tree=True, tree_x=1500, tree_s=.9, **kw):
+    """wide river with the island on the right (the magic mango tree stands on it) and the near bank on the left.
+    Near bank: actors at y ≈ 1010, x < 520. In the river: y ≈ 1010 with water_front(c, t, 900) drawn after them.
+    Island: y ≈ 900 around tree_x. mode: day | eve (sunset) | night"""
+    sky = {'day': ('#8FD0EC', '#E4F6FA'), 'eve': ('#F28A4A', '#FCD8A0'), 'night': ('#1E2A5A', '#3A4A7A')}[mode]
+    _grad(c, sky[0], sky[1], 0, 640)
+    if mode == 'day': circ(c, 300, 140, 62, '#FFE08A', 4)
+    if mode == 'eve': c.drawCircle(700, 600, 120, fp('#FFD23A', 220, blur=20))
+    if mode == 'night': _stars(c, t); _moon(c, 300, 140)
+    for k in range(6): circ(c, 100 + k * 360, 640, 180, '#6AAE5A' if mode != 'night' else '#2A4A3A', 4)
+    _water(c, t, 620, '#5AB0DA' if mode == 'day' else ('#E8A060' if mode == 'eve' else '#2A3A6A'), '#2A6E9E' if mode != 'night' else '#14203E')
+    p = skia.Path(); p.moveTo(tree_x - 380, 960); p.quadTo(tree_x, 820, tree_x + 420, 940); p.lineTo(tree_x + 420, 1000); p.quadTo(tree_x, 1030, tree_x - 380, 960); p.close()
+    shape(c, p, '#E8D090', 5)
+    p2 = skia.Path(); p2.moveTo(tree_x - 330, 940); p2.quadTo(tree_x, 830, tree_x + 400, 920); p2.lineTo(tree_x + 400, 950); p2.quadTo(tree_x, 900, tree_x - 330, 960); p2.close()
+    shape(c, p2, '#7EBA5A', 0.1)
+    b = skia.Path(); b.moveTo(0, 1080); b.lineTo(0, 860); b.quadTo(420, 850, 560, 1080); b.close(); shape(c, b, '#7EBA5A', 5)
+    _reeds(c, 520, 1000, 6, 1.0, t)
+    if tree: aam_ped(c, tree_x, 900, tree_s, t, **kw)
+
+def water_front(c, t, y0=900, a=200, col='#3A8AC0', x0=0, x1=1920):
+    """the river in front of an actor wading in it (draw after the actor): water from y0 down (between x0..x1) + ripples"""
+    c.save(); c.clipRect(skia.Rect(x0, y0 - 20, x1, 1080))
+    p = skia.Path(); p.moveTo(x0, y0)
+    for k in range(int((x1 - x0) / 40) + 2): p.lineTo(x0 + k * 40, y0 + 8 * math.sin(t * 3 + k))
+    p.lineTo(x1, 1080); p.lineTo(x0, 1080); p.close(); c.drawPath(p, fp(col, a))
+    for k in range(10):
+        xx = x0 + (k * 211 + t * 40) % max(1, (x1 - x0)); c.drawLine(xx, y0 + 14 + (k % 3) * 40, xx + 90, y0 + 14 + (k % 3) * 40, ink(4, '#CFEAF8', 180))
+    c.restore()
+
+def chhilka(c, x, y, s=1.0):
+    """banana peel on the ground"""
+    for a_ in (-50, 0, 50):
+        c.save(); c.translate(x, y); c.rotate(a_); oval(c, -14 * s, -70 * s, 14 * s, 0, '#F2D23A', 3, '#8A6A10'); c.restore()
+    circ(c, x, y, 10 * s, '#C8A020', 2)
+
+def titar(c, x, y, s=1.0, t=0.0, face=1, talk=False, eyes='dot', mouth=None, hop=False):
+    """a little brown partridge (तीतर) with a speckled round body, a crest and a red eye-stripe. x,y = feet"""
+    d = 1 if face >= 0 else -1
+    if hop: y -= 20 * s * abs(math.sin(t * 7))
+    c.save(); c.translate(x, y); c.scale(s * d, s)
+    for lx in (-14, 14): c.drawLine(lx, 0, lx, -40, ink(5, '#C86A2A'))
+    oval(c, -80, -150, 70, -34, '#A8784A', 5, INK)
+    for k in range(9): circ(c, -50 + (k % 3) * 32, -120 + (k // 3) * 28, 6, '#F4ECD8', 0.1)
+    oval(c, -110, -130, -50, -80, '#7A5232', 4)               # tail
+    circ(c, 50, -170, 52, '#B8885A', 5)
+    c.drawLine(40, -222, 30, -262, ink(5, '#7A5232')); circ(c, 28, -266, 10, '#7A5232', 3)
+    c.drawLine(30, -176, 92, -176, ink(8, '#D8402A', 230))
+    if blink(t, 3.0, x * .01) and eyes == 'dot': eyes = 'closed'
+    if eyes == 'closed': c.drawLine(56, -180, 76, -180, ink(5))
+    else: circ(c, 66, -180, 12 if eyes != 'wide' else 15, '#FFFFFF', 3); circ(c, 69, -179, 6, INK, 0.1)
+    op = (.2 + .5 * abs(math.sin(t * 11))) if talk else (.5 if mouth == 'o' else 0)
+    poly(c, [(96, -170 - 8 * op), (128, -160), (96, -150)], '#F2A030', 3); poly(c, [(96, -152), (122, -150 + 10 * op), (96, -140 + 6 * op)], '#E8902A', 3)
+    c.restore()

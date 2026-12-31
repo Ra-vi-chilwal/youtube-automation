@@ -1,0 +1,18 @@
+2026-12-31 (second video, live request) — owner: "Mujhe Bandar hathi vali majedaar video chahiye or thumbnail thoda attractive hona
+chahiye … jisse ache views aaye". Made as an EXTRA video on top of today's Vikram-Betaal 3 (the rotation is unchanged; done.txt line added).
+- Story: घमंडी हाथी और नटखट बंदर — सोने का जादुई आम. Kissa-Kothri's own jungle comedy in the style of the old "elephant and monkey: who is
+  greater?" folk tale (strength vs agility → together they win). Not a village comedy (owner's ban). The magic mango tree narrates
+  (object narrator). Present-tense hook (धड़ाम! hathi in the river, bandar hanging by the tail over a crocodile) + open question
+  ("सोने का आम, आख़िर मिला किसे?") + promise; comedy beats: banana peel slip, the floating "log" is a crocodile, "ये टाँग है या पत्थर का
+  खंभा?", beehive + bees + dunk, trunk spray "फ़ुर्र", the mango multiplying to 100. Countdown: before sunset. सीख: मिलकर काम = हर मुश्किल आसान.
+- Why this kind (views): the top animal tales on the big channels are funny jungle duos with a clear hero/rival and magic
+  (Moral Stories in Hindi "बुद्धिमान ऊंट खरगोश और दुष्ट शेर" 19.34M, "बंदर कटहल चोर खरगोश और हिरण" 14.73M — known numbers from 12-14/15 notes;
+  Hindi Kahaniya Dec 30: magic titles at the top, जादुई बकरी 113.55M) → a monkey + elephant comedy with a golden magic mango.
+- Voice hm_omega (--speed 0.92 --doc-speed 0.86) — male, different from the Betaal video's hf_beta today; Short hf_beta. Music marimba
+  (video, seed 20261231) / ukulele (Short, seed 20261232). Short look "pill" (today's Betaal Short is "sticker").
+- 865 words → 6:58 voice (+12 s tail). 96 scenes (~4.4 s each).
+- Thumbnail made "more attractive" as asked: bright blue sunburst, both heroes huge (Chintu laughing, Gajju shocked in a splash), the glowing
+  golden mango at the top, 2 colour-block stickers "धड़ाम!" (red) + "हाथी vs बंदर" (blue/yellow) instead of plain outlined words.
+- Short: तीतर, बंदर और हाथी — सबसे बड़ा कौन? (जातक कथा, tittira jataka), ~70 s voice + end card; riddle hook; Instagram-safe.
+- New in tools/cartoon.py: sona_aam(), ped_chehra(), aam_ped() (talking magic mango tree; AAM_TOP, AAM_HIVE), chhatta(), makkhi_jhund(),
+  tapu_nadi() (river + island), water_front(), chhilka(), titar().
