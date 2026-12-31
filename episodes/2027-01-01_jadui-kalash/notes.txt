@@ -1,0 +1,35 @@
+2027-01-01 (Fri) — unattended run decisions
+- Rotation: last KAHANI series line = विक्रम-बेताल कहानी 3 (2026-12-31; the 12-31b हाथी-बंदर extra was off-rotation) → today राजा-महाराजा.
+  Horror days (12-29, 12-30) are over; Made for kids = YES again. queue/ had nothing new.
+  Next run: पंचतंत्र (list: नीला सियार · बगुला और केकड़ा · बंदर और कील …). Next राजा day: सिंहासन बत्तीसी कहानी 3 or a Tenali किस्सा.
+- daily_style.py 2027-01-01 raja: video voice hm_psi (--speed 0.92 --doc-speed 0.86), Short voice hf_beta (speed 1.0); music bansuri
+  (video, seed 20270101) / sitar (Short, seed 20270102 — +1 so the two tracks differ); Short look "classic"; narration = straight warm
+  storyteller; Short hook = a character talks to the viewer first (Tenali: "नमस्ते! मैं हूँ तेनाली…").
+- Trend check: vidIQ blocked today (web-fetch PROVENANCE_REQUIRED prompt, unanswerable in a scheduled run) → used yesterday's real vidIQ numbers
+  (Hindi Kahaniya: जादुई बकरी 113.55M, जादुई मछली 112.75M, Rapunzel 213,806,226). Details in sources.md. So: a magic-object tale
+  (endless golden kalash) inside today's series.
+- Story: सिंहासन बत्तीसी कहानी 2 — दूसरी पुतली चित्रलेखा stops Bhoj; Vikram in disguise sees a 3-year drought village, the amma gives her only
+  roti to गुड़िया who splits it in half; the rishi sends him to the 7th mountain; 3 tests (golden swan at the river: "किसके लिए?"; the thirsty
+  old man gets all his water; the talking stone door: "तुम्हें सबसे ज़्यादा क्या चाहिए?" — "उस गाँव की हँसी"); the kalash reveals it was the swan
+  and the old man; endless rice / wheat / laddoos / water; the fairy offers a golden palace or eternal youth, he refuses; ticking clock (one
+  day of food left, 7 mountains away) → flying chariot; gives the kalash to amma ("पूरे गाँव के साथ बाँटना"), first rain in 3 years; leaves as
+  "बस एक मुसाफ़िर". Bhoj: "अभी नहीं, देवी. पर एक दिन, ज़रूर." सीख: जो बाँटता है, उसका ख़ज़ाना कभी ख़ाली नहीं होता. Viewer question:
+  "आप जादुई कलश से क्या माँगते?". Our own retelling (said in the video). Telling rules: present-tense hook, open question
+  ("किसके? और क्यों?") + promise, talks to the viewer ("सोचिए, आप वहाँ होते…"), cliff lines at chapter ends.
+- 983 words → voice 8:02 (+12 s end-screen tail). 117 scenes (~4.1 s each); close-ups every few scenes; wow per chapter: the kalash opening its
+  eyes, the putli flying out, the halved roti + heart, the golden swan rising + the old man vanishing + the door rolling open, the endless
+  streams, the flying chariot + first rain turning the fields green, the putli flying back.
+- Stills checked for every scene; fixed: the haripur set's full magic well showing in a DROUGHT village (moved off-screen), ~15 cave scenes in a
+  row (stream scenes now on a golden-ray cave variant, the fairy's offer moved outside to the open cave door), the two roti halves over the girl's
+  face, a mountain-top opening shot with nothing on the peak (kalash added), Vikram overlapping the rolled door; split 2 long scenes.
+- Short "रंगी हुई चिड़िया?" (Tenali folk tale, its own complete story): bird-catcher sells a "rare seven-colour bird" for 500 coins, Tenali
+  sprinkles water, colours run → a grey pigeon; the paint on his fingers; he apologises, the pigeon flies free. सीख: चमक दमक पर नहीं, सच पर
+  भरोसा करो. 199 words, hf_beta at 1.0 → 81 s voice (inside 50–90 s). Pull line "अब जादुई कलश और राजा विक्रम की पूरी कहानी देखो…" + end card.
+  Instagram-safe (feet on GS, cx ± 280, pops moved below the subtitles after the first stills); our own sitar music only.
+- New in tools/cartoon.py: "सिंहासन बत्तीसी 2" section — CHITRALEKHA, VIKRAM_VESH, KALASH_DEVI, PYASA_BUDHA, BAHELIYA; akshay_kalash() talking
+  golden pot, anaj_dhara() endless rice/wheat/laddoo/water stream with heap, sona_hans() golden swan, surahi(), registan() desert,
+  gufa_dwar() talking stone door that rolls open, gufa_andar() crystal cave, kabootar() pigeon with paint that washes off, rang_ungli(),
+  hari_barsat(); putli() now takes spec= (other putlis).
+- Thumbnails: thumbnail.jpg (1280x720: huge talking kalash, Vikram laughing, Chitralekha, laddoo stream; "जादुई कलश!" + "सिंहासन बत्तीसी 2");
+  short_thumbnail.jpg (1080x1920: the painted bird dripping colours in its cage + Tenali grinning; "रंगी हुई / चिड़िया?" inside 420..1500).
+- Platform: still only the Dec 21 Shorts 0-views coverage; no fix news found.
