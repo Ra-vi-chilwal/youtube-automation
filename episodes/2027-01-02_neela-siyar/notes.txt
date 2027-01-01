@@ -34,3 +34,5 @@
 - Thumbnails: thumbnail.jpg (1280x720: the blue jackal king huge with crown + garland grinning, the lion shocked, moon burst; "नकली राजा!" +
   "नीला सियार"); short_thumbnail.jpg (1080x1920: elephant in the net, crowned mouse; "चूहा बचाएगा / हाथी?" inside 420..1500).
 - Platform: still only the Dec 21 Shorts 0-views coverage; no fix news found.
+- Final: video.mp4 8:31 (65 MB, re-encoded crf 27 from 399 MB), short.mp4 79.8 s (1080x1920); frames spot-checked from each.
+- Compare in YouTube Studio after 2-3 days: this video's first-48h views, CTR and avg view duration vs 2026-12-26 चतुर खरगोश (last पंचतंत्र) and the 12-29/30 horror tests.
