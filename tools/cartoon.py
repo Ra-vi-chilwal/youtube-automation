@@ -6927,3 +6927,175 @@ def rang_ungli(c, x, y, s=1.0):
 def hari_barsat(c, t=0.0, a=170):
     """happy first rain over the village: drops + a soft grey-blue veil"""
     c.drawRect(skia.Rect(0, 0, 1920, 1080), fp('#4A6A9A', 40)); rain(c, t, a, 110)
+
+
+# ---------------------------------------------------------------- पंचतंत्र: नीला सियार (2027-01-02) + Short "हाथी और चूहे"
+SIYAR, SIYAR_D, SIYAR_IN = '#C8965A', '#A8763A', '#F4E2C4'          # natural jackal
+NEEL, NEEL_D, NEEL_IN = '#3A62D8', '#2A48A8', '#9AB8F4'             # indigo-dyed
+DOG_COLS = (('#B87A4A', '#8E5A30', '#F4E8D8'), ('#E8E0D0', '#C8BCA8', '#FFFFFF'), ('#5A4A3E', '#3E3028', '#C8B8A0'))
+def siyar(c, x, y, s=1.0, t=0.0, face=1.0, talk=False, eyes='dot', mouth=None, blue=0.0, howl=0.0, walk=False, run=False,
+          phase=0.0, crown=False, mala=False, scared=False, brow=0.0, drip=0.0, dog=None, sit=False, wet=False, old=False):
+    """cartoon jackal (सियार). x,y = feet, faces right if face>=0. ~430 px tall at s=1 (head top ~ -430).
+    blue 0..1 = how much of the indigo dye is on him (1 = the blue king; in between = patchy / washing off).
+    howl 0..1 lifts the head to the moon with an 'o' mouth. run = fast legs + bounce. dog = 0/1/2 -> a village dog instead.
+    crown / mala = the fake king's crown and garland. drip = blue drops falling (just out of the vat / in the rain)."""
+    d = 1 if face >= 0 else -1
+    if dog is not None: col, cold, colin = DOG_COLS[dog % 3]
+    else:
+        col, cold, colin = _mix(SIYAR, NEEL, blue), _mix(SIYAR_D, NEEL_D, blue), _mix(SIYAR_IN, NEEL_IN, blue)
+        if old: col, cold = _mix(col, '#B8B0A4', .45), _mix(cold, '#9A9288', .45)
+    if mouth is None:
+        mouth = ('open', 'mid', 'smile', 'mid')[int(t * 9) % 4] if talk else ('o' if howl > .5 or scared else 'smile')
+    if blink(t, 3.2, phase) and eyes == 'dot': eyes = 'closed'
+    if scared: x += 3 * math.sin(t * 40)
+    bob = (14 * abs(math.sin(t * 12 + phase)) if run else 3 * math.sin(t * 2.2 + phase))
+    c.save(); c.translate(x, y); c.scale(s * d, s)
+    by = -bob
+    sw = lambda k: (30 * math.sin(t * (16 if run else 10) + k * math.pi + phase) if (walk or run) else 0)
+    legs = ((-120, 0), (-80, 1), (80, 0), (120, 1))
+    def leg(i, lx, k, cc):
+        dx = sw(k); top = -150 + by
+        c.drawLine(lx, top, lx + dx, -14, ink(30, INK)); c.drawLine(lx, top, lx + dx, -14, ink(22, cc)); oval(c, lx + dx - 20, -22, lx + dx + 22, 2, cc, 3.5)
+    for i, (lx, k) in enumerate(legs):
+        if i % 2: leg(i, lx, k, cold)
+    # tail
+    tw = 14 * math.sin(t * 3 + phase)
+    tl = skia.Path(); tl.moveTo(-150, -250 + by); tl.cubicTo(-260, -290, -330, -170 + tw, -350, -70 + tw)
+    tl.cubicTo(-300, -60 + tw, -240, -120, -150, -170 + by); tl.close()
+    if dog is not None:
+        tl = skia.Path(); tl.moveTo(-150, -230 + by); tl.cubicTo(-220, -260, -240, -330 + tw, -190, -350 + tw); tl.cubicTo(-200, -320, -190, -270, -150, -205 + by); tl.close()
+    shape(c, tl, col, 4.5)
+    if dog is None: c.drawPath(skia.Path().addOval(skia.Rect(-356, -120 + tw, -312, -70 + tw)), fp(colin))
+    # body
+    oval(c, -180, -280 + by, 160, -130 + by, col, 5); oval(c, -110, -190 + by, 110, -135 + by, colin, .1)
+    if dog == 1: oval(c, -100, -270 + by, 0, -200 + by, '#B87A4A', .1)
+    for i, (lx, k) in enumerate(legs):
+        if not i % 2: leg(i, lx, k, col)
+    if mala:
+        for k in range(11):
+            a = math.pi * (.15 + .7 * k / 10); circ(c, 150 + 70 * math.cos(a) - 20, -250 + by + 80 * math.sin(a), 13, ('#F28A1A', '#F2C21A', '#E8457A')[k % 3], 1.6)
+    # neck + head (rotated up for howling)
+    hx, hy = 185, -330 + by
+    nk = skia.Path(); nk.moveTo(100, -260 + by); nk.lineTo(150, -360 + by); nk.lineTo(230, -340 + by); nk.lineTo(170, -220 + by); nk.close(); shape(c, nk, col, 4.5)
+    c.save(); c.translate(hx, hy); c.rotate(-40 * howl + (4 * math.sin(t * 2.6 + phase) if not howl else 0)); c.translate(-hx, -hy)
+    # ears
+    for k, ex in ((-1, -34), (1, 26)):
+        if dog is not None:
+            ep = skia.Path(); ep.moveTo(hx + ex - 20, hy - 40); ep.quadTo(hx + ex - 44, hy + 10, hx + ex - 20, hy + 40); ep.quadTo(hx + ex + 10, hy, hx + ex + 14, hy - 44); ep.close(); shape(c, ep, cold, 4)
+        else:
+            ep = skia.Path(); ep.moveTo(hx + ex - 26, hy - 44); ep.lineTo(hx + ex + 4 + 6 * math.sin(t * 2 + k), hy - 130); ep.lineTo(hx + ex + 28, hy - 40); ep.close(); shape(c, ep, col, 4)
+            ip = skia.Path(); ip.moveTo(hx + ex - 12, hy - 50); ip.lineTo(hx + ex + 4 + 6 * math.sin(t * 2 + k), hy - 108); ip.lineTo(hx + ex + 16, hy - 48); ip.close(); c.drawPath(ip, fp('#F2B4A4'))
+    # snout (drawn first, the head covers its base)
+    sl = 120 if dog is None else 80
+    sn = skia.Path(); sn.moveTo(hx + 20, hy - 30); sn.quadTo(hx + sl, hy - 10, hx + sl + 10, hy + 18); sn.quadTo(hx + sl - 20, hy + 46, hx + 20, hy + 44); sn.close(); shape(c, sn, col, 4.5)
+    c.drawPath(skia.Path().addOval(skia.Rect(hx + 10, hy + 14, hx + sl - 10, hy + 44)), fp(colin))
+    circ(c, hx, hy, 66, col, 5)
+    circ(c, hx + sl + 6, hy + 14, 14, '#2A1D12', .1); circ(c, hx + sl + 2, hy + 9, 4, '#FFFFFF', .1)
+    # eyes + brows
+    for k in (-1, 1): _toon_eye(c, hx + 18 + k * 24, hy - 14, 15 if not old else 13, eyes, col, 3)
+    if brow: [c.drawLine(hx + 18 + k * 24 - 14, hy - 40 - 8 * brow * (k < 0), hx + 18 + k * 24 + 14, hy - 40 - 8 * brow * (k > 0) + 8 * brow, ink(4.5)) for k in (-1, 1)]
+    if old:
+        for k in (-1, 1): circ(c, hx + 18 + k * 24, hy - 14, 19, None, 3) if False else c.drawCircle(hx + 18 + k * 24, hy - 14, 19, ink(3, '#5A4A3A'))
+        c.drawLine(hx + 24, hy - 14, hx + 12, hy - 14, ink(3, '#5A4A3A'))
+    my = hy + 34
+    if mouth in ('open', 'mid', 'o'):
+        hh = {'open': 22, 'mid': 11, 'o': 30}[mouth]; w0 = 60 if mouth != 'o' else 70
+        oval(c, hx + w0, my - 4, hx + w0 + (44 if mouth != 'o' else 36), my + hh, '#7A2A2A', 3)
+    elif mouth == 'sad':
+        q = skia.Path(); q.moveTo(hx + 50, my + 10); q.quadTo(hx + 76, my - 6, hx + 104, my + 10); c.drawPath(q, ink(4))
+    elif mouth == 'grin':
+        q = skia.Path(); q.moveTo(hx + 40, my - 2); q.quadTo(hx + 80, my + 30, hx + 116, my - 2); q.close(); shape(c, q, '#FFFFFF', 3.5)
+    else:
+        q = skia.Path(); q.moveTo(hx + 44, my); q.quadTo(hx + 76, my + 16, hx + 108, my); c.drawPath(q, ink(4))
+    if crown:
+        cp = [(hx - 50, hy - 52), (hx - 50, hy - 104), (hx - 28, hy - 78), (hx - 4, hy - 118), (hx + 20, hy - 78), (hx + 42, hy - 104), (hx + 42, hy - 52)]
+        poly(c, cp, '#F2C84A', 4); circ(c, hx - 4, hy - 70, 9, '#D94F4A', 2)
+    c.restore()
+    if drip > 0:
+        for k in range(8):
+            u = (t * 1.3 + k / 8) % 1; circ(c, -150 + k * 45, -140 + 150 * u, 9, '#3A62D8', 2)
+    c.restore()
+
+def hauz(c, x, y, s=1.0, t=0.0, col='#2A3E9E', ripple=0.0, splash_k=0.0, front=True):
+    """a dyer's big clay vat (हौज़) full of dye, x,y = bottom centre, ~300 wide x 260 tall at s=1"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    if front:
+        p = skia.Path(); p.moveTo(-160, -250); p.quadTo(-180, -60, -120, 0); p.lineTo(120, 0); p.quadTo(180, -60, 160, -250); p.close(); shape(c, p, '#B8683A', 5)
+        for k in (-1, 0, 1): c.drawLine(-150, -200 + k * 60 + 60, 150, -200 + k * 60 + 60, ink(3, '#8A4A2A', 140))
+    oval(c, -170, -280, 170, -225, '#C8784A', 5); oval(c, -150, -272, 150, -234, col, 2)
+    for k in range(3):
+        r = ((t * .8 + k / 3) % 1) if ripple else 0
+        if ripple: c.drawOval(skia.Rect(-140 * r, -253 - 16 * r, 140 * r, -253 + 16 * r), ink(3, '#FFFFFF', int(160 * (1 - r) * ripple)))
+    if splash_k > 0:
+        a = int(255 * max(0, 1 - splash_k))
+        for j in range(12):
+            ang = math.pi + j * math.pi / 11; r = 40 + 320 * splash_k
+            dx, dy = r * math.cos(ang), -260 + r * .8 * math.sin(ang) + 420 * splash_k * splash_k
+            c.drawOval(skia.Rect(dx - 16, dy - 24, dx + 16, dy + 24), fp(col, a))
+    c.restore()
+
+def rangrez_aangan(c, t=0.0, mode='night', vat_x=1100, vat_col='#2A3E9E', wind=1.0):
+    """the dyer's (रंगरेज़) yard at the edge of the town: mud walls, colourful cloths on lines, 3 vats (red, yellow, indigo at vat_x)"""
+    if mode == 'night':
+        _grad(c, '#0E1838', '#2E3E6A', 0, 700); _stars(c, t, 40, 400); _moon(c, 1650, 150)
+    else:
+        _grad(c, '#8FD0EC', '#F4ECD0', 0, 700)
+    rect(c, 0, 560, 1920, 1080, '#8E6A4A' if mode == 'night' else '#C8A06A', 0)
+    mud_wall(c, 0, 1920, 700, 240)
+    for k, x in enumerate((140, 1760)):
+        rect(c, x - 110, 330, x + 110, 700, '#A8785A' if mode == 'night' else '#C89A64', 5); poly(c, [(x - 140, 340), (x, 230), (x + 140, 340)], '#8A5E3A', 5)
+        rect(c, x - 28, 580, x + 28, 700, '#3A2614', 4)
+    c.drawLine(0, 380, 1920, 350, ink(4, '#5A4A3A'))
+    for k in range(9):
+        cx = 120 + k * 210; cc = ('#E8302A', '#F2C820', '#2A48C8', '#E8457A', '#2AB04A', '#F28A1A')[k % 6]
+        sw_ = 10 * math.sin(t * 2 * wind + k)
+        p = skia.Path(); p.moveTo(cx - 80, 376 - k * 3.3); p.lineTo(cx + 80, 370 - k * 3.3); p.lineTo(cx + 80 + sw_, 530 - k * 3); p.lineTo(cx - 80 + sw_, 540 - k * 3); p.close(); shape(c, p, cc, 3.5)
+    rect(c, 0, 700, 1920, 1080, '#A8825A' if mode == 'night' else '#D4B07A', 4)
+    for vx, vc in ((420, '#C8302A'), (720, '#E8B820')):
+        hauz(c, vx, 1000, .7, t, vc)
+    if vat_x is not None: hauz(c, vat_x, 1000, 1.0, t, vat_col, ripple=.6)
+    if mode == 'night': c.drawRect(skia.Rect(0, 0, 1920, 1080), fp('#101838', 70))
+
+def pathar_singhasan(c, x, y, s=1.0, t=0.0, flowers=True):
+    """a rock throne in the jungle, decorated with flowers (x,y = bottom centre; the seat top at y - 250*s)"""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    p = skia.Path(); p.moveTo(-230, 0); p.lineTo(-210, -250); p.lineTo(-170, -480); p.quadTo(0, -540, 170, -480); p.lineTo(210, -250); p.lineTo(230, 0); p.close()
+    shape(c, p, '#8E8A84', 5)
+    rect(c, -250, -270, 250, -220, '#A8A49C', 5, r=18); rect(c, -250, -220, 250, 0, '#9A968E', 5, r=10)
+    for (a, b, r) in ((-140, -120, 20), (90, -80, 26), (-40, -380, 22), (120, -420, 14)): circ(c, a, b, r, '#7E7A74', .1)
+    rect(c, -200, -268, 200, -240, '#C8302A', 3, r=10)
+    if flowers:
+        for k in range(15):
+            a = math.pi * (1.05 + .9 * k / 14); circ(c, 190 * math.cos(a), -330 + 190 * math.sin(a), 16, ('#F28A1A', '#F2C21A', '#E8457A')[k % 3], 2)
+    c.restore()
+
+def jaal(c, x, y, w=600, h=420, t=0.0, cut=0.0, sag=1.0):
+    """a hunter's rope net draped like a dome over something (x = centre, y = ground, h = dome height).
+    cut 0..1 = how much the mice have gnawed open (a growing gap in the middle, loose rope ends)."""
+    def top(u): return y - h * (math.sin(math.pi * u) ** .6) + 6 * math.sin(t * 2 + u * 9)
+    gap = cut * .28
+    cols, rows = 14, 7
+    for j in range(cols + 1):
+        u = j / cols
+        if abs(u - .5) < gap: continue
+        p = skia.Path(); p.moveTo(x - w / 2 + u * w, top(u))
+        p.lineTo(x - w / 2 + u * w + (u - .5) * 40, y); c.drawPath(p, ink(5, '#8A6A3A'))
+    for i in range(1, rows + 1):
+        v = i / rows
+        p = skia.Path(); first = True
+        for k in range(61):
+            u = k / 60
+            px = x - w / 2 + u * w + (u - .5) * 40 * v; py = top(u) + (y - top(u)) * v * 0 + (y - top(u)) * (v - 1 / rows) if False else top(u) * (1 - v) + y * v
+            if abs(u - .5) < gap: first = True; continue
+            (p.moveTo if first else p.lineTo)(px, py); first = False
+        c.drawPath(p, ink(4.5, '#8A6A3A'))
+    p = skia.Path(); first = True
+    for k in range(61):
+        u = k / 60
+        if abs(u - .5) < gap: first = True; continue
+        (p.moveTo if first else p.lineTo)(x - w / 2 + u * w, top(u)); first = False
+    c.drawPath(p, ink(7, '#6A4A2A'))
+    if cut > 0:
+        for k in range(6):
+            yy = y - h * (.2 + .12 * k); xx = x + (-1 if k % 2 else 1) * gap * w
+            c.drawLine(xx, yy, xx + (-1 if k % 2 else 1) * 30, yy + 30 + 6 * math.sin(t * 4 + k), ink(4, '#8A6A3A'))

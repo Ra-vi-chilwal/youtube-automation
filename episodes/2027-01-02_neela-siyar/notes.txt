@@ -1,0 +1,36 @@
+2027-01-02 (Sat) — unattended run decisions
+- Rotation: last KAHANI series line = राजा-महाराजा (सिंहासन बत्तीसी 2, 2027-01-01) → today पंचतंत्र. queue/ had nothing new.
+  Next in the पंचतंत्र list = नीला सियार → used. Next पंचतंत्र day: बगुला और केकड़ा (kid-friendly version needed) or बंदर और कील.
+  Next अकबर-बीरबल day (tomorrow): मुर्गी पहले या अंडा / रेत और चीनी.
+- daily_style.py 2027-01-02 panchatantra: video voice hm_omega (--speed 0.92 --doc-speed 0.86), Short voice hf_beta (speed 1.0); music ukulele
+  (video, seed 20270102) / bansuri (Short, seed 20270103 — +1 so the two tracks differ); Short look "karaoke"; narration = दादी सुनाती है
+  (dadi_frame with 3 kids opens and closes the film); Short hook = पहेली ("अब बताओ, आगे क्या होगा?" then the twist).
+- Trend check: vidIQ blocked again (web-fetch PROVENANCE_REQUIRED, unanswerable in a scheduled run) → used the last real recorded numbers
+  (animal tales: "बुद्धिमान ऊंट खरगोश और दुष्ट शेर" 19.34M; magic/transformation tales top Hindi Kahaniya: जादुई बकरी 113.55M). sources.md.
+  Owner: allow web-fetch for vidiq.com in this scheduled task if you want the live recent-30 check to work.
+- Story: नीला सियार. Telling rules: present-tense cold open on the blue king on the stone throne (lion bowing, elephant fanning, a howl far
+  away, "उसका गला खुजलाने लगता है") + open question "ये नीला राजा है कौन?" + promise; then दादी. Hungry चंडू (drought) → town at night →
+  5 dogs → the dyer's yard → छपाक into the indigo vat → blue; animals flee; "मुझे नीले आसमान ने भेजा है… महाराज नीलकंठ"; king on the throne,
+  lion सेनापति, elephant पहरेदार; fear of being recognised → banishes all jackals incl. his friends; बूढ़े बाबा सियार notice the tail and walk;
+  full-moon plan; the howl; lion: "ये तो रँगा हुआ सियार है!"; Chandu runs, rain + river wash the blue off; says sorry to Baba, "अपने तो अपने
+  होते हैं". Kid-friendly change said in the video (old tale: the animals punish him). "नीले आसमान ने भेजा" instead of the god (no religion).
+  3 सीख + viewer question "आप चंडू की जगह होते, तो उस रात क्या करते?" + outro. Talks to the viewer ("बच्चों, सोचो…", "आप होते, तो मान
+  लेते?", "ये अच्छी बात थी क्या?"), cliff line at every chapter end.
+- 1015 words → voice 8:18 (+12 s end-screen tail). 128 scenes (~3.9 s each); wow per chapter: ("सूखा" heat), the vat splash + "नीला!!"
+  magic burst, sky burst at "नीले आसमान ने भेजा", petal rain + garland at the coronation, the full-moon howl, lion's roar + rain washing the
+  blue off in the river, the hug.
+- Stills checked for every scene; fixed: king close-ups too wide (now 2.5x on the head), pops cut at the top in zoomed shots (now drawn in
+  screen space), dogs standing inside the dye vats, empty frames after the deer / Chandu ran out (slower exits + a running rabbit), thought
+  bubbles showing the wrong part of the picture, a too-small broken heart; split 14 long shots (no picture > ~6.5 s except cards/outro).
+- Short "नन्हा चूहा बचाएगा बड़ा हाथी?" = हाथी और चूहे (Panchatantra, its own complete tale): mouse king Chinku asks the elephant king to
+  take another path ("हम छोटे हैं, पर एक दिन आपके काम ज़रूर आएँगे"), elephant laughs but agrees; hunters' nets (no hunters shown), the
+  elephant is caught; "अब बताओ, आगे क्या होगा?"; thousands of mice gnaw the net — कुतर कुतर; free; "कोई छोटा नहीं होता". सीख: किसी को छोटा
+  मत समझो, और सबकी मदद करो. 196 words, hf_beta at 1.0 → 79 s voice (inside 50–90 s). Pull line "अब नीले सियार की पूरी कहानी देखो…" +
+  end card with thumbnail.jpg. Instagram-safe: feet on GS, within cx ± 280 (moved the elephants left after the first stills; the lake is
+  now a pond behind the ground line so the mice don't stand on water). Our own bansuri music only.
+- New in tools/cartoon.py (committed): "पंचतंत्र: नीला सियार" section — siyar() jackal (blue= dye 0..1, howl=, run=, crown=, mala=, drip=,
+  old= grey Baba, dog=0/1/2 village dogs), hauz() dyer's vat with ripples + splash, rangrez_aangan() dyer's yard (colour cloths, 3 vats),
+  pathar_singhasan() flower-decorated rock throne, jaal() hunter's net dome that gets gnawed open (cut=).
+- Thumbnails: thumbnail.jpg (1280x720: the blue jackal king huge with crown + garland grinning, the lion shocked, moon burst; "नकली राजा!" +
+  "नीला सियार"); short_thumbnail.jpg (1080x1920: elephant in the net, crowned mouse; "चूहा बचाएगा / हाथी?" inside 420..1500).
+- Platform: still only the Dec 21 Shorts 0-views coverage; no fix news found.
